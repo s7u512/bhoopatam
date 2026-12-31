@@ -2,8 +2,36 @@
 
 # Asking OpenStreetMap's Overpass service for map data.
 
+# The server the user chose, as an option or in the environment. There is no default yet. The address
+# can hold the user's key, so messages only ever show the server's name (see host_of()).
 overpass_url <- function() {
-  getOption("bhoopatam.overpass_url", "https://overpass-api.de/api/interpreter")
+  url <- getOption("bhoopatam.overpass_url", Sys.getenv("BHOOPATAM_OVERPASS_URL"))
+  if (identical(url, "")) abort_no_server()
+  if (!rlang::is_string(url) || !grepl("^https?://[^/]+/", url)) {
+    cli::cli_abort(
+      c(
+        "The map server's address is not a full web address.",
+        "i" = "It should look like {.val https://example.org/api/interpreter}.",
+        "i" = "It is set in {.code options(bhoopatam.overpass_url = )} or {.envvar BHOOPATAM_OVERPASS_URL}."
+      ),
+      class = c("bhoopatam_error_no_server", "bhoopatam_error"),
+      call = NULL
+    )
+  }
+  url
+}
+
+abort_no_server <- function() {
+  cli::cli_abort(
+    c(
+      "No map server is chosen, so the map cannot be downloaded.",
+      "i" = "Set the address of an Overpass server with {.code options(bhoopatam.overpass_url = )}.",
+      "i" = "To keep your choice, set {.envvar BHOOPATAM_OVERPASS_URL} in your {.file .Renviron} file.",
+      "i" = "Maps you already have work without one."
+    ),
+    class = c("bhoopatam_error_no_server", "bhoopatam_error"),
+    call = NULL
+  )
 }
 
 driving_types <- c(

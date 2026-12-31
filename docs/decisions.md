@@ -46,6 +46,14 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   names it, and the next call fetches only what is missing.
 - **Requests say who sent them:** the package's name, version, and GitHub address, as the servers'
   rules ask. Nothing about the user is sent, apart from the place they asked for.
+- **bhoopatam does not use overpass-api.de**, the best-known server for this data, and does not
+  suggest it. Volunteers run it for people who edit OpenStreetMap. The
+  [OpenStreetMap wiki](https://wiki.openstreetmap.org/wiki/Overpass_API) strongly discourages apps
+  that only use the data, and [its terms](https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/)
+  allow about 10 requests a minute for all users of an app together.
+- **The user chooses the map server**, with `options(bhoopatam.overpass_url = )` or
+  `BHOOPATAM_OVERPASS_URL`, which can include a key. There is no default yet. Messages show only the
+  server's name, never the key.
 - **A busy server is asked again**, up to three times with longer and longer waits, and one that is
   silent or refuses only once more. Neither is blamed on the user's connection. The servers are free
   and shared, so patience is polite.

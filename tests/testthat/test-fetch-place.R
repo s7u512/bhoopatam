@@ -101,6 +101,27 @@ test_that("a refusal is not blamed on the user's connection", {
   expect_null(server_trouble(simpleError("Could not resolve host: example.org")))
 })
 
+test_that("without a map server, nothing is downloaded, but kept maps still work", {
+  local_test_cache()
+  servers <- fake_servers()
+  fetch_kochi()
+  servers$asked <- character()
+
+  withr::local_options(bhoopatam.overpass_url = NULL)
+  withr::local_envvar(BHOOPATAM_OVERPASS_URL = NA)
+  expect_named(fetch_kochi()$layers, "roads")
+  expect_snapshot(error = TRUE, fetch_kochi(sea = TRUE))
+  expect_length(servers$asked, 0)
+
+  withr::local_envvar(BHOOPATAM_OVERPASS_URL = "https://maps.example/api/interpreter")
+  expect_named(fetch_kochi(sea = TRUE)$layers, c("roads", "sea"))
+})
+
+test_that("a map server's address that is not one is explained, without showing a key", {
+  withr::local_options(bhoopatam.overpass_url = "maps.example/SECRET-KEY/interpreter")
+  expect_snapshot(error = TRUE, overpass_url())
+})
+
 test_that("a mistake in the request is not repeated", {
   local_test_cache()
   servers <- fake_servers(list(roads_driving = function() list(status = 400, text = "")))

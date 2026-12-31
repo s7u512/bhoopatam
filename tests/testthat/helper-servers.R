@@ -55,7 +55,11 @@ fake_servers <- function(answers = list(), env = parent.frame()) {
 local_test_cache <- function(env = parent.frame()) {
   dir <- withr::local_tempdir(.local_envir = env)
   withr::local_envvar(R_USER_CACHE_DIR = dir, .local_envir = env)
-  withr::local_options(bhoopatam.retry_waits = c(0, 0), .local_envir = env)
+  withr::local_options(
+    bhoopatam.retry_waits = c(0, 0),
+    bhoopatam.overpass_url = "https://maps.example/SECRET-KEY/interpreter",
+    .local_envir = env
+  )
   forget <- function() rm(list = ls(refusals_seen), envir = refusals_seen)
   forget()
   withr::defer(forget(), envir = env)

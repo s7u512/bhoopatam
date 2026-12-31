@@ -108,6 +108,7 @@ gather_layer <- function(layer, squares, refresh = FALSE) {
   kept <- if (refresh) vector("list", nrow(squares)) else read_squares(layer, squares)
   missing <- vapply(kept, is.null, NA)
   if (any(missing)) {
+    overpass_url() # Stops here if no server is chosen, before saying that a download has begun
     label <- layer_labels[[layer]]
     if (all(missing)) {
       cli::cli_inform("Downloading the {label}. This can take a minute or two.")

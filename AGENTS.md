@@ -35,7 +35,8 @@ used as in RFC 2119 and RFC 8174. When you depart from a SHOULD, say so and why.
     it MUST NOT write anywhere except the session's temporary folder, its own cache in
     `tools::R_user_dir()`, and paths the user gives.
 11. It MUST fail with a clear message, saying what happened and what to do, when it is offline
-    or a server is busy. It MUST NOT send more than one request to a map server at a time.
+    or a server is busy. It MUST NOT send more than one request to a map server at a time. It
+    MUST NOT use overpass-api.de or suggest it to users (`docs/decisions.md` says why).
 12. Every poster MUST carry "© OpenStreetMap contributors" and the logo stamp. There MUST NOT
     be an option to remove either.
 13. A new dependency SHOULD be avoided. `terra`, `osmdata`, and the full tidyverse MUST NOT be

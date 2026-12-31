@@ -37,7 +37,7 @@
       i When the server lets you in again, the same command fetches only what is missing.
       Caused by error:
       ! The map server did not return the coastline.
-      x "overpass-api.de" refused the connection.
+      x "maps.example" refused the connection.
       i It may be overloaded, or it may have blocked you for a while after many downloads.
       i Please wait a few hours before you try again. Maps you already have still work.
 
@@ -52,9 +52,30 @@
       i When the server lets you in again, the same command fetches only what is missing.
       Caused by error:
       ! The map server did not return the coastline.
-      x "overpass-api.de" refused the connection a short while ago, so it was not asked again.
+      x "maps.example" refused the connection a short while ago, so it was not asked again.
       i It may be overloaded, or it may have blocked you for a while after many downloads.
       i Please wait a few hours before you try again. Maps you already have still work.
+
+# without a map server, nothing is downloaded, but kept maps still work
+
+    Code
+      fetch_kochi(sea = TRUE)
+    Condition
+      Error:
+      ! No map server is chosen, so the map cannot be downloaded.
+      i Set the address of an Overpass server with `options(bhoopatam.overpass_url = )`.
+      i To keep your choice, set `BHOOPATAM_OVERPASS_URL` in your '.Renviron' file.
+      i Maps you already have work without one.
+
+# a map server's address that is not one is explained, without showing a key
+
+    Code
+      overpass_url()
+    Condition
+      Error:
+      ! The map server's address is not a full web address.
+      i It should look like "https://example.org/api/interpreter".
+      i It is set in `options(bhoopatam.overpass_url = )` or `BHOOPATAM_OVERPASS_URL`.
 
 # a downloaded place works offline, and a new one says why it cannot
 

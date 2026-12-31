@@ -192,7 +192,11 @@ fetch_layers <- function(place, distance, wanted, refresh = FALSE) {
   for (layer in wanted) {
     got <- rlang::try_fetch(
       gather_layer(layer, squares, refresh),
-      bhoopatam_error = function(cnd) abort_incomplete(layer, wanted, cnd)
+      bhoopatam_error = function(cnd) {
+        # Without a server nothing was tried, so that message is shown on its own
+        if (inherits(cnd, "bhoopatam_error_no_server")) return(rlang::zap())
+        abort_incomplete(layer, wanted, cnd)
+      }
     )
     shape <- onto_map(layer, got$shapes, square)
     if (got$downloaded && is.null(shape)) mention_nothing(layer)
