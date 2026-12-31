@@ -15,3 +15,5 @@
 ^\.Rproj\.user$
 ^THIRD_PARTY\.md$
 ^services\.json$
+^FAQ\.md$
+^man/figures/.*\.jpg$

@@ -27,6 +27,8 @@ Installed separately by R, along with the packages they need. None is copied int
 |---|---|---|---|
 | Map tiles of Kochi's harbour, with only the layers we read | `tests/testthat/data/tiles/` | Data: ODbL 1.0, © OpenStreetMap contributors. Layout: CC-BY-4.0, © OpenMapTiles.org | https://openfreemap.org |
 
+The pictures in `man/figures/` are made with Bhoopatam from the same kind of data, and carry its credit.
+
 ## Names of countries
 
 | What | Where | Licence | Source |

@@ -1,7 +1,6 @@
 # Roadmap
 
-**Status:** in development. Everything planned for 0.1.0 is built. The README and a final
-check are left.
+**Status:** in development. Everything planned for 0.1.0 is built. A final check is left.
 
 ## 0.1.0
 
@@ -12,7 +11,8 @@ check are left.
 - [x] Themes, `make_poster()`, and `save_poster()`
 - [x] Help pages
 - [x] Licences, and the rules of the services we use
-- [ ] README with posters, and a final check
+- [x] README with posters, and the FAQ
+- [ ] A final check
 
 What 0.1.0 does and does not do is in [`docs/decisions.md`](docs/decisions.md).
 
