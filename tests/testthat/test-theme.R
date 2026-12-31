@@ -61,3 +61,18 @@ test_that("mistakes in themes are explained", {
   expect_error(theme_poster(theme_file(watr = "#0000FF")), "watr")
   expect_error(theme_poster(theme_file(drop = "text")), "has no \"text\"")
 })
+
+test_that("parks do not look like water in any theme", {
+  lab <- function(colour, paper) {
+    rgb <- grDevices::col2rgb(c(colour, paper), alpha = TRUE) / 255
+    seen <- rgb[1:3, 1] * rgb[4, 1] + rgb[1:3, 2] * (1 - rgb[4, 1])
+    grDevices::convertColor(t(seen), "sRGB", "Lab")
+  }
+  for (name in list_themes()$theme) {
+    theme <- read_theme(name)
+    far <- function(other) sqrt(sum((lab(theme$parks, theme$bg) - lab(theme[[other]], theme$bg))^2))
+    # A difference of about 10 is easy to see
+    expect_gt(far("water"), 10, label = paste("parks against water in", name))
+    expect_gt(far("sea"), 10, label = paste("parks against sea in", name))
+  }
+})
