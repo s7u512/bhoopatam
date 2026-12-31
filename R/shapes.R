@@ -18,7 +18,7 @@ onto_map <- function(layer, tiles, square) {
   kind <- sub("_.*", "", layer)
   pieces <- Filter(Negate(is.null), lapply(tiles, function(tile) tile[[kind]]))
   if (length(pieces) == 0) return(NULL)
-  shapes <- do.call(if (kind == "roads") rbind else c, pieces)
+  shapes <- if (kind == "roads") join_roads(pieces) else do.call(c, pieces)
   shapes <- sf::st_transform(sf::st_set_crs(shapes, 3857), sf::st_crs(square))
   if (kind == "roads") {
     if (layer == "roads_driving") shapes <- only_driving(shapes)
@@ -27,6 +27,14 @@ onto_map <- function(layer, tiles, square) {
   # Joining comes first, so that the edges of the tiles disappear
   on_page <- only_polygons(sf::st_intersection(sf::st_union(shapes), square))
   if (length(on_page) > 0) on_page
+}
+
+# The same as rbind(), which takes almost a minute for the roads of a large map
+join_roads <- function(pieces) {
+  sf::st_sf(
+    class = unlist(lapply(pieces, function(piece) piece$class)),
+    geometry = do.call(c, lapply(pieces, sf::st_geometry))
+  )
 }
 
 # What to call each layer in messages

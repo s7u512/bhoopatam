@@ -55,3 +55,17 @@ test_that("lines left over from cutting areas are dropped without a fuss", {
   expect_length(areas, 1)
   expect_length(only_polygons(mixed[2]), 0)
 })
+
+test_that("the roads of many tiles are joined correctly, and quickly", {
+  piece <- function(i, lines = 1) {
+    shapes <- lapply(seq_len(lines), function(j) sf::st_linestring(cbind(c(i, i + 1), j)))
+    sf::st_sf(class = rep(c("primary", "path"), length.out = lines), geometry = sf::st_sfc(shapes))
+  }
+  few <- lapply(1:3, piece, lines = 3)
+  expect_equal(join_roads(few), do.call(rbind, few), ignore_attr = TRUE)
+
+  skip_on_cran()
+  many <- lapply(1:600, piece, lines = 300)
+  # Under a second here, and almost 50 with rbind()
+  expect_lt(system.time(join_roads(many))[["elapsed"]], 5)
+})

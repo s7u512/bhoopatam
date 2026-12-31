@@ -63,6 +63,8 @@ and moves them to metres around the centre of the map.
   metres made the blend about twenty times faster.
 - `sf::st_cast()` can keep only the first part of a road when single and many-part lines are mixed. That
   lost 158 km of Kochi's streets in a trial, so `single_lines()` splits them by hand.
+- `rbind()` on `sf` objects gets much slower with every piece. For the roads of a 25 km map it took 48
+  seconds, and `join_roads()` takes 0.2.
 - Nature reserves are in the tiles' `park` layer, but parks are in `landcover`.
 - GDAL warns about every driver that is missing a library, even if it has nothing to do with maps.
 - A busy server can accept a request and then say nothing for minutes. That is not a problem with
