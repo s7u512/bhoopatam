@@ -1,6 +1,6 @@
 Package: bhoopatam
 Title: Make Map Posters of Any Place
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R:
     c(person("s7u512", email = "128656439+s7u512@users.noreply.github.com",
              role = c("aut", "cre", "cph")),
