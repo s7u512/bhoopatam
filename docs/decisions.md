@@ -32,6 +32,8 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   session, and stops with the fix in a script. `download = TRUE` allows it.
 - **Each layer is saved as it arrives.** If one fails, the others are kept, the call stops and
   names it, and the next call fetches only what is missing.
+- **Requests say who sent them:** the package's name, version, and GitHub address, as the servers'
+  rules ask. Nothing about the user is sent, apart from the place they asked for.
 - **A busy server is asked again**, up to four times with longer and longer waits, and a silent one
   only once more. The servers are free and shared, so patience is polite.
 - **Only finished shapes are kept**, not the raw downloads. Bengaluru's roads shrink from 65 MB to

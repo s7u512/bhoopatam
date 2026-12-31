@@ -2,8 +2,10 @@
 
 # Going online. Every request to a map server passes through http_request().
 
+# Map servers ask apps to say who they are, so their owners can get in touch
 user_agent <- function() {
-  getOption("bhoopatam.user_agent", "city map poster package for R")
+  version <- utils::packageVersion("bhoopatam")
+  sprintf("bhoopatam/%s (https://github.com/s7u512/bhoopatam)", version)
 }
 
 # One request. Returns list(status, text), or stops if the server cannot be reached. A server that
