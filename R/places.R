@@ -2,19 +2,40 @@
 
 # Finding a place by name, with OpenStreetMap's Nominatim service.
 
-nominatim_url <- "https://nominatim.openstreetmap.org/search"
+nominatim_url <- "https://nominatim.openstreetmap.org/"
+nominatim_details <- "&format=jsonv2&accept-language=en&addressdetails=1&namedetails=1"
 
 # The first match for a name, or NULL if there is none.
 find_place <- function(city, country = NULL) {
   query <- paste(c(city, country), collapse = ", ")
   url <- paste0(
-    nominatim_url, "?q=", curl::curl_escape(query),
-    "&format=jsonv2&limit=1&accept-language=en&addressdetails=1&namedetails=1"
+    nominatim_url, "search?q=", curl::curl_escape(query), "&limit=1", nominatim_details
   )
   text <- request_politely(url, what = "place's position")
   found <- jsonlite::fromJSON(text, simplifyVector = FALSE)
   if (length(found) == 0) return(NULL)
   read_place(found[[1]])
+}
+
+# The city that some coordinates are in, or NULL if there is none, such as at sea
+find_city_at <- function(lat, lon) {
+  # A zoom of 10 asks for the city, and not for the street or the state
+  url <- paste0(
+    nominatim_url, sprintf("reverse?lat=%.6f&lon=%.6f&zoom=10", lat, lon), nominatim_details
+  )
+  text <- request_politely(url, what = "name of the place")
+  found <- jsonlite::fromJSON(text, simplifyVector = FALSE)
+  if (is.null(found$lat)) return(NULL)
+  place <- read_place(found)
+  if (!is.na(place$name)) place
+}
+
+# Kilometres between two places, in a straight line over the ground
+km_between <- function(lat1, lon1, lat2, lon2) {
+  rad <- pi / 180
+  h <- sin((lat2 - lat1) * rad / 2)^2 +
+    cos(lat1 * rad) * cos(lat2 * rad) * sin((lon2 - lon1) * rad / 2)^2
+  2 * 6371 * asin(min(1, sqrt(h)))
 }
 
 read_place <- function(x) {

@@ -36,6 +36,45 @@
       x Could not resolve host
       i Check your internet connection, then run the same command again.
 
+# coordinates where there is no city need a name
+
+    Code
+      fetch_city(15, 65)
+    Condition
+      Error:
+      ! OpenStreetMap knows no city at these coordinates.
+      i Add a name for the title: `fetch_city(lat, lon, "Name")`.
+      i Or check that the numbers are not swapped. Latitude comes first.
+
+# a place that makes no sense is explained
+
+    Code
+      fetch_city("Kochi", "India", 5000)
+    Condition
+      Error:
+      ! Could not make out which place you want.
+      i Give a name: `fetch_city("Mumbai", "India")`
+      i or coordinates: `fetch_city(18.9277, 72.8342, "Mumbai", "India")`
+      i Everything after the place needs its name, such as `distance = 5000`.
+    Code
+      fetch_city(9.95)
+    Condition
+      Error:
+      ! Could not make out which place you want.
+      i Give a name: `fetch_city("Mumbai", "India")`
+      i or coordinates: `fetch_city(18.9277, 72.8342, "Mumbai", "India")`
+      i Everything after the place needs its name, such as `distance = 5000`.
+    Code
+      fetch_city()
+    Condition
+      Error:
+      ! `city` must be some text, such as "Kochi".
+    Code
+      fetch_city("Kochi", dist = 5000)
+    Condition
+      Error:
+      ! `fetch_city()` has no argument called `dist`.
+
 # mistakes in the arguments are explained
 
     Code

@@ -5,8 +5,7 @@
 \title{Download the map of a city}
 \usage{
 fetch_city(
-  city,
-  country = NULL,
+  ...,
   distance = 10000,
   roads = c("driving", "all"),
   sea = FALSE,
@@ -18,9 +17,8 @@ fetch_city(
 )
 }
 \arguments{
-\item{city}{The city's name, such as \code{"Kochi"}.}
-
-\item{country}{The country, such as \code{"India"}. Optional, but it helps to find the right place.}
+\item{...}{The place: a city and, optionally, its country; or a latitude and a longitude in
+degrees, optionally followed by a city and its country.}
 
 \item{distance}{How far the map reaches, in metres, from the centre to the farther edges of the
 page. At most 20,000 (20 km).}
@@ -30,7 +28,7 @@ page. At most 20,000 (20 km).}
 \item{sea, water, parks}{\code{TRUE} to download the sea, inland water (lakes, rivers, and backwaters),
 or parks (with gardens, grass, woods, and golf courses).}
 
-\item{lat, lon}{The centre of the map, in degrees, if you do not want the city's own.}
+\item{lat, lon}{The centre of the map, in degrees. The same as giving coordinates first.}
 
 \item{refresh}{\code{TRUE} to download everything you ask for again, even if you have it.}
 }
@@ -43,9 +41,17 @@ Finds a city by name and downloads its map from OpenStreetMap. What it downloads
 have yet, only that layer is downloaded.
 }
 \details{
-If several places share the name, the first match is used, and its full address is shown so you
-can check it. To map somewhere else, add the country or state to the name, or set \code{lat} and
-\code{lon}.
+There are three ways to say which place you want:
+\itemize{
+\item A name, as in \code{fetch_city("Mumbai", "India")}. If several places share it, the first match is
+used. Its full address is shown, so you can check it.
+\item Coordinates and a name, as in \code{fetch_city(18.9277, 72.8342, "Mumbai", "India")}. The map is
+centred on the coordinates, and the name is used for the title. You can paste coordinates as a
+map website gives them: latitude first, then longitude.
+\item Only coordinates, as in \code{fetch_city(18.9277, 72.8342)}. The name of the city there is looked up.
+}
+
+Everything after the place must be given by its name, such as \code{distance = 5000}.
 
 OpenStreetMap's servers are free and shared, and a big city can take a minute or two. When a
 server is busy, \code{fetch_city()} waits and tries again a few times before it gives up.
@@ -60,5 +66,6 @@ The map data is copyright OpenStreetMap contributors, and is available under the
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 kochi <- fetch_city("Kochi", "India", sea = TRUE, water = TRUE)
 kochi
+fetch_city(18.9277, 72.8342, "Mumbai", "India", distance = 5000)
 \dontshow{\}) # examplesIf}
 }

@@ -120,6 +120,52 @@ test_that("an unknown place stops, unless a centre is given", {
   expect_equal(home$name, "Kochi")
 })
 
+test_that("coordinates can come first, with a name or without", {
+  local_test_cache()
+  servers <- fake_servers()
+  get <- function(...) suppressMessages(fetch_city(..., distance = 2500))
+
+  named <- get(9.95, 76.25, "Kochi", "India")
+  expect_equal(c(named$lat, named$lon), c(9.95, 76.25))
+  expect_equal(named$name, "Kochi")
+  expect_true("ml" %in% names(named$local_names))
+  expect_equal(servers$asked[1], "place")
+  # The same as naming them
+  expect_equal(get("Kochi", "India", lat = 9.95, lon = 76.25), named)
+
+  servers$asked <- character()
+  alone <- get(9.95, 76.25)
+  expect_equal(servers$asked, "reverse")
+  expect_equal(alone$name, "Kochi")
+  expect_equal(c(alone$lat, alone$lon), c(9.95, 76.25))
+})
+
+test_that("coordinates far from the named city are pointed out, and nearby ones are not", {
+  local_test_cache()
+  fake_servers()
+  get <- function(...) suppressMessages(fetch_city(..., "Kochi", distance = 2500))
+  # Swapped
+  expect_warning(get(76.25, 9.95), class = "bhoopatam_warning_far")
+  expect_no_warning(get(9.95, 76.25))
+  expect_equal(km_between(9.97, 76.24, 18.93, 72.83), 1063, tolerance = 0.01)
+})
+
+test_that("coordinates where there is no city need a name", {
+  local_test_cache()
+  fake_servers(list(reverse = "{\"error\": \"Unable to geocode\"}"))
+  expect_snapshot(error = TRUE, fetch_city(15, 65))
+})
+
+test_that("a place that makes no sense is explained", {
+  expect_snapshot(error = TRUE, {
+    fetch_city("Kochi", "India", 5000)
+    fetch_city(9.95)
+    fetch_city()
+    fetch_city("Kochi", dist = 5000)
+  })
+  expect_error(fetch_city(9.95, 76.25, lat = 9.95, lon = 76.25), "which place")
+})
+
 test_that("mistakes in the arguments are explained", {
   expect_snapshot(error = TRUE, {
     fetch_city("Kochi", distance = 25000)

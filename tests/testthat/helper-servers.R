@@ -13,9 +13,9 @@ kochi_place <- "[{\"lat\": \"9.9679032\", \"lon\": \"76.2444378\", \"name\": \"K
   \"namedetails\": {\"name\": \"Kochi\", \"name:en\": \"Kochi\",
     \"name:ml\": \"\u0d15\u0d4a\u0d1a\u0d4d\u0d1a\u0d3f\"}}]"
 
-# Which layer a request is for, or "place"
-requested <- function(body) {
-  if (is.null(body)) return("place")
+# Which layer a request is for, or "place" for a name, or "reverse" for the name at coordinates
+requested <- function(url, body) {
+  if (is.null(body)) return(if (grepl("/reverse?", url, fixed = TRUE)) "reverse" else "place")
   query <- curl::curl_unescape(body)
   layers <- names(layer_labels)
   layers[vapply(layers, function(l) grepl(overpass_filters(l)[1], query, fixed = TRUE), NA)]
@@ -27,6 +27,8 @@ fake_servers <- function(answers = list(), env = parent.frame()) {
   answers <- utils::modifyList(
     list(
       place = kochi_place,
+      # One place, and not a list of them
+      reverse = sub("^\\[(.*)\\]$", "\\1", kochi_place),
       roads_driving = test_data("kochi-roads_driving.json"),
       roads_all = test_data("kochi-roads_driving.json"),
       sea = test_data("kochi-sea.json"),
@@ -39,7 +41,7 @@ fake_servers <- function(answers = list(), env = parent.frame()) {
   record$asked <- character()
   testthat::local_mocked_bindings(
     http_request = function(url, body = NULL, timeout = 130) {
-      what <- requested(body)
+      what <- requested(url, body)
       record$asked <- c(record$asked, what)
       answer <- answers[[what]]
       if (is.function(answer)) answer() else list(status = 200, text = answer)
