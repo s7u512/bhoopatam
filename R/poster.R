@@ -3,10 +3,10 @@
 #' Start a poster
 #'
 #' `poster()` makes a blank poster of a city. Add layers to it with `+`, such as [layer_roads()]
-#' and [layer_sea()]. Print it to see a preview.
+#' and [layer_sea()], and a title with [poster_title()]. Print it to see a preview.
 #'
 #' Layers are always drawn in the same order, whatever order you add them in: parks, inland water,
-#' sea, roads, and then the fade. Adding a layer again replaces the earlier one.
+#' sea, roads, the fade, and then the text. Adding a part again replaces the earlier one.
 #'
 #' The longer side of the page always shows the full distance the city was fetched with. The
 #' shorter side shows less, so nothing is stretched. Lines grow and shrink with the page.
@@ -24,7 +24,8 @@
 #' @returns A poster.
 #' @examplesIf interactive()
 #' kochi <- fetch_city("Kochi", "India", sea = TRUE, water = TRUE)
-#' poster(kochi) + layer_sea() + layer_water() + layer_roads() + layer_fade()
+#' poster(kochi) + layer_sea() + layer_water() + layer_roads() + layer_fade() +
+#'   poster_title() + poster_subtitle()
 #' poster(kochi, paper = "A3", orientation = "landscape") + layer_roads()
 #' @export
 poster <- function(city, width = NULL, height = NULL, units = c("cm", "mm", "in"),
@@ -79,7 +80,7 @@ page_size <- function(width, height, units, paper, orientation) {
     cli::cli_abort(
       c(
         "Only bhoopatam's own parts can be added to a poster.",
-        "i" = "These are the functions that start with {.code layer_}."
+        "i" = "These are the functions that start with {.code layer_} or {.code poster_}."
       ),
       call = NULL
     )

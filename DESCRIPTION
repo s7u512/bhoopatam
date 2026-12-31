@@ -7,8 +7,8 @@ Authors@R:
 Description: Makes print-quality posters of city maps from 'OpenStreetMap'
     data. Titles can be set in any script, including Indian ones, and coastal
     cities are drawn with their sea, harbours, and backwaters. This version
-    can download map data and preview the map. It cannot add titles or save
-    posters yet.
+    can make and preview posters. It cannot save them or change their theme
+    yet.
 License: GPL-2 | file LICENSE
 URL: https://github.com/s7u512/bhoopatam
 BugReports: https://github.com/s7u512/bhoopatam/issues
@@ -23,6 +23,8 @@ Imports:
     ragg,
     rlang (>= 1.1.0),
     sf,
+    systemfonts (>= 1.1.0),
+    textshaping (>= 1.0.0),
     tools,
     utils
 Suggests:

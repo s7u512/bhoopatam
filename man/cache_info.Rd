@@ -11,7 +11,7 @@ cache_clear(city = NULL)
 }
 \arguments{
 \item{city}{The name of a city to remove, as \code{cache_info()} shows it. If you leave it out,
-everything is removed.}
+everything is removed, including fonts from Google Fonts.}
 }
 \value{
 \code{cache_info()} returns a data frame with one row for each downloaded map.

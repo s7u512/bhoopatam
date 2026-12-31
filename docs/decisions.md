@@ -70,8 +70,13 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 - **Coordinates are shown by default** and can be turned off.
 - **Only Latin text is capitalised and letter-spaced.** It would break other scripts.
 - **Fonts are named, not supplied as files.** The computer is searched first, then Google Fonts.
-  The default is Noto Sans, which has matching fonts for many scripts. If a font lacks the
-  letters needed, the matching Noto Sans is used, and the user is told.
+  The default is Noto Sans, which has matching fonts for many scripts. If a font cannot
+  be found, the call stops. If it lacks the letters needed, the matching Noto Sans is used, and the
+  user is told. A font is never swapped silently.
+- **Lines of text are placed by the real height and depth of their letters**, so hanging and tall
+  letters never touch, whatever the script.
+- **Without a fade behind it, text gets a border** in the colour of the paper, so roads do not run
+  into it. The credit always gets a readable colour, even if the theme's is not.
 
 ## Look
 

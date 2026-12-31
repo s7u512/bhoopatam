@@ -1,7 +1,7 @@
 # Architecture
 
-How bhoopatam fits together. **Status: in progress.** Fetching, the cache, and the map layers are
-built. The rest is planned, and this page is updated as each part is built.
+How bhoopatam fits together. **Status: in progress.** Everything is built except choosing themes,
+`make_poster()`, and saving. Those are planned, and this page is updated as each part is built.
 
 ## The path from city to file
 
@@ -40,6 +40,8 @@ Built:
 | `R/layers.R` | The `layer_*()` functions, and fetching a layer that is missing |
 | `R/blend.R` | Fading the sea into inland water |
 | `R/draw.R` | Drawing the finished poster in the right order, with the credit and the stamp |
+| `R/fonts.R` | Finding fonts on the computer, then on Google Fonts, with the right letters |
+| `R/text.R` | `poster_title()` and `poster_subtitle()`, and turning text into outlines |
 | `R/theme.R` | Reading themes; for now, only the default one |
 | `R/checks.R` | Checking arguments, with messages that name the mistake |
 
@@ -47,14 +49,14 @@ Planned:
 
 | File | Job |
 |---|---|
-| `R/fonts.R` | Finding fonts on the computer, then on Google Fonts |
-| `R/text.R` | Shaping text and turning it into outlines; `poster_title()` and `poster_subtitle()` |
 | `R/theme.R` | Reading and checking theme files; `theme_poster()` and `list_themes()` |
 | `R/save.R` | `save_poster()` |
 | `R/make-poster.R` | `make_poster()` |
 
 ## Known traps
 
+- If a font lacks a letter, `textshaping` quietly takes it from some other font, in any weight. So
+  every line of text is checked for letters from other fonts first.
 - `sf` looks up the map projection again at every step. Dropping it where everything is already in
   metres made the blend about twenty times faster.
 - `osmdata` puts every ring of a lake into one shape, even with several outer shorelines. Repairing

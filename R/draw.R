@@ -2,7 +2,7 @@
 
 # Drawing a finished poster on the current graphics device, which must be the size of the page.
 
-# Always in this order, whatever order the layers were added in
+# Always in this order, whatever order the layers were added in. Text comes after all of them.
 draw_order <- c("parks", "water", "sea", "roads", "fade")
 
 draw_poster <- function(poster) {
@@ -13,6 +13,7 @@ draw_poster <- function(poster) {
     draw_layer(poster$layers[[kind]], poster)
   }
   grid::popViewport()
+  draw_texts(poster)
   draw_credit(poster)
   draw_stamp(poster)
 }
@@ -153,11 +154,11 @@ corner_gap <- 0.02 # of the shorter side
 
 draw_credit <- function(poster) {
   gap <- corner_gap * short_side(poster)
-  grid::grid.text(
-    "\u00a9 OpenStreetMap contributors",
-    x = grid::unit(1, "npc") - grid::unit(gap, "cm"), y = grid::unit(gap, "cm"),
-    just = c("right", "bottom"),
-    gp = grid::gpar(col = poster$theme$text, alpha = 0.5, fontsize = 8 * short_side(poster) / 30)
+  size <- 8 * short_side(poster) / 30
+  credit <- text_outline("\u00a9 OpenStreetMap contributors", small_text_font(), size)
+  draw_outline(
+    credit, poster$width - gap, gap, readable_ink(poster$theme),
+    alpha = 0.6, at = 1, halo = text_halo(poster)
   )
 }
 
@@ -172,7 +173,7 @@ draw_stamp <- function(poster) {
     x = grid::unit(gap + outline$x * size, "cm"),
     y = grid::unit(1, "npc") - grid::unit(gap + outline$y * size, "cm"),
     id = outline$id, rule = "evenodd",
-    gp = grid::gpar(fill = poster$theme$text, col = NA, alpha = 0.6)
+    gp = grid::gpar(fill = readable_ink(poster$theme), col = NA, alpha = 0.6)
   )
 }
 

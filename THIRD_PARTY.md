@@ -15,6 +15,8 @@ Installed separately by R, along with the packages they need. None is copied int
 | ragg | Drawing previews | MIT | https://cran.r-project.org/package=ragg |
 | rlang | Checking arguments, and errors | MIT | https://cran.r-project.org/package=rlang |
 | sf | Map shapes | GPL-2 or MIT | https://cran.r-project.org/package=sf |
+| systemfonts | Finding fonts, and the outlines of letters | MIT | https://cran.r-project.org/package=systemfonts |
+| textshaping | Placing letters correctly in any script | MIT | https://cran.r-project.org/package=textshaping |
 
 `sf` needs `s2`, which is under Apache-2.0. The Universal FOSS Exception covers it.
 
@@ -26,6 +28,11 @@ Installed separately by R, along with the packages they need. None is copied int
 
 The package downloads other map data from OpenStreetMap when it is used. That data is under the same
 licence, which is why every poster must carry the credit.
+
+## Fonts
+
+No fonts are included. They are found on the user's computer, or downloaded from Google Fonts when
+asked for, each under its own licence.
 
 ## Development tools
 

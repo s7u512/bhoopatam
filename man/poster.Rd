@@ -33,11 +33,11 @@ A poster.
 }
 \description{
 \code{poster()} makes a blank poster of a city. Add layers to it with \code{+}, such as \code{\link[=layer_roads]{layer_roads()}}
-and \code{\link[=layer_sea]{layer_sea()}}. Print it to see a preview.
+and \code{\link[=layer_sea]{layer_sea()}}, and a title with \code{\link[=poster_title]{poster_title()}}. Print it to see a preview.
 }
 \details{
 Layers are always drawn in the same order, whatever order you add them in: parks, inland water,
-sea, roads, and then the fade. Adding a layer again replaces the earlier one.
+sea, roads, the fade, and then the text. Adding a part again replaces the earlier one.
 
 The longer side of the page always shows the full distance the city was fetched with. The
 shorter side shows less, so nothing is stretched. Lines grow and shrink with the page.
@@ -48,7 +48,8 @@ carries a tiny bhoopatam logo.
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 kochi <- fetch_city("Kochi", "India", sea = TRUE, water = TRUE)
-poster(kochi) + layer_sea() + layer_water() + layer_roads() + layer_fade()
+poster(kochi) + layer_sea() + layer_water() + layer_roads() + layer_fade() +
+  poster_title() + poster_subtitle()
 poster(kochi, paper = "A3", orientation = "landscape") + layer_roads()
 \dontshow{\}) # examplesIf}
 }

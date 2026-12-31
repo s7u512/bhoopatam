@@ -71,9 +71,9 @@ new_layer <- function(kind, ...) {
 }
 
 #' @export
-print.bhoopatam_layer <- function(x, ...) {
-  cat("A layer of a poster:", x$kind, "\n")
-  cat("Add it with +, as in poster(city) +", sprintf("layer_%s()\n", x$kind))
+print.bhoopatam_part <- function(x, ...) {
+  cat("Part of a poster:", x$kind, "\n")
+  cat("Add it with +, as in poster(city) + ...\n")
   invisible(x)
 }
 

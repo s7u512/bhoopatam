@@ -3,6 +3,7 @@
 # Keeping downloaded cities, so each is only downloaded once.
 #
 # <cache>/places/<hash>.rds            what a name was found to be
+# <cache>/fonts/<name>/                fonts from Google Fonts
 # <cache>/cities/<lat>_<lon>_<m>/      one folder per centre and distance:
 #     city.rds                         its names and position
 #     <layer>.rds                      one file per layer; a layer with nothing in it is kept too
@@ -97,7 +98,7 @@ trim_cache <- function(keep, limit = cache_limit) {
 #' up to 200 MB. When it is full, the cities you have gone longest without using are removed.
 #'
 #' @param city The name of a city to remove, as `cache_info()` shows it. If you leave it out,
-#'   everything is removed.
+#'   everything is removed, including fonts from Google Fonts.
 #' @returns `cache_info()` returns a data frame with one row for each downloaded map.
 #'   `cache_clear()` returns the number of maps it removed, invisibly.
 #' @examples

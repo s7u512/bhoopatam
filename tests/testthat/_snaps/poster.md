@@ -44,7 +44,7 @@
     Condition
       Error:
       ! Only bhoopatam's own parts can be added to a poster.
-      i These are the functions that start with `layer_`.
+      i These are the functions that start with `layer_` or `poster_`.
     Code
       layer_roads(width = 0)
     Condition

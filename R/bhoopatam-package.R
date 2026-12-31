@@ -6,7 +6,7 @@
 #' The name is Malayalam for "map".
 #'
 #' **This version is not finished.** It can download the map of a city with [fetch_city()] and
-#' show a preview with [poster()], but it cannot add titles or save posters. The plan is in the
+#' preview a [poster()] of it, but it cannot save posters or change their theme. The plan is in the
 #' project's [roadmap](https://github.com/s7u512/bhoopatam/blob/main/ROADMAP.md).
 #'
 #' @keywords internal

@@ -1,0 +1,105 @@
+# SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
+
+malayalam <- "\u0d15\u0d4a\u0d1a\u0d4d\u0d1a\u0d3f"
+
+named_city <- function() {
+  city <- tiny_city()
+  city$local_names <- c(ml = malayalam, hi = "\u0915\u094b\u091a\u0940")
+  city
+}
+
+test_that("titles and subtitles use the words asked for", {
+  local_any_font()
+  city <- named_city()
+  words <- function(part) (poster(city) + part)[[part$kind]]$words
+
+  expect_equal(words(poster_title()), "TINY")
+  expect_equal(words(poster_title("local", language = "ml")), malayalam)
+  expect_equal(words(poster_title("Home", caps = FALSE)), "Home")
+  expect_equal(words(poster_subtitle()), "INDIA")
+  expect_equal(words(poster_subtitle("city")), "TINY")
+  expect_equal(words(poster_subtitle(malayalam)), malayalam)
+  expect_null(words(poster_subtitle(NULL)))
+})
+
+test_that("only Latin text is capitalised and spaced out", {
+  expect_true(is_latin("S\u00e3o Paulo"))
+  expect_true(is_latin("2026"))
+  expect_false(is_latin(malayalam))
+  expect_false(is_latin("\u041c\u043e\u0441\u043a\u0432\u0430"))
+})
+
+test_that("names that are not known are explained", {
+  local_any_font()
+  city <- named_city()
+  nowhere <- city
+  nowhere$country <- NA_character_
+  expect_snapshot(error = TRUE, {
+    poster_title("local")
+    poster(city) + poster_title("local", language = "ta")
+    poster(nowhere) + poster_subtitle()
+    poster_title(size = "big")
+  })
+})
+
+test_that("Malayalam letters are joined", {
+  font <- pick_style(installed_fonts(), "Noto Sans Malayalam", bold = TRUE)
+  skip_if(is.null(font), "Noto Sans Malayalam is not installed")
+  # The double "cha" is typed as three characters, and drawn as one
+  expect_equal(nrow(shape_line("\u0d1a\u0d4d\u0d1a", font, 40)$shape), 1)
+  expect_true(has_letters(font, malayalam))
+})
+
+# How much of a strip of the page is not the colour of the paper. All in cm from the bottom left.
+ink_in <- function(picture, poster, x, y) {
+  columns <- ceiling(x / poster$width * ncol(picture))
+  rows <- ceiling((1 - rev(y) / poster$height) * nrow(picture))
+  strip <- picture[seq(rows[1], rows[2]), seq(max(1, columns[1]), columns[2])]
+  mean(strip != picture[nrow(picture) / 2, 1])
+}
+
+test_that("letters that hang low do not touch the line under the title", {
+  local_any_font()
+  p <- poster(tiny_city()) +
+    poster_title("gypq", caps = FALSE) +
+    poster_subtitle("gypq", caps = FALSE)
+  picture <- look(p, dpi = 100)
+  expect_equal(ink_in(picture, p, x = c(8, 22), y = c(3.85, 4)), 0)
+  expect_gt(ink_in(picture, p, x = c(8, 22), y = c(4.1, 5)), 0)
+  # Nor do the tall letters under it
+  expect_equal(ink_in(picture, p, x = c(8, 22), y = c(3.5, 3.65)), 0)
+})
+
+test_that("a long title is made smaller to fit the page", {
+  local_any_font()
+  p <- poster(tiny_city()) + poster_title("A Very Long Name for Such a Tiny City Indeed")
+  picture <- look(p)
+  expect_equal(ink_in(picture, p, x = c(0, 2.2), y = c(4, 6)), 0)
+  expect_equal(ink_in(picture, p, x = c(27.8, 30), y = c(4, 6)), 0)
+  expect_gt(ink_in(picture, p, x = c(3, 27), y = c(4, 6)), 0)
+})
+
+test_that("text follows the size of the page, unless a size is given", {
+  local_any_font()
+  height <- function(...) {
+    p <- poster(tiny_city(), ...) + poster_title("H")
+    outline <- fitted_outline("H", any_font(), 40 * short_side(p) / 30, p)
+    max(outline$y) / short_side(p)
+  }
+  expect_equal(height(paper = "A5"), height(paper = "A1"), tolerance = 0.02)
+})
+
+test_that("without a fade, text gets a border so the map does not run into it", {
+  city <- tiny_city()
+  roads <- poster(city) + layer_roads()
+  expect_false(is.null(text_halo(roads)))
+  expect_null(text_halo(roads + layer_fade()))
+  expect_false(is.null(text_halo(roads + layer_fade(bottom = 0))))
+})
+
+test_that("the credit is readable even if the theme's text is not", {
+  theme <- read_theme("bhoopatam_light")
+  expect_equal(readable_ink(theme), theme$text)
+  theme$text <- theme$bg
+  expect_gt(contrast(readable_ink(theme), theme$bg), 4.5)
+})

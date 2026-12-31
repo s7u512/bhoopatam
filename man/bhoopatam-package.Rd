@@ -11,7 +11,7 @@ The name is Malayalam for "map".
 }
 \details{
 \strong{This version is not finished.} It can download the map of a city with \code{\link[=fetch_city]{fetch_city()}} and
-show a preview with \code{\link[=poster]{poster()}}, but it cannot add titles or save posters. The plan is in the
+preview a \code{\link[=poster]{poster()}} of it, but it cannot save posters or change their theme. The plan is in the
 project's \href{https://github.com/s7u512/bhoopatam/blob/main/ROADMAP.md}{roadmap}.
 }
 \seealso{
