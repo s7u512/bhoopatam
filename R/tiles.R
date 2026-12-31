@@ -58,8 +58,7 @@ tile_path <- function(tiles) cache_dir("tiles", sprintf("%d_%d.rds", tiles$x, ti
 # Downloading --------------------------------------------------------------------------------
 
 tiles_url <- function() {
-  chosen_server("bhoopatam.tiles_url", "BHOOPATAM_TILES_URL") %||%
-    "https://tiles.openfreemap.org/planet"
+  chosen_server("bhoopatam.tiles_url", "BHOOPATAM_TILES_URL") %||% our_service("tiles")
 }
 
 # The address of a tile, with {z}, {x}, and {y} to fill in. It changes with every new edition of the

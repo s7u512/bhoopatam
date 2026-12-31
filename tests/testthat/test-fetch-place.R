@@ -191,36 +191,6 @@ test_that("places are looked up at most once a second, and another server can be
   expect_match(servers$urls[3], "https://names.example/nominatim/reverse?", fixed = TRUE)
 })
 
-test_that("everyone can be moved to another service, and trouble with that is harmless", {
-  local_test_cache()
-  home <- "https://nominatim.openstreetmap.org/"
-  file <- function(address) sprintf("{\"nominatim\": \"%s\"}", address)
-  new_session <- function(answer) {
-    services$nominatim <- NULL
-    fake_servers(list(services = answer), env = parent.frame())
-  }
-
-  # No file yet, no connection, and nonsense
-  for (answer in list(says(404), function(url) stop("offline"), "<html>", file("not an address"))) {
-    new_session(answer)
-    expect_equal(nominatim_url(), home)
-  }
-
-  servers <- new_session(file("https://names.example/"))
-  find_place("Kochi")
-  find_place("Aluva")
-  expect_equal(servers$asked, c("services", "place", "place"))
-  expect_equal(host_of(servers$urls[2]), "names.example")
-  # The last answer still counts when there is no new one
-  new_session(says("silent"))
-  expect_equal(nominatim_url(), "https://names.example/")
-  # The user's own choice comes first, and then nobody is asked
-  servers <- new_session(file(home))
-  withr::local_options(bhoopatam.nominatim_url = "https://mine.example/")
-  expect_equal(nominatim_url(), "https://mine.example/")
-  expect_length(servers$asked, 0)
-})
-
 test_that("a name can have several parts", {
   local_test_cache()
   asked <- NULL

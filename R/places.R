@@ -7,37 +7,8 @@
 # without an update.
 
 nominatim_url <- function() {
-  url <- chosen_server("bhoopatam.nominatim_url", "BHOOPATAM_NOMINATIM_URL") %||% our_nominatim()
+  url <- chosen_server("bhoopatam.nominatim_url", "BHOOPATAM_NOMINATIM_URL") %||% our_service("nominatim")
   sub("/*$", "/", url)
-}
-
-# If Nominatim asks us to stop using it, changing this file in our repository moves everyone to
-# another service, without an update of the package.
-services_url <- "https://raw.githubusercontent.com/s7u512/bhoopatam/main/services.json"
-
-services <- new.env(parent = emptyenv()) # what the file said, so it is only asked once a session
-
-our_nominatim <- function() {
-  if (is.null(services$nominatim)) {
-    path <- cache_dir("services.rds")
-    said <- ask_services()
-    if (!is.null(said)) cache_write(said, path)
-    # Without an answer, the last one still counts
-    services$nominatim <- said %||% cache_read(path)$value %||% "https://nominatim.openstreetmap.org/"
-  }
-  services$nominatim
-}
-
-# The address in the file, or NULL for any kind of trouble, which must never stop a poster
-ask_services <- function() {
-  tryCatch(
-    {
-      res <- http_request(services_url, timeout = 5)
-      address <- if (res$status == 200) jsonlite::fromJSON(as_text(res$content))$nominatim
-      if (rlang::is_string(address) && grepl("^https://[^/]+/", address)) address
-    },
-    error = function(e) NULL
-  )
 }
 
 nominatim_details <- "&format=jsonv2&accept-language=en&addressdetails=1&namedetails=1"

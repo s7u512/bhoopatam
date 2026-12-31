@@ -70,7 +70,7 @@ local_test_cache <- function(env = parent.frame()) {
     rm(list = ls(refusals_seen), envir = refusals_seen)
     lookups$last <- NULL
     # Most tests are not about the file with addresses, so it counts as read
-    services$nominatim <- "https://nominatim.openstreetmap.org/"
+    services$known <- first_services
   }
   forget()
   withr::defer(forget(), envir = env)
