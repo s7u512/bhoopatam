@@ -1,10 +1,16 @@
 # Roadmap
 
-**Status:** in development. Everything planned for 0.1.0 is built. The README, help pages,
-and a final check are left.
+**Status:** in development. The features planned for 0.1.0 are built. Where the data comes from,
+the README, help pages, and a final check are left.
 
 ## 0.1.0
 
+- [ ] **Top priority:** follow [Nominatim's usage policy](https://operations.osmfoundation.org/policies/nominatim/)
+  in full. It finds places by name, on donated servers.
+  - Let the service be switched without updating the package
+  - Never send more than one request a second, even from a loop
+  - Link to the policy in the help pages and the README
+- [ ] Choose where the map data comes from, now that overpass-api.de is not used
 - [x] Package skeleton and project files
 - [x] `fetch_place()` and the cache
 - [x] `poster()` and the map layers
