@@ -34,7 +34,7 @@ Authors:
 
 Other contributors:
 \itemize{
-  \item Ankur Gupta (Six themes, adapted from maptoposter) [copyright holder]
+  \item Ankur Gupta (Five themes, adapted from maptoposter) [copyright holder]
 }
 
 }

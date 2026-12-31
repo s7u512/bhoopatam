@@ -4,12 +4,11 @@ Parts of this package that are not only the work of its authors
 Themes adapted from maptoposter
 -------------------------------
 
-Files: inst/themes/blueprint.json, emerald.json, japanese_ink.json,
-       midnight_blue.json, neon_cyberpunk.json, terracotta.json
+Files: inst/themes/blueprint.json, emerald.json, midnight_blue.json,
+       neon_cyberpunk.json, terracotta.json
 Source: https://github.com/originalankur/maptoposter
 Changes: separate colours for the sea and for footpaths were added, and the
-colours of water and parks were changed. japanese_ink also has other colours
-for its main roads.
+colours of water and parks were changed.
 
 MIT License
 

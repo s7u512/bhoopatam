@@ -14,7 +14,7 @@ theme_file <- function(..., drop = NULL, env = parent.frame()) {
 
 test_that("every theme can be told apart and read: sea from water, water from paper, and text", {
   themes <- list_themes()
-  expect_equal(as.vector(table(themes$kind)), c(6, 6))
+  expect_equal(as.vector(table(themes$kind)), c(7, 5))
   for (name in themes$theme) {
     theme <- read_theme(name)
     expect_gt(contrast(theme$text, theme$bg), 4.5)

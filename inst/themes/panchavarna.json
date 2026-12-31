@@ -1,0 +1,15 @@
+{
+  "name": "Panchavarna",
+  "bg": "#6E1410",
+  "text": "#F4EBD6",
+  "fade": "#1A1410",
+  "sea": "#173B2A",
+  "water": "#2F6B4F",
+  "parks": "#4F7A2E",
+  "road_motorway": "#F4EBD6",
+  "road_primary": "#E7B444",
+  "road_secondary": "#D9A02B",
+  "road_tertiary": "#B07A1C",
+  "road_residential": "#9E4A22",
+  "road_path": "#8A3018"
+}

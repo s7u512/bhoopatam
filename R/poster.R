@@ -45,7 +45,7 @@ poster <- function(place, width = NULL, height = NULL, units = c("cm", "mm", "in
     list(
       place = place, width = size[[1]], height = size[[2]],
       size_chosen = !is.null(paper) || !is.null(width) || !is.null(height),
-      layers = list(), theme = read_theme("bhoopatam_light"), download = download
+      layers = list(), theme = read_theme("bhoopatam_dark"), download = download
     ),
     class = "bhoopatam_poster"
   )

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
 
-theme <- read_theme("bhoopatam_light")
+theme <- read_theme("bhoopatam_dark")
 
 test_that("roads run over water and sea, whatever order the layers are added in", {
   place <- tiny_place()

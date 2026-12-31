@@ -45,10 +45,10 @@ credited too. That is why every poster must carry both names.
 
 | Files in `inst/themes/` | Licence | Source |
 |---|---|---|
-| `blueprint`, `emerald`, `japanese_ink`, `midnight_blue`, `neon_cyberpunk`, `terracotta` (all changed) | MIT, © 2026 Ankur Gupta | https://github.com/originalankur/maptoposter |
+| `blueprint`, `emerald`, `midnight_blue`, `neon_cyberpunk`, `terracotta` (all changed) | MIT, © 2026 Ankur Gupta | https://github.com/originalankur/maptoposter |
 | `faded_film`, `mono_contrast`, `teal_orange` (our light theme, with a colour look applied) | The looks are CC0-1.0 | https://github.com/storytold/craft-libs, `crates/cms/src/lutfile.rs` |
 
-The other three are our own work.
+The other four are our own work.
 
 ## Fonts
 

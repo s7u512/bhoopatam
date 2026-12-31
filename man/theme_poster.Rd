@@ -5,7 +5,7 @@
 \alias{list_themes}
 \title{Choose the colours of a poster}
 \usage{
-theme_poster(theme = "bhoopatam_light", ...)
+theme_poster(theme = "bhoopatam_dark", ...)
 
 list_themes()
 }

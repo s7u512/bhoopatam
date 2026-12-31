@@ -5,7 +5,7 @@ Authors@R:
     c(person("s7u512", email = "128656439+s7u512@users.noreply.github.com",
              role = c("aut", "cre", "cph")),
       person("Ankur", "Gupta", role = "cph",
-             comment = "Six themes, adapted from maptoposter"))
+             comment = "Five themes, adapted from maptoposter"))
 Description: Makes print-quality map posters of cities, towns, and other places
     from 'OpenStreetMap' data. Titles can be set in any script, including Indian ones, and coastal
     cities are drawn with their sea, harbours, and backwaters. Posters are

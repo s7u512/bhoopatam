@@ -42,7 +42,7 @@
 #' poster(kochi) + layer_sea() + layer_roads() + theme_poster("laterite")
 #' poster(kochi) + layer_sea() + layer_roads() + theme_poster("blueprint", sea = "#081428")
 #' @export
-theme_poster <- function(theme = "bhoopatam_light", ...) {
+theme_poster <- function(theme = "bhoopatam_dark", ...) {
   check_text(theme, "theme")
   colours <- check_colours(read_theme(theme), list(...))
   structure(list(kind = "theme", colours = colours), class = c("bhoopatam_theme", "bhoopatam_part"))
