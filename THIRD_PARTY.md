@@ -69,6 +69,8 @@ need.
 | pkgload | Loading the package while working on it | MIT | https://cran.r-project.org/package=pkgload |
 | rcmdcheck | Running R's package check | MIT | https://cran.r-project.org/package=rcmdcheck |
 | withr | Tidying up after tests | MIT | https://cran.r-project.org/package=withr |
+| r-lib/actions | The automatic checks on GitHub; `.github/workflows/check.yaml` is based on an example | CC0-1.0 | https://github.com/r-lib/actions |
+| actions/checkout | Getting the files for those checks | MIT | https://github.com/actions/checkout |
 | ImageMagick | Putting the pictures in the README together | ImageMagick | https://imagemagick.org |
 | vectorcraft-cli | Building the logo | MIT and Apache-2.0, with parts under others | https://github.com/storytold/vectorcraft |
 | renv | Pinning versions; its `renv/activate.R` is committed here | MIT | https://cran.r-project.org/package=renv |

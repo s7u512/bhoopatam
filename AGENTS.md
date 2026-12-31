@@ -83,6 +83,7 @@ Indian scripts and coastal cities are first-class.
 - `inst/`: files installed with the package, such as themes and the stamp.
 - `design/`: the logo and the script that builds it.
 - `data-raw/`: scripts that make the names of countries, the test tiles, and the README's pictures.
+- `.github/workflows/check.yaml`: runs the full check on GNU/Linux, Windows, and macOS.
 - `services.json`: the addresses of the services. Every installed copy reads it from `main`, so it MUST NOT
   be moved or renamed.
 - `README.md` and `FAQ.md`: for users. `data-raw/readme_posters.R` makes the pictures.
