@@ -137,25 +137,6 @@ test_that("page sizes can be given in other units", {
   expect_equal(poster(place, width = 10, units = "in")$height, 30)
 })
 
-# Prints a poster in a window, and returns the colours in it. If the window is `resized`, the plot is
-# replayed at the new size, as RStudio does.
-preview <- function(poster, size, resized = NULL) {
-  window <- function(size, draw) {
-    capture <- ragg::agg_capture(size[1], size[2], units = "px", background = "transparent")
-    device <- grDevices::dev.cur()
-    on.exit(grDevices::dev.off(device))
-    grDevices::dev.control("enable")
-    recorded <- draw()
-    list(colours = capture(native = FALSE), recorded = recorded)
-  }
-  first <- window(size, function() {
-    suppressMessages(print(poster))
-    grDevices::recordPlot()
-  })
-  if (is.null(resized)) return(first$colours)
-  window(resized, function() grDevices::replayPlot(first$recorded))$colours
-}
-
 painted <- function(colours) grDevices::col2rgb(colours, alpha = TRUE)["alpha", ] > 0
 
 test_that("the preview fills its window, also after the window is resized", {

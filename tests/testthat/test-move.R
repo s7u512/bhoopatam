@@ -20,6 +20,8 @@ test_that("a map can be moved by coordinates, by metres, and closer", {
   expect_gt(there$lat, kochi$lat)
   expect_lt(there$lon, kochi$lon)
 
+  expect_match(format(move(zoom = 1.5))[1], ", 2.67 km", fixed = TRUE)
+
   # The rest stays, and so does the original
   expect_equal(there$name, "Kochi")
   expect_equal(there$local_names, kochi$local_names)
@@ -98,4 +100,35 @@ test_that("a design can be used for another place, and its title follows", {
     update_poster(make_poster(home, sea = TRUE), place = tiny_place("roads")),
     class = "bhoopatam_error_missing_layer"
   )
+})
+
+test_that("each update of the frame goes on from the last poster shown", {
+  local_test_cache()
+  local_any_font()
+  fake_servers()
+  seen$last <- NULL
+  withr::defer(seen$last <- NULL)
+  expect_snapshot(error = TRUE, update_frame(north = 500))
+
+  p <- make_poster(fake_place(sea = TRUE), sea = TRUE, theme = "laterite", paper = "A5")
+  preview(p, c(200, 200))
+  south <- function() suppressMessages(update_frame(north = -500))
+  km_south <- function(poster) (p$place$lat - poster$place$lat) * 111
+  first <- south()
+  expect_equal(km_south(first), 0.5, tolerance = 0.02)
+  expect_equal(km_south(south()), 1, tolerance = 0.02)
+  expect_message(update_frame(9.96, 76.25, zoom = 2), "Centre: 9.9600, 76.2500. Reach: 2 km", fixed = TRUE)
+
+  # The design stays, and so do the user's own posters
+  kept <- last_poster()
+  expect_equal(kept$place$distance, 2000)
+  same <- c("layers", "title", "subtitle", "theme", "width", "height")
+  expect_equal(kept[same], p[same])
+  expect_equal(p$place$lat, 9.975)
+  expect_equal(km_south(first), 0.5, tolerance = 0.02)
+
+  # A mistake does not lose the view
+  expect_error(update_frame(zoom = 100), "would show")
+  expect_equal(last_poster(), kept)
+  expect_snapshot(error = TRUE, update_frame(p, north = 500))
 })

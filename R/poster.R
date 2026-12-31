@@ -95,6 +95,7 @@ add_part <- function(part, poster) UseMethod("add_part")
 
 #' @export
 print.bhoopatam_poster <- function(x, ...) {
+  seen$last <- x
   grid::grid.newpage()
   grid::grid.draw(grid::gTree(poster = x, drawn = new.env(), cl = "bhoopatam_preview"))
   invisible(x)

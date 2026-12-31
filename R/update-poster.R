@@ -5,22 +5,24 @@
 #' `update_poster()` keeps the design of a poster, and changes what it shows and on what page. To
 #' change the design itself, add parts with `+`: a new theme, title, or layer replaces the old one.
 #'
+#' To find the right view by trying, [update_frame()] is quicker.
+#'
 #' With `place`, the same design is used for another place. A title such as `"name"` or `"local"`
 #' follows the new place, and a title you typed yourself stays. If the new place does not have a
 #' layer that the poster shows, you are asked whether to download it, as in [layers].
 #'
 #' @param poster A poster from [poster()] or [make_poster()].
 #' @param place Another place, from [fetch_place()].
-#' @inheritParams move_place
+#' @inheritParams update_frame
 #' @inheritParams poster
-#' @returns A poster. The original is not changed.
+#' @returns A poster. The original is not changed, so give the result a name to keep it.
 #' @examplesIf interactive()
 #' mumbai <- fetch_place("Mumbai", "India", sea = TRUE)
 #' p <- make_poster(mumbai, sea = TRUE, theme = "teal_orange")
-#' update_poster(p, north = 2000, zoom = 1.3)
-#' update_poster(p, 18.9277, 72.8342)
-#' update_poster(p, paper = "A3")
-#' update_poster(p, place = fetch_place("Kochi", "India", sea = TRUE))
+#' p <- update_poster(p, north = 2000, zoom = 1.3)
+#' p <- update_poster(p, 18.9277, 72.8342)
+#' large <- update_poster(p, paper = "A3")
+#' kochi <- update_poster(p, place = fetch_place("Kochi", "India", sea = TRUE))
 #' @export
 update_poster <- function(poster, ..., north = 0, east = 0, zoom = NULL, distance = NULL,
                           place = NULL, width = NULL, height = NULL, units = c("cm", "mm", "in"),

@@ -1,27 +1,75 @@
 # SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
 
-#' Move or zoom a map
+#' Find the right view
 #'
-#' `move_place()` changes the centre of a map and how close it is, in any combination. The new map
-#' has the same name and the same layers. Only the parts that are not there yet are downloaded, so
-#' small changes are quick, and zooming in downloads nothing.
+#' `update_frame()` moves or zooms the last poster you saw, and shows it again. Each call goes on from
+#' the view before it, so you can run the same line again to go further. When you like what you see,
+#' keep it with `last_poster()`.
 #'
-#' To move a poster that you have already made, use [update_poster()].
+#' The last poster you saw is the last one that was printed, or that `update_frame()` returned. Your
+#' own variables are not changed: after `update_frame()`, a poster you called `p` still has its old
+#' view, until you run `p <- last_poster()`.
 #'
-#' @param place A place from [fetch_place()].
+#' The new centre and reach are shown each time. Give them to [fetch_place()] to get the same view in
+#' a script. To change a poster in a script, or its page or place, use [update_poster()].
+#'
+#' Only the parts of the map that are not there yet are downloaded, so small changes are quick, and
+#' zooming in downloads nothing.
+#'
 #' @param ... A new centre, as a latitude and a longitude in degrees. You can paste them as a map
 #'   website gives them, with or without quotes.
 #' @param north,east How far to move the map, in metres. Negative numbers move it south and west.
 #' @param zoom How much closer to look, compared with now. `2` is twice as close, and `0.5` shows
 #'   twice as much.
 #' @param distance How far the map reaches, in metres, instead of `zoom`.
-#' @returns A place. The original is not changed.
+#' @returns A poster.
 #' @examplesIf interactive()
 #' mumbai <- fetch_place("Mumbai", "India", sea = TRUE)
-#' move_place(mumbai, 18.9277, 72.8342)
-#' move_place(mumbai, north = 2000, east = -500)
-#' move_place(mumbai, "18.9277, 72.8342", zoom = 1.5)
+#' p <- make_poster(mumbai, sea = TRUE)
+#' p
+#' update_frame(north = -4000)
+#' update_frame(north = -4000) # 8 km south by now
+#' update_frame(zoom = 1.5)
+#' p <- last_poster()
 #' @export
+update_frame <- function(..., north = 0, east = 0, zoom = NULL, distance = NULL) {
+  given <- list(...)
+  if (length(given) > 0 && inherits(given[[1]], "bhoopatam_poster")) {
+    cli::cli_abort(
+      c(
+        "{.fn update_frame} works on the last poster you saw, so it does not take one.",
+        "i" = "To move a certain poster, use {.code p <- update_poster(p, ...)}."
+      ),
+      call = NULL
+    )
+  }
+  poster <- last_poster()
+  poster$place <- move_place(
+    poster$place, ..., north = north, east = east, zoom = zoom, distance = distance
+  )
+  place <- poster$place
+  centre <- sprintf("%.4f, %.4f", place$lat, place$lon)
+  cli::cli_inform("Centre: {centre}. Reach: {signif(place$distance / 1000, 3)} km.")
+  # Noted here too, because a result that is given a name is not printed
+  seen$last <- poster
+  poster
+}
+
+seen <- new.env(parent = emptyenv()) # the last poster that was shown
+
+#' @rdname update_frame
+#' @export
+last_poster <- function() {
+  seen$last %||% cli::cli_abort(
+    c(
+      "No poster has been shown yet.",
+      "i" = "Make one with {.fn make_poster}, and print it first."
+    ),
+    call = NULL
+  )
+}
+
+# The same place with a new frame. Only the parts that are not there yet are downloaded.
 move_place <- function(place, ..., north = 0, east = 0, zoom = NULL, distance = NULL) {
   check_place(place)
   frame <- new_frame(place, list(...), north, east, zoom, distance)

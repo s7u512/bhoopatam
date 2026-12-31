@@ -243,7 +243,7 @@ format.bhoopatam_place <- function(x, ...) {
     paste0(cli::symbol$tick, " ", label, none)
   }, "")
   c(
-    sprintf("%s (%s), %s km", place, format_position(x$lat, x$lon), format(x$distance / 1000)),
+    sprintf("%s (%s), %s km", place, format_position(x$lat, x$lon), signif(x$distance / 1000, 3)),
     paste(marks, collapse = "   ")
   )
 }

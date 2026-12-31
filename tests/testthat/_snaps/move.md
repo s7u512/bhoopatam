@@ -38,3 +38,21 @@
       ! `place` must be a downloaded place, and not its name.
       i Get one with `fetch_place()`.
 
+# each update of the frame goes on from the last poster shown
+
+    Code
+      update_frame(north = 500)
+    Condition
+      Error:
+      ! No poster has been shown yet.
+      i Make one with `make_poster()`, and print it first.
+
+---
+
+    Code
+      update_frame(p, north = 500)
+    Condition
+      Error:
+      ! `update_frame()` works on the last poster you saw, so it does not take one.
+      i To move a certain poster, use `p <- update_poster(p, ...)`.
+

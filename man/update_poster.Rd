@@ -43,13 +43,15 @@ twice as much.}
 \item{orientation}{\code{"portrait"} or \code{"landscape"}. Only used with \code{paper}.}
 }
 \value{
-A poster. The original is not changed.
+A poster. The original is not changed, so give the result a name to keep it.
 }
 \description{
 \code{update_poster()} keeps the design of a poster, and changes what it shows and on what page. To
 change the design itself, add parts with \code{+}: a new theme, title, or layer replaces the old one.
 }
 \details{
+To find the right view by trying, \code{\link[=update_frame]{update_frame()}} is quicker.
+
 With \code{place}, the same design is used for another place. A title such as \code{"name"} or \code{"local"}
 follows the new place, and a title you typed yourself stays. If the new place does not have a
 layer that the poster shows, you are asked whether to download it, as in \link{layers}.
@@ -58,9 +60,9 @@ layer that the poster shows, you are asked whether to download it, as in \link{l
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 mumbai <- fetch_place("Mumbai", "India", sea = TRUE)
 p <- make_poster(mumbai, sea = TRUE, theme = "teal_orange")
-update_poster(p, north = 2000, zoom = 1.3)
-update_poster(p, 18.9277, 72.8342)
-update_poster(p, paper = "A3")
-update_poster(p, place = fetch_place("Kochi", "India", sea = TRUE))
+p <- update_poster(p, north = 2000, zoom = 1.3)
+p <- update_poster(p, 18.9277, 72.8342)
+large <- update_poster(p, paper = "A3")
+kochi <- update_poster(p, place = fetch_place("Kochi", "India", sea = TRUE))
 \dontshow{\}) # examplesIf}
 }

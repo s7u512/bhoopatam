@@ -22,8 +22,10 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   call. Both give the same poster.
 - **`+` changes the design, and `update_poster()` changes what it shows**: the frame, the page, or
   the place. A design can be used for another place, and its title follows.
-- **`move_place()` moves a map** by coordinates, by metres, or with `zoom`, which is compared with
-  now: `2` is twice as close.
+- **`update_frame()` is for finding the right view by hand.** It moves or zooms the last poster shown,
+  and each call goes on from the one before. `last_poster()` keeps the result, as `last_plot()` does
+  in ggplot2. No variable changes behind the user's back, so `update_poster()` returns a new poster,
+  as R functions do. `zoom` is compared with now: `2` is twice as close.
 - **`poster()` starts empty**, as `ggplot()` does.
 - **Posters are drawn with `grid`**, R's own graphics system, which ggplot2 is built on. The `+`
   feels the same, with one large dependency less.

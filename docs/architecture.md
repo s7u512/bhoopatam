@@ -33,7 +33,7 @@ fetch_place()  ->  poster()  ->  + layers, text, theme  ->  save_poster()
 | `R/tiles.R` | Which tiles a map needs, downloading them, and reading the layers in them |
 | `R/shapes.R` | Joining the tiles into roads, lakes, parks, and the sea, in metres |
 | `R/cache.R` | Saving and removing downloaded data; `cache_info()` and `cache_clear()` |
-| `R/move-place.R` | `move_place()`, and working out a new frame |
+| `R/update-frame.R` | `update_frame()`, `last_poster()`, and working out a new frame |
 | `R/poster.R` | `poster()`, page sizes, adding parts with `+`, and the preview |
 | `R/layers.R` | The `layer_*()` functions, and fetching a layer that is missing |
 | `R/blend.R` | Fading the sea into inland water |
