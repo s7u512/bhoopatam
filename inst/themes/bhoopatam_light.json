@@ -1,0 +1,15 @@
+{
+  "name": "Bhoopatam Light",
+  "bg": "#FAF8F5",
+  "text": "#2C2C2C",
+  "fade": "#FAF8F5",
+  "sea": "#429EF5",
+  "water": "#42C2F5",
+  "parks": "#2FA34A80",
+  "road_motorway": "#8B2500",
+  "road_primary": "#8B2500",
+  "road_secondary": "#6A6A6A",
+  "road_tertiary": "#909090",
+  "road_residential": "#B8B8B8",
+  "road_path": "#A39C92"
+}

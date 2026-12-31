@@ -1,0 +1,133 @@
+# SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
+
+theme <- read_theme("bhoopatam_light")
+
+test_that("roads run over water and sea, whatever order the layers are added in", {
+  city <- tiny_city()
+  one <- poster(city) + layer_roads(width = 5) + layer_water() + layer_sea()
+  other <- poster(city) + layer_sea() + layer_water() + layer_roads(width = 5)
+  picture <- look(one)
+  expect_equal(colour_at(picture, one, 500, 0), theme$road_motorway)
+  expect_identical(picture, look(other))
+})
+
+test_that("the sea fades into inland water, and only near where they meet", {
+  city <- tiny_city()
+  blended <- poster(city) + layer_sea() + layer_water()
+  picture <- look(blended)
+  expect_equal(colour_at(picture, blended, -950, 900), theme$sea)
+  expect_equal(colour_at(picture, blended, 900, 0), theme$water)
+  expect_false(colour_at(picture, blended, -480, 0) %in% c(theme$sea, theme$water))
+  expect_false(colour_at(picture, blended, -520, 0) %in% c(theme$sea, theme$water))
+  # Land beside the river mouth stays land
+  expect_equal(colour_at(picture, blended, -450, 200), theme$bg)
+
+  plain <- poster(city) + layer_sea(blend = FALSE) + layer_water()
+  picture <- look(plain)
+  expect_equal(colour_at(picture, plain, -480, 0), theme$water)
+  expect_equal(colour_at(picture, plain, -520, 0), theme$sea)
+})
+
+test_that("a wider opening gets a longer fade, up to a limit", {
+  reach <- function(width) {
+    box <- function(x1, x2, y) {
+      sf::st_sfc(sf::st_polygon(list(cbind(c(x1, x2, x2, x1, x1), c(-y, -y, y, y, -y)))))
+    }
+    sea <- box(-9000, 0, 9000)
+    river <- box(0, 9000, width / 2)
+    inland <- Filter(
+      function(s) sf::st_bbox(s$shape)[["xmin"]] > -1,
+      blend_shapes(sea, river, "#000000", "#FFFFFF")
+    )
+    max(vapply(inland, function(s) sf::st_bbox(s$shape)[["xmax"]], 0))
+  }
+  expect_gt(reach(300), reach(100) * 2)
+  expect_lt(reach(3000), blend_max + 10)
+})
+
+test_that("a lake that does not reach the sea keeps its own colour", {
+  square <- sf::st_sfc(sf::st_polygon(list(cbind(c(0, 1, 1, 0, 0), c(0, 0, 1, 1, 0)))) * 100)
+  expect_length(blend_shapes(square, square + c(500, 0), "#000000", "#FFFFFF"), 0)
+})
+
+test_that("lines get thinner with distance and thicker close up, within a limit", {
+  expect_equal(distance_factor(10000), 1)
+  expect_lt(distance_factor(20000), 1)
+  expect_gt(distance_factor(5000), 1)
+  expect_equal(distance_factor(500), distance_factor(1000))
+})
+
+test_that("the longer side shows the full distance, and nothing is stretched", {
+  city <- tiny_city()
+  for (side in c("portrait", "landscape")) {
+    page <- poster(city, paper = "A5", orientation = side)
+    view <- map_viewport(page)
+    metres <- c(diff(view$xscale), diff(view$yscale))
+    expect_equal(max(metres), 2000)
+    expect_equal(metres[1] / page$width, metres[2] / page$height)
+  }
+})
+
+test_that("the credit and the stamp are on every poster, over whatever is there", {
+  city <- tiny_city()
+  for (p in list(poster(city), poster(city) + layer_sea() + layer_fade(strength = 1))) {
+    picture <- look(p, dpi = 100)
+    size <- nrow(picture)
+    colours <- function(rows, columns) {
+      length(unique(c(picture[ceiling(rows * size), ceiling(columns * size)])))
+    }
+    expect_gt(colours(seq(0.02, 0.044, 0.002), seq(0.02, 0.044, 0.002)), 1)
+    expect_gt(colours(seq(0.965, 0.98, 0.001), seq(0.8, 0.98, 0.001)), 1)
+  }
+})
+
+test_that("a layer the city does not have stops with the fix, or is downloaded if allowed", {
+  local_test_cache()
+  servers <- fake_servers()
+  kochi <- fetch_kochi()
+  rlang::local_interactive(FALSE)
+  expect_snapshot(error = TRUE, {
+    poster(kochi) + layer_sea()
+    poster(kochi) + layer_roads("all")
+  })
+
+  servers$asked <- character()
+  p <- suppressMessages(poster(kochi, download = TRUE) + layer_sea())
+  expect_equal(servers$asked, "sea")
+  expect_false(is.null(p$city$layers$sea))
+})
+
+test_that("a city without a sea can still be drawn with one asked for", {
+  city <- tiny_city()
+  city$layers["sea"] <- list(NULL)
+  p <- poster(city) + layer_sea() + layer_water()
+  expect_equal(colour_at(look(p), p, -900, 500), theme$bg)
+})
+
+test_that("leaving out inland water beside the sea is mentioned", {
+  city <- tiny_city()
+  city$name <- "Mentioned"
+  p <- poster(city) + layer_sea()
+  expect_message(draw_on_nothing(p), "Harbours and backwaters")
+  expect_no_message(draw_on_nothing(poster(city) + layer_sea() + layer_water()))
+})
+
+test_that("mistakes in pages and layers are explained", {
+  city <- tiny_city()
+  expect_snapshot(error = TRUE, {
+    poster("Kochi")
+    poster(city, paper = "A9")
+    poster(city, paper = "A4", width = 20)
+    poster(city, width = 1)
+    poster(city) + 1
+    layer_roads(width = 0)
+    layer_fade(top = 12)
+  })
+})
+
+test_that("page sizes can be given in other units", {
+  city <- tiny_city()
+  in_mm <- poster(city, width = 200, height = 300, units = "mm")
+  expect_equal(c(in_mm$width, in_mm$height), c(20, 30))
+  expect_equal(poster(city, width = 10, units = "in")$height, 30)
+})

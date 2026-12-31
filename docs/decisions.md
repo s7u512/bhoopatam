@@ -17,6 +17,8 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 - **Two ways in.** Layers added with `+`, as in ggplot2, and `make_poster()` for everything in one
   call. Both give the same poster.
 - **`poster()` starts empty**, as `ggplot()` does.
+- **Posters are drawn with `grid`**, R's own graphics system, which ggplot2 is built on. The `+`
+  feels the same, with one large dependency less.
 - **Layers are drawn in a fixed order**, whatever order they are added in: parks, inland water,
   sea, roads, fade, text. Otherwise the sea could cover bridges.
 - **Roads only, by default.** The sea, inland water, and parks are each switched on separately.
@@ -46,8 +48,8 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   worldwide dataset is needed.
 - **Inland water is never treated as sea.** Where the two meet, one colour fades into the other,
   over three times the width of the opening and at most 1.5 km.
-- **Sea without inland water:** where the two meet, a note says that harbours and backwaters may
-  look like land.
+- **Sea without inland water:** a note, once per city, says that harbours and backwaters may look
+  like land. Without the inland water there is no way to tell whether the two meet.
 - **Road lines get thinner as the distance grows**, by its square root, and thicker close up,
   up to double. `width` adjusts them further.
 - **The fade covers the top 12% and bottom 22%**, reaching 90% strength at the edge. It is

@@ -11,12 +11,15 @@ Writes, in design/logo/:
     logo-512.png       the logo at 512 px
     logo-stamp.svg     one colour, one path: solid tile, pin cut out, sickle solid
 
+and the copies the package uses: man/figures/logo.svg and inst/logo-stamp.svg.
+
 Usage: python3 design/build_logo.py    (needs vectorcraft-cli)
 """
 
 import json
 import math
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -85,4 +88,7 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     build_logo()
     build_stamp()
+    repo = OUT.parents[1]
+    shutil.copy(OUT / "logo.svg", repo / "man" / "figures" / "logo.svg")
+    shutil.copy(OUT / "logo-stamp.svg", repo / "inst" / "logo-stamp.svg")
     print("built", ", ".join(sorted(p.name for p in OUT.iterdir())))

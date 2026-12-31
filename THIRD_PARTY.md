@@ -12,6 +12,7 @@ Installed separately by R, along with the packages they need. None is copied int
 | cli | Messages | MIT | https://cran.r-project.org/package=cli |
 | curl | Downloading | MIT | https://cran.r-project.org/package=curl |
 | jsonlite | Reading the servers' answers | MIT | https://cran.r-project.org/package=jsonlite |
+| ragg | Drawing previews | MIT | https://cran.r-project.org/package=ragg |
 | rlang | Checking arguments, and errors | MIT | https://cran.r-project.org/package=rlang |
 | sf | Map shapes | GPL-2 or MIT | https://cran.r-project.org/package=sf |
 

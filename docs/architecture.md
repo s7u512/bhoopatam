@@ -1,7 +1,7 @@
 # Architecture
 
-How bhoopatam fits together. **Status: in progress.** Fetching and the cache are built. The rest is
-planned, and this page is updated as each part is built.
+How bhoopatam fits together. **Status: in progress.** Fetching, the cache, and the map layers are
+built. The rest is planned, and this page is updated as each part is built.
 
 ## The path from city to file
 
@@ -36,28 +36,31 @@ Built:
 | `R/overpass.R` | What to ask OpenStreetMap's Overpass server for, for each layer |
 | `R/shapes.R` | Turning the answers into roads, lakes, parks, and the sea |
 | `R/cache.R` | Saving and removing downloaded data; `cache_info()` and `cache_clear()` |
+| `R/poster.R` | `poster()`, page sizes, adding parts with `+`, and the preview |
+| `R/layers.R` | The `layer_*()` functions, and fetching a layer that is missing |
+| `R/blend.R` | Fading the sea into inland water |
+| `R/draw.R` | Drawing the finished poster in the right order, with the credit and the stamp |
+| `R/theme.R` | Reading themes; for now, only the default one |
 | `R/checks.R` | Checking arguments, with messages that name the mistake |
 
 Planned:
 
 | File | Job |
 |---|---|
-| `R/poster.R` | `poster()`, page sizes, and adding parts with `+` |
-| `R/layers.R` | The `layer_*()` functions |
-| `R/blend.R` | Fading the sea into inland water |
 | `R/fonts.R` | Finding fonts on the computer, then on Google Fonts |
 | `R/text.R` | Shaping text and turning it into outlines; `poster_title()` and `poster_subtitle()` |
 | `R/theme.R` | Reading and checking theme files; `theme_poster()` and `list_themes()` |
-| `R/draw.R` | Drawing the finished poster, with the credit and the stamp |
 | `R/save.R` | `save_poster()` |
 | `R/make-poster.R` | `make_poster()` |
 
 ## Known traps
 
+- `sf` looks up the map projection again at every step. Dropping it where everything is already in
+  metres made the blend about twenty times faster.
 - `osmdata` puts every ring of a lake into one shape, even with several outer shorelines. Repairing
   that shape fills in the islands. Shapes are therefore built from the edges themselves.
 - Overpass can answer "200 OK" after running out of time, with only a remark inside. That counts
   as a failure.
-- A busy server can accept a request and then say nothing for minutes. That is not a problem with the
-  user's connection.
+- A busy server can accept a request and then say nothing for minutes. That is not a problem with
+  the user's connection.
 - An inland city has no coastline. That is normal, not an error.

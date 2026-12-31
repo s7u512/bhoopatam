@@ -1,12 +1,13 @@
 # Roadmap
 
-**Status:** in development. Maps can be downloaded, but not drawn yet.
+**Status:** in development. Maps can be downloaded and previewed, but posters have no titles
+yet and cannot be saved.
 
 ## 0.1.0
 
 - [x] Package skeleton and project files
 - [x] `fetch_city()` and the cache
-- [ ] `poster()` and the map layers
+- [x] `poster()` and the map layers
 - [ ] Text and fonts
 - [ ] Themes, `make_poster()`, and `save_poster()`
 - [ ] README with posters, help pages, and a final check
