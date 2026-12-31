@@ -17,7 +17,7 @@ make_poster(
   subtitle = "country",
   subtitle_font = "Noto Sans",
   coordinates = TRUE,
-  theme = "bhoopatam_light",
+  theme = "bhoopatam_dark",
   fade = TRUE,
   width = NULL,
   height = NULL,
@@ -28,7 +28,10 @@ make_poster(
 )
 }
 \arguments{
-\item{place}{A place from \code{\link[=fetch_place]{fetch_place()}}.}
+\item{place}{What to make a poster of: a place's name, such as \code{"Mumbai, India"}; coordinates, such as
+\code{"18.9277, 72.8342"}; or both, such as \code{"18.9277, 72.8342, Mumbai, India"}. All in one text. The map
+is downloaded if you do not have it, and reaches 10 km from the centre. For anything else, such as
+another distance, get the place with \code{\link[=fetch_place]{fetch_place()}} first and give that instead.}
 
 \item{sea, water, parks}{\code{TRUE} to show the sea, inland water, or parks.}
 
@@ -38,7 +41,8 @@ make_poster(
 
 \item{title, font}{The title, as in \code{\link[=poster_title]{poster_title()}}. \code{NULL} leaves it out.}
 
-\item{language}{A language code, for a title or subtitle that is \code{"local"}.}
+\item{language}{A language code, such as \code{"ml"} for Malayalam. The title and the subtitle are then in
+that language, unless you give your own.}
 
 \item{subtitle, subtitle_font, coordinates}{The lines under it, as in \code{\link[=poster_subtitle]{poster_subtitle()}}.}
 
@@ -66,10 +70,12 @@ and a subtitle. It returns the same kind of poster, so you can still add to it w
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)
-make_poster(kochi, sea = TRUE, water = TRUE)
+make_poster("Kochi, India", sea = TRUE, water = TRUE)
+make_poster("Kochi, India", sea = TRUE, water = TRUE, language = "ml")
+
+kochi <- fetch_place("Kochi", "India", distance = 5000)
 make_poster(kochi,
-  sea = TRUE, water = TRUE, title = "local", subtitle = "local", language = "ml",
+  sea = TRUE, water = TRUE, language = "ml",
   font = "Gayathri", theme = "laterite", paper = "A3"
 )
 \dontshow{\}) # examplesIf}

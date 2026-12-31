@@ -112,10 +112,13 @@ font_for <- function(text, family, bold = FALSE) {
   if (tolower(other) != tolower(family)) {
     substitute <- find_font(other, bold)
     if (has_letters(substitute, text)) {
-      cli::cli_inform(c(
-        "i" = "{.val {family}} does not have all the letters of {.val {text}}.",
-        " " = "Using {.val {other}} instead."
-      ))
+      # Another script of the default family is no surprise
+      if (tolower(family) != tolower(default_font)) {
+        cli::cli_inform(c(
+          "i" = "{.val {family}} does not have all the letters of {.val {text}}.",
+          " " = "Using {.val {other}} instead."
+        ))
+      }
       return(substitute)
     }
   }

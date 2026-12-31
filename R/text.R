@@ -13,17 +13,17 @@
 #' @section Fonts:
 #' Give a font by its name, such as `"Gayathri"`. It is looked for on your computer first, and then
 #' on [Google Fonts](https://fonts.google.com), from where it is downloaded and kept. If it cannot
-#' be found, you get an error, never a different font. If the font exists but does not have the letters
-#' you need, the matching Noto font is used, and you are told.
+#' be found, you get an error, never a different font. If you choose a font that does not have the
+#' letters you need, the matching Noto font is used, and you are told.
 #'
 #' Text is drawn as shapes, so SVG and PDF files look right on computers without the font.
 #'
-#' @param text For the title: `"name"` for the place's English name, `"local"` for its name in the
-#'   language you choose with `language`, or any text of your own. For the subtitle: `"country"` or
-#'   `"name"` for their English names, `"local"` for the country's name in the language you choose, or
-#'   any text of your own. `NULL` leaves the subtitle out.
-#' @param language A language code for `text = "local"`, such as `"ml"` for Malayalam, `"hi"` for
-#'   Hindi, or `"kn"` for Kannada.
+#' @param title `"name"` for the place's English name, `"local"` for its name in the language you choose
+#'   with `language`, or any text of your own.
+#' @param subtitle `"country"` or `"name"` for their English names, `"local"` for the country's name in
+#'   the language you choose, or any text of your own. `NULL` leaves it out.
+#' @param language A language code, such as `"ml"` for Malayalam, `"hi"` for Hindi, or `"kn"` for
+#'   Kannada. If you give only this, you get the local name.
 #' @param font The name of a font.
 #' @param size The size of the text in points. If you leave it out, it follows the size of the page.
 #' @param caps `FALSE` to leave English text as you typed it, without spaced capitals.
@@ -33,34 +33,36 @@
 #' kochi <- fetch_place("Kochi", "India")
 #' poster(kochi) + layer_roads() + poster_title() + poster_subtitle()
 #' poster(kochi) + layer_roads() +
-#'   poster_title("local", language = "ml", font = "Gayathri") +
-#'   poster_subtitle("local", language = "ml")
+#'   poster_title(language = "ml", font = "Gayathri") +
+#'   poster_subtitle(language = "ml")
 #' @export
-poster_title <- function(text = "name", language = NULL, font = "Noto Sans", size = NULL,
+poster_title <- function(title = "name", language = NULL, font = "Noto Sans", size = NULL,
                          caps = TRUE) {
-  check_text(text, "text")
+  if (missing(title) && !is.null(language)) title <- "local"
+  check_text(title, "title")
   check_text(language, "language", optional = TRUE)
   check_text(font, "font")
   check_size(size)
   check_flag(caps, "caps")
-  check_language(text, language)
-  new_text("title", text = text, language = language, font = font, size = size, caps = caps)
+  check_language(title, language)
+  new_text("title", text = title, language = language, font = font, size = size, caps = caps)
 }
 
 #' @rdname poster_title
 #' @export
-poster_subtitle <- function(text = "country", language = NULL, font = "Noto Sans", size = NULL,
+poster_subtitle <- function(subtitle = "country", language = NULL, font = "Noto Sans", size = NULL,
                             caps = TRUE, coordinates = TRUE) {
-  check_text(text, "text", optional = TRUE)
+  if (missing(subtitle) && !is.null(language)) subtitle <- "local"
+  check_text(subtitle, "subtitle", optional = TRUE)
   check_text(language, "language", optional = TRUE)
   check_text(font, "font")
   check_size(size)
   check_flag(caps, "caps")
   check_flag(coordinates, "coordinates")
-  check_language(text, language)
+  check_language(subtitle, language)
   new_text(
     "subtitle",
-    text = text, language = language, font = font, size = size, caps = caps,
+    text = subtitle, language = language, font = font, size = size, caps = caps,
     coordinates = coordinates
   )
 }
@@ -151,7 +153,7 @@ local_country <- function(place, language) {
   cli::cli_abort(
     c(
       "There is no name for {english} in the language {.val {language}}.",
-      "i" = "Type it yourself: {.code poster_subtitle(\"...\")}."
+      "i" = "Use {.code \"country\"} for the English name, or type it yourself."
     ),
     class = c("bhoopatam_error_no_name", "bhoopatam_error"),
     call = NULL

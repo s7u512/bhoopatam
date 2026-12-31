@@ -186,3 +186,26 @@ test_that("the fade comes in equally from every edge, whatever the shape of the 
     }
   }
 })
+
+test_that("make_poster() can fetch a place from its name, its coordinates, or both", {
+  local_test_cache()
+  local_any_font()
+  servers <- fake_servers()
+  make <- function(...) suppressMessages(make_poster(...))
+
+  p <- make("Kochi, India", sea = TRUE)
+  expect_match(servers$urls[1], "search?q=Kochi%2C%20India", fixed = TRUE)
+  expect_equal(p$place$distance, 10000)
+  expect_named(p$place$layers, c("roads", "sea"))
+  expect_equal(make("9.95, 76.25")$place$lat, 9.95)
+  both <- make("9.95, 76.25, Fort Kochi, India", roads = "all")$place
+  expect_equal(c(both$lat, both$lon), c(9.95, 76.25))
+  expect_equal(both$road_type, "all")
+  # One number is part of a name
+  expect_equal(place_parts("21, Jump Street"), list("21", "Jump Street"))
+
+  expect_snapshot(error = TRUE, {
+    make_poster("Mumbai", "India")
+    make_poster(c("Mumbai", "India"))
+  })
+})

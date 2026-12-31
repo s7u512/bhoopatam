@@ -19,7 +19,8 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 ## Using it
 
 - **Two ways in.** Layers added with `+`, as in ggplot2, and `make_poster()` for everything in one
-  call. Both give the same poster.
+  call. Both give the same poster. `make_poster()` also takes a name or coordinates as one text, and
+  fetches the place with the usual settings. Anything more needs `fetch_place()`.
 - **`+` changes the design, and `update_poster()` changes what it shows**: the frame, the page, or
   the place. A design can be used for another place, and its title follows.
 - **`update_frame()` is for finding the right view by hand.** It moves or zooms the last poster shown,
@@ -106,6 +107,8 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 
 - **Title:** the English name, `"local"` with a language code such as `"ml"`, or any text.
   The code is needed because OpenStreetMap's main name in India is often the English one.
+- **A language on its own is enough.** `language = "ml"` gives the local name without `"local"`, and in
+  `make_poster()` it covers the title and the subtitle.
 - **Subtitle:** the English name of the country or the place, `"local"` with a language code for the
   country, or any text. The countries' names come with the package, from Unicode's CLDR, so nothing
   has to be looked up.
@@ -114,7 +117,7 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 - **Fonts are named, not supplied as files.** The computer is searched first, then Google Fonts.
   The default is Noto Sans, which has matching fonts for many scripts. If a font cannot
   be found, the call stops. If it lacks the letters needed, the matching Noto Sans is used, and the
-  user is told. A font is never swapped silently.
+  user is told if they had chosen the font. A chosen font is never swapped silently.
 - **Lines of text are placed by the real height and depth of their letters**, so hanging and tall
   letters never touch, whatever the script.
 - **Text has a faint glow** in the colour of the paper, so the map does not run into it. Its width is
@@ -122,8 +125,10 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 
 ## Look
 
-- **Themes are JSON files**, one each. Twelve are included, six light and six dark.
-- **The defaults are `bhoopatam_light` and `bhoopatam_dark`.** Light and dark are tuned separately,
+- **Themes are JSON files**, one each. Twelve are included, five light and seven dark.
+- **`panchavarna` uses the five colours of Kerala's temple murals**: red land, green water and parks, ochre roads,
+  lime white text, and a lamp black fade.
+- **The default is `bhoopatam_dark`**, with `bhoopatam_light` as its light partner. Light and dark are tuned separately,
   but share one green for parks.
 - **Colours come only from the theme**, so there is one place to change them. `theme_poster()` can
   also change single colours.

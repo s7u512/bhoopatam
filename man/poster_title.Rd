@@ -6,7 +6,7 @@
 \title{Add a title and a subtitle to a poster}
 \usage{
 poster_title(
-  text = "name",
+  title = "name",
   language = NULL,
   font = "Noto Sans",
   size = NULL,
@@ -14,7 +14,7 @@ poster_title(
 )
 
 poster_subtitle(
-  text = "country",
+  subtitle = "country",
   language = NULL,
   font = "Noto Sans",
   size = NULL,
@@ -23,19 +23,20 @@ poster_subtitle(
 )
 }
 \arguments{
-\item{text}{For the title: \code{"name"} for the place's English name, \code{"local"} for its name in the
-language you choose with \code{language}, or any text of your own. For the subtitle: \code{"country"} or
-\code{"name"} for their English names, \code{"local"} for the country's name in the language you choose, or
-any text of your own. \code{NULL} leaves the subtitle out.}
+\item{title}{\code{"name"} for the place's English name, \code{"local"} for its name in the language you choose
+with \code{language}, or any text of your own.}
 
-\item{language}{A language code for \code{text = "local"}, such as \code{"ml"} for Malayalam, \code{"hi"} for
-Hindi, or \code{"kn"} for Kannada.}
+\item{language}{A language code, such as \code{"ml"} for Malayalam, \code{"hi"} for Hindi, or \code{"kn"} for
+Kannada. If you give only this, you get the local name.}
 
 \item{font}{The name of a font.}
 
 \item{size}{The size of the text in points. If you leave it out, it follows the size of the page.}
 
 \item{caps}{\code{FALSE} to leave English text as you typed it, without spaced capitals.}
+
+\item{subtitle}{\code{"country"} or \code{"name"} for their English names, \code{"local"} for the country's name in
+the language you choose, or any text of your own. \code{NULL} leaves it out.}
 
 \item{coordinates}{\code{FALSE} to leave out the place's coordinates.}
 }
@@ -54,8 +55,8 @@ and spaces would break them. Text that is too long for the page is made smaller.
 
 Give a font by its name, such as \code{"Gayathri"}. It is looked for on your computer first, and then
 on \href{https://fonts.google.com}{Google Fonts}, from where it is downloaded and kept. If it cannot
-be found, you get an error, never a different font. If the font exists but does not have the letters
-you need, the matching Noto font is used, and you are told.
+be found, you get an error, never a different font. If you choose a font that does not have the
+letters you need, the matching Noto font is used, and you are told.
 
 Text is drawn as shapes, so SVG and PDF files look right on computers without the font.
 }
@@ -65,7 +66,7 @@ Text is drawn as shapes, so SVG and PDF files look right on computers without th
 kochi <- fetch_place("Kochi", "India")
 poster(kochi) + layer_roads() + poster_title() + poster_subtitle()
 poster(kochi) + layer_roads() +
-  poster_title("local", language = "ml", font = "Gayathri") +
-  poster_subtitle("local", language = "ml")
+  poster_title(language = "ml", font = "Gayathri") +
+  poster_subtitle(language = "ml")
 \dontshow{\}) # examplesIf}
 }

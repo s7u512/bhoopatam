@@ -141,3 +141,17 @@ test_that("the country's code is kept when a place is fetched and moved", {
   expect_equal(kochi$country_code, "IN")
   expect_equal(suppressMessages(move_place(kochi, north = 100))$country_code, "IN")
 })
+
+test_that("a language on its own gives the local name", {
+  local_any_font()
+  place <- named_place()
+  india <- "\u0d07\u0d28\u0d4d\u0d24\u0d4d\u0d2f"
+  p <- poster(place) + poster_title(language = "ml") + poster_subtitle(language = "ml")
+  expect_equal(c(p$title$words, p$subtitle$words), c(malayalam, india))
+
+  # In make_poster() it covers both, but not what was typed
+  p <- make_poster(place, language = "ml")
+  expect_equal(c(p$title$words, p$subtitle$words), c(malayalam, india))
+  p <- make_poster(place, language = "ml", subtitle = "country")
+  expect_equal(c(p$title$words, p$subtitle$words), c(malayalam, "INDIA"))
+})

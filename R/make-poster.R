@@ -5,36 +5,60 @@
 #' `make_poster()` is a shortcut for [poster()] with the usual parts added: roads, the fade, a title,
 #' and a subtitle. It returns the same kind of poster, so you can still add to it with `+`.
 #'
+#' @param place What to make a poster of: a place's name, such as `"Mumbai, India"`; coordinates, such as
+#'   `"18.9277, 72.8342"`; or both, such as `"18.9277, 72.8342, Mumbai, India"`. All in one text. The map
+#'   is downloaded if you do not have it, and reaches 10 km from the centre. For anything else, such as
+#'   another distance, get the place with [fetch_place()] first and give that instead.
 #' @inheritParams poster
 #' @param sea,water,parks `TRUE` to show the sea, inland water, or parks.
 #' @param roads `"driving"` or `"all"`. If you leave it out, every road that was fetched is drawn.
 #' @param road_width How thick the roads are. `1` is the usual width.
 #' @param title,font The title, as in [poster_title()]. `NULL` leaves it out.
-#' @param language A language code, for a title or subtitle that is `"local"`.
+#' @param language A language code, such as `"ml"` for Malayalam. The title and the subtitle are then in
+#'   that language, unless you give your own.
 #' @param subtitle,subtitle_font,coordinates The lines under it, as in [poster_subtitle()].
 #' @param theme A theme's name or the path of a JSON file, as in [theme_poster()].
 #' @param fade `FALSE` to leave out the fade around the edges.
 #' @returns A poster. Save it with [save_poster()].
 #' @examplesIf interactive()
-#' kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)
-#' make_poster(kochi, sea = TRUE, water = TRUE)
+#' make_poster("Kochi, India", sea = TRUE, water = TRUE)
+#' make_poster("Kochi, India", sea = TRUE, water = TRUE, language = "ml")
+#'
+#' kochi <- fetch_place("Kochi", "India", distance = 5000)
 #' make_poster(kochi,
-#'   sea = TRUE, water = TRUE, title = "local", subtitle = "local", language = "ml",
+#'   sea = TRUE, water = TRUE, language = "ml",
 #'   font = "Gayathri", theme = "laterite", paper = "A3"
 #' )
 #' @export
 make_poster <- function(place, sea = FALSE, water = FALSE, parks = FALSE, roads = NULL,
                         road_width = 1, title = "name", language = NULL, font = "Noto Sans",
                         subtitle = "country", subtitle_font = "Noto Sans", coordinates = TRUE,
-                        theme = "bhoopatam_light", fade = TRUE, width = NULL, height = NULL,
+                        theme = "bhoopatam_dark", fade = TRUE, width = NULL, height = NULL,
                         units = c("cm", "mm", "in"), paper = NULL,
                         orientation = c("portrait", "landscape"), download = FALSE) {
   units <- rlang::arg_match(units)
   orientation <- rlang::arg_match(orientation)
+  if (is.character(place) && is.character(sea)) {
+    cli::cli_abort(
+      c(
+        "Give the place as one text.",
+        "i" = "Such as {.code make_poster(\"Mumbai, India\")}."
+      ),
+      call = NULL
+    )
+  }
   check_flag(sea, "sea")
   check_flag(water, "water")
   check_flag(parks, "parks")
   check_flag(fade, "fade")
+  # A language on its own is for everything that was not given
+  if (!is.null(language)) {
+    if (missing(title)) title <- "local"
+    if (missing(subtitle)) subtitle <- "local"
+  }
+  if (is.character(place)) {
+    place <- fetch_by_text(place, roads = roads %||% "driving", sea = sea, water = water, parks = parks)
+  }
 
   p <- poster(place, width, height, units, paper, orientation, download) + theme_poster(theme)
   if (parks) p <- p + layer_parks()
@@ -49,4 +73,18 @@ make_poster <- function(place, sea = FALSE, water = FALSE, parks = FALSE, roads 
     )
   }
   p
+}
+
+# "Mumbai, India", "18.9277, 72.8342", or "18.9277, 72.8342, Mumbai, India"
+fetch_by_text <- function(text, ...) {
+  check_text(text, "place")
+  do.call(fetch_place, c(place_parts(text), list(...)))
+}
+
+place_parts <- function(text) {
+  parts <- trimws(strsplit(text, ",", fixed = TRUE)[[1]])
+  parts <- as.list(parts[nzchar(parts)])
+  numbers <- suppressWarnings(as.numeric(unlist(parts[1:2])))
+  if (length(parts) >= 2 && !anyNA(numbers)) parts[1:2] <- as.list(numbers)
+  parts
 }

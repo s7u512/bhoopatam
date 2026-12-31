@@ -38,5 +38,5 @@
     Condition
       Error:
       ! There is no name for India in the language "xx".
-      i Type it yourself: `poster_subtitle("...")`.
+      i Use `"country"` for the English name, or type it yourself.
 

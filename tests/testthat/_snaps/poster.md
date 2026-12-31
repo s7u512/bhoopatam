@@ -56,3 +56,17 @@
       Error:
       ! `reach` must be between 0 and 0.5, and `strength` between 0 and 1.
 
+# make_poster() can fetch a place from its name, its coordinates, or both
+
+    Code
+      make_poster("Mumbai", "India")
+    Condition
+      Error:
+      ! Give the place as one text.
+      i Such as `make_poster("Mumbai, India")`.
+    Code
+      make_poster(c("Mumbai", "India"))
+    Condition
+      Error:
+      ! `place` must be some text, such as "Kochi".
+
