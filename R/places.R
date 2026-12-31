@@ -23,8 +23,8 @@ ask_nominatim <- function(question, what) {
   # A clock that was set back must not cause a long wait
   if (since < 1) pause(min(1, 1 - since))
   on.exit(lookups$last <- Sys.time())
-  text <- request_politely(paste0(nominatim_url(), question, nominatim_details), what = what)
-  jsonlite::fromJSON(text, simplifyVector = FALSE)
+  answer <- request_politely(paste0(nominatim_url(), question, nominatim_details), what = what)
+  jsonlite::fromJSON(as_text(answer), simplifyVector = FALSE)
 }
 
 # The first match for a name, or NULL if there is none.

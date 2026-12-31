@@ -25,7 +25,7 @@ page. At most 20,000 (20 km).}
 
 \item{roads}{\code{"driving"} for roads that cars use, or \code{"all"} to add lanes and footpaths.}
 
-\item{sea, water, parks}{\code{TRUE} to download the sea, inland water (lakes, rivers, and backwaters),
+\item{sea, water, parks}{\code{TRUE} to include the sea, inland water (lakes, rivers, and backwaters),
 or parks (with gardens, grass, woods, and golf courses).}
 
 \item{lat, lon}{The centre of the map, in degrees. The same as giving coordinates first.}
@@ -36,10 +36,9 @@ or parks (with gardens, grass, woods, and golf courses).}
 A place, ready to be made into a poster. Print it to see which layers it has.
 }
 \description{
-Finds a place and downloads its map from OpenStreetMap. It can be a city, a village, a
+Finds a place and downloads its map, made from OpenStreetMap data. It can be a city, a village, a
 neighbourhood, or a landmark. What it downloads is kept (see \code{\link[=cache_info]{cache_info()}}), so asking again is
-quick and works offline. If you ask for a layer you do not have yet, only that layer is
-downloaded.
+quick and works offline.
 }
 \details{
 There are three ways to say which place you want:
@@ -56,10 +55,12 @@ looked up.
 
 Everything after the place must be given by its name, such as \code{distance = 5000}.
 
-OpenStreetMap's servers are free and shared, and a big city can take a minute or two. When a
-server is busy, \code{fetch_place()} waits and tries again a few times before it gives up.
-If a server refuses the connection, it may have blocked you for a while after many downloads. It is
-then left alone for 15 minutes, or until you restart R, but it is best to wait a few hours.
+The map comes from \href{https://openfreemap.org}{OpenFreeMap}, which is free and runs on donations. If
+it is busy, \code{fetch_place()} waits and tries again a few times before it gives up. If it refuses
+the connection, it is left alone for 15 minutes, or until you restart R. To use another server
+with the same kind of map (vector tiles in the OpenMapTiles layout), set its address with
+\code{options(bhoopatam.tiles_url = )}, or as \code{BHOOPATAM_TILES_URL} in your \code{.Renviron} file. It can
+include a key.
 
 Places are found by OpenStreetMap's Nominatim service, at most one a second. Please follow its
 \href{https://operations.osmfoundation.org/policies/nominatim/}{usage policy}: it is not for looking up
@@ -69,7 +70,8 @@ long lists of places. To use another Nominatim server, set its address with
 \section{Data}{
 
 The map data is copyright OpenStreetMap contributors, and is available under the
-\href{https://www.openstreetmap.org/copyright}{Open Database Licence}.
+\href{https://www.openstreetmap.org/copyright}{Open Database Licence}. It is arranged by
+\href{https://openmaptiles.org}{OpenMapTiles}.
 }
 
 \examples{

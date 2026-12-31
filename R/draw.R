@@ -155,7 +155,7 @@ corner_gap <- 0.02 # of the shorter side
 draw_credit <- function(poster) {
   gap <- corner_gap * short_side(poster)
   size <- 8 * short_side(poster) / 30
-  credit <- text_outline("\u00a9 OpenStreetMap contributors", small_text_font(), size)
+  credit <- text_outline("\u00a9 OpenMapTiles \u00a9 OpenStreetMap contributors", small_text_font(), size)
   draw_outline(
     credit, poster$width - gap, gap, readable_ink(poster$theme),
     alpha = 0.6, at = 1, halo = text_halo(poster)

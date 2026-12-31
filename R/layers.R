@@ -93,7 +93,9 @@ with_layer <- function(place, layer, download) {
   if (has_it) return(place)
 
   needed <- if (layer$kind == "roads") "roads_all" else layer$kind
-  if (!download && !agrees_to_download(needed, place)) abort_missing(needed, place)
+  # Every tile holds all the layers, so there is often nothing to download
+  is_kept <- all(file.exists(tile_path(tiles_for(place$lat, place$lon, place$distance))))
+  if (!is_kept && !download && !agrees_to_download(needed, place)) abort_missing(needed, place)
   wanted <- union(layer_keys(place), needed)
   if (needed == "roads_all") wanted <- setdiff(wanted, "roads_driving")
   fetch_layers(place_details(place), place$distance, wanted)

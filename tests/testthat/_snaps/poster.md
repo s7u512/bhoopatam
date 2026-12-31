@@ -1,10 +1,10 @@
-# a layer the place does not have stops with the fix, or is downloaded if allowed
+# a layer that must be downloaded stops with the fix, or is downloaded if allowed
 
     Code
       poster(kochi) + layer_sea()
     Condition
       Error:
-      ! Kochi's map does not have the coastline yet.
+      ! Kochi's map does not have the sea yet.
       i Add `sea = TRUE` to `fetch_place()`, or
       i use `poster(..., download = TRUE)`.
     Code

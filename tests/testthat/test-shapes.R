@@ -1,9 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
 
-square <- place_square(0, 0, 1000)
-
-on_map <- function(layer, elements) onto_map(layer, from_overpass(layer, elements), square)
-
 test_that("Kochi's islands are dry, and its harbour is inland water, not sea", {
   local_test_cache()
   fake_servers()
@@ -22,52 +18,40 @@ test_that("Kochi's islands are dry, and its harbour is inland water, not sea", {
   }
 })
 
-test_that("a lake with two outer shorelines keeps its island, whatever the order of its pieces", {
-  # Two basins sharing the line x = 0, in pieces that run in different directions
-  lake <- list(type = "relation", members = list(
-    way(c(0, 0), c(400, -400), role = "outer"),
-    way(c(-600, -600, 0), c(-400, 400, 400), role = "outer"),
-    way(c(500, 500, 0), c(400, -400, -400), role = "outer"),
-    way(c(-600, 0), c(-400, -400), role = "outer"),
-    way(c(0, 500), c(400, 400), role = "outer"),
-    way(c(-400, -200, -200, -400, -400), c(-100, -100, 100, 100, -100), role = "inner")
-  ))
-  water <- on_map("water", list(lake))
-
-  expect_true(covers(water, -500, 0))
-  expect_true(covers(water, 250, 0))
-  expect_false(covers(water, -300, 0))
-})
-
-test_that("the sea is on the right-hand side of the coastline", {
-  northward <- on_map("sea", list(way(c(0, 0), c(-1100, 1100))))
-  expect_true(covers(northward, 500, 0))
-  expect_false(covers(northward, -500, 0))
-
-  southward <- on_map("sea", list(way(c(0, 0), c(1100, -1100))))
-  expect_true(covers(southward, -500, 0))
-  expect_false(covers(southward, 500, 0))
-})
-
-test_that("islands in the sea stay dry", {
-  coast <- way(c(-500, -500), c(-1100, 1100))
-  # Drawn anticlockwise, so its land is on the left
-  island <- way(c(200, 400, 400, 200, 200), c(-100, -100, 100, 100, -100))
-  sea <- on_map("sea", list(coast, island))
-  expect_true(covers(sea, 0, 0))
-  expect_false(covers(sea, 300, 0))
-  expect_false(covers(sea, -800, 0))
-})
-
-test_that("a coastline just off the page still says which side the page is on", {
-  expect_null(on_map("sea", list(way(c(1040, 1040), c(-1100, 1100)))))
-  all_sea <- on_map("sea", list(way(c(-1040, -1040), c(-1100, 1100))))
-  expect_true(covers(all_sea, 0, 0))
-})
-
-test_that("link roads count as the road they lead to, and unknown types as paths", {
+test_that("types of road are matched to ours, and what is not a road is left out", {
   expect_equal(
-    road_class(c("trunk_link", "motorway", "living_street", "footway", "service")),
-    c("primary", "motorway", "residential", "path", "path")
+    road_class(
+      c("trunk", "motorway", "minor", "path", "service", "path", "rail", "minor_construction"),
+      c("", "", "", "footway", "", "platform", "rail", "")
+    ),
+    c("primary", "motorway", "residential", "path", "path", NA, NA, NA)
   )
+})
+
+test_that("roads in several parts are kept whole", {
+  one <- sf::st_linestring(cbind(c(0, 1), 0))
+  two <- sf::st_multilinestring(list(cbind(c(0, 1), 1), cbind(c(0, 1), 2)))
+  mixed <- sf::st_geometrycollection(list(one, sf::st_point(c(5, 5))))
+  roads <- sf::st_sf(class = c("a", "b", "c"), geometry = sf::st_sfc(one, two, mixed))
+  lines <- single_lines(roads)
+  expect_equal(lines$class, c("a", "b", "b", "c"))
+  expect_equal(sum(sf::st_length(lines)), 4)
+})
+
+test_that("a tile whose roads are all outside its edges has none", {
+  box <- tile_box(100, 100)
+  corner <- sf::st_bbox(box)[c("xmin", "ymin")]
+  road <- function(x) {
+    line <- sf::st_linestring(cbind(corner[1] + x, corner[2] + c(10, 20)))
+    list(class = "primary", subclass = "", shapes = sf::st_sfc(line))
+  }
+  expect_null(cut_roads(road(-5), box))
+  expect_equal(cut_roads(road(5), box)$class, "primary")
+})
+
+test_that("lines left over from cutting areas are dropped without a fuss", {
+  mixed <- c(tile_box(1, 1), sf::st_sfc(sf::st_linestring(cbind(0:1, 0:1))))
+  expect_no_warning(areas <- only_polygons(mixed))
+  expect_length(areas, 1)
+  expect_length(only_polygons(mixed[2]), 0)
 })

@@ -2,10 +2,9 @@
 
 #' Download the map of a place
 #'
-#' Finds a place and downloads its map from OpenStreetMap. It can be a city, a village, a
+#' Finds a place and downloads its map, made from OpenStreetMap data. It can be a city, a village, a
 #' neighbourhood, or a landmark. What it downloads is kept (see [cache_info()]), so asking again is
-#' quick and works offline. If you ask for a layer you do not have yet, only that layer is
-#' downloaded.
+#' quick and works offline.
 #'
 #' There are three ways to say which place you want:
 #'
@@ -20,10 +19,12 @@
 #'
 #' Everything after the place must be given by its name, such as `distance = 5000`.
 #'
-#' OpenStreetMap's servers are free and shared, and a big city can take a minute or two. When a
-#' server is busy, `fetch_place()` waits and tries again a few times before it gives up.
-#' If a server refuses the connection, it may have blocked you for a while after many downloads. It is
-#' then left alone for 15 minutes, or until you restart R, but it is best to wait a few hours.
+#' The map comes from [OpenFreeMap](https://openfreemap.org), which is free and runs on donations. If
+#' it is busy, `fetch_place()` waits and tries again a few times before it gives up. If it refuses
+#' the connection, it is left alone for 15 minutes, or until you restart R. To use another server
+#' with the same kind of map (vector tiles in the OpenMapTiles layout), set its address with
+#' `options(bhoopatam.tiles_url = )`, or as `BHOOPATAM_TILES_URL` in your `.Renviron` file. It can
+#' include a key.
 #'
 #' Places are found by OpenStreetMap's Nominatim service, at most one a second. Please follow its
 #' [usage policy](https://operations.osmfoundation.org/policies/nominatim/): it is not for looking up
@@ -35,14 +36,15 @@
 #' @param distance How far the map reaches, in metres, from the centre to the farther edges of the
 #'   page. At most 20,000 (20 km).
 #' @param roads `"driving"` for roads that cars use, or `"all"` to add lanes and footpaths.
-#' @param sea,water,parks `TRUE` to download the sea, inland water (lakes, rivers, and backwaters),
+#' @param sea,water,parks `TRUE` to include the sea, inland water (lakes, rivers, and backwaters),
 #'   or parks (with gardens, grass, woods, and golf courses).
 #' @param lat,lon The centre of the map, in degrees. The same as giving coordinates first.
 #' @param refresh `TRUE` to download everything you ask for again, even if you have it.
 #' @returns A place, ready to be made into a poster. Print it to see which layers it has.
 #' @section Data:
 #' The map data is copyright OpenStreetMap contributors, and is available under the
-#' [Open Database Licence](https://www.openstreetmap.org/copyright).
+#' [Open Database Licence](https://www.openstreetmap.org/copyright). It is arranged by
+#' [OpenMapTiles](https://openmaptiles.org).
 #' @examplesIf interactive()
 #' kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)
 #' kochi
@@ -188,28 +190,18 @@ abort_not_found <- function(parts) {
   )
 }
 
-# Gathers the layers, downloading only what is missing. Each is kept as soon as it arrives, so if
-# one fails, the ones before it are not lost.
+# Puts the layers on a map, downloading only the tiles that are missing
 fetch_layers <- function(place, distance, wanted, refresh = FALSE) {
   square <- place_square(place$lat, place$lon, distance)
-  squares <- squares_for(place$lat, place$lon, distance)
+  tiles <- tiles_for(place$lat, place$lon, distance)
+  got <- gather_tiles(tiles, refresh)
   layers <- list()
   for (layer in wanted) {
-    got <- rlang::try_fetch(
-      gather_layer(layer, squares, refresh),
-      bhoopatam_error = function(cnd) {
-        # Without a server nothing was tried, so that message is shown on its own
-        if (inherits(cnd, "bhoopatam_error_no_server")) return(rlang::zap())
-        abort_incomplete(layer, wanted, cnd)
-      }
-    )
-    shape <- onto_map(layer, got$shapes, square)
+    shape <- onto_map(layer, got$tiles, square)
     if (got$downloaded && is.null(shape)) mention_nothing(layer)
     layers[layer] <- list(shape)
   }
-  # Driving roads can come from squares that have all roads
-  used <- unlist(lapply(union(wanted, "roads_all"), square_path, squares = squares))
-  remember_use(place, used)
+  remember_use(place, tile_path(tiles))
   new_place(c(place, distance = distance), layers)
 }
 
@@ -218,26 +210,6 @@ mention_nothing <- function(layer) {
     sea = "There is no coastline here, so this map has no sea.",
     "OpenStreetMap has no {layer_labels[[layer]]} here."
   ))
-}
-
-abort_incomplete <- function(layer, wanted, cnd) {
-  missing <- layer_labels[wanted[seq(match(layer, wanted), length(wanted))]]
-  done <- layer_labels[wanted[seq_len(match(layer, wanted) - 1)]]
-  again <- if (inherits(cnd, "bhoopatam_error_refused")) {
-    "When the server lets you in again, the same command fetches only what is missing."
-  } else {
-    "Run the same command again to fetch only what is missing."
-  }
-  cli::cli_abort(
-    c(
-      "The map is not complete. Still missing: {missing}.",
-      "i" = if (length(done) > 0) "Kept for next time: {done}.",
-      "i" = again
-    ),
-    class = c("bhoopatam_error_incomplete", "bhoopatam_error"),
-    parent = cnd,
-    call = NULL
-  )
 }
 
 # The place object ----------------------------------------------------------------------------

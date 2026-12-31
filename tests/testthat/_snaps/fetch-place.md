@@ -1,42 +1,39 @@
-# if one layer fails, the others are kept and only it is fetched again
+# if the download stops halfway, what arrived is kept and only the rest is fetched
 
     Code
-      fetch_kochi(sea = TRUE, water = TRUE, parks = TRUE)
+      suppressMessages(fetch_kochi(sea = TRUE))
     Condition
       Error:
-      ! The map is not complete. Still missing: inland water and parks.
-      i Kept for next time: roads and coastline.
+      ! The map is not complete. 10 of its 16 parts are here.
       i Run the same command again to fetch only what is missing.
       Caused by error:
-      ! The map server did not return the inland water.
+      ! The map server did not return the map.
       x It answered with error 504.
       i It is a free, shared service. Please try again in a few minutes.
 
 # a server that goes silent is asked once more, and is not blamed on the connection
 
     Code
-      suppressMessages(fetch_kochi(sea = TRUE))
+      suppressMessages(fetch_kochi())
     Condition
       Error:
-      ! The map is not complete. Still missing: coastline.
-      i Kept for next time: roads.
+      ! The map is not complete. 0 of its 16 parts are here.
       i Run the same command again to fetch only what is missing.
       Caused by error:
-      ! The map server did not return the coastline.
+      ! The map server did not return the map.
       x It did not answer in time.
       i It is a free, shared service. Please try again in a few minutes.
 
 # a server that refuses the connection is asked once more, and then left alone
 
     Code
-      suppressMessages(fetch_kochi(sea = TRUE))
+      suppressMessages(fetch_kochi(refresh = TRUE))
     Condition
       Error:
-      ! The map is not complete. Still missing: coastline.
-      i Kept for next time: roads.
+      ! The map is not complete. 0 of its 16 parts are here.
       i When the server lets you in again, the same command fetches only what is missing.
       Caused by error:
-      ! The map server did not return the coastline.
+      ! The map server did not return the map.
       x "maps.example" refused the connection.
       i It may be overloaded, or it may have blocked you for a while after many downloads.
       i Please wait a few hours before you try again. Maps you already have still work.
@@ -44,38 +41,37 @@
 ---
 
     Code
-      suppressMessages(fetch_kochi(sea = TRUE))
+      suppressMessages(fetch_kochi(refresh = TRUE))
     Condition
       Error:
-      ! The map is not complete. Still missing: coastline.
-      i Kept for next time: roads.
+      ! The map is not complete. 0 of its 16 parts are here.
       i When the server lets you in again, the same command fetches only what is missing.
       Caused by error:
-      ! The map server did not return the coastline.
+      ! The map server did not return the map.
       x "maps.example" refused the connection a short while ago, so it was not asked again.
       i It may be overloaded, or it may have blocked you for a while after many downloads.
       i Please wait a few hours before you try again. Maps you already have still work.
 
-# without a map server, nothing is downloaded, but kept maps still work
+# another map server can be used, and its key is never shown
 
     Code
-      fetch_kochi(sea = TRUE)
-    Condition
-      Error:
-      ! No map server is chosen, so the map cannot be downloaded.
-      i Set the address of an Overpass server with `options(bhoopatam.overpass_url = )`.
-      i To keep your choice, set `BHOOPATAM_OVERPASS_URL` in your '.Renviron' file.
-      i Maps you already have work without one.
-
-# a map server's address that is not one is explained, without showing a key
-
-    Code
-      overpass_url()
+      tiles_url()
     Condition
       Error:
       ! The map server's address is not a full web address.
       i It should look like "https://example.org/path/".
-      i It is set in `options(bhoopatam.overpass_url = )` or `BHOOPATAM_OVERPASS_URL`.
+      i It is set in `options(bhoopatam.tiles_url = )` or `BHOOPATAM_TILES_URL`.
+
+# one download stays within what the server allows
+
+    Code
+      suppressMessages(fetch_kochi())
+    Condition
+      Error:
+      ! The map is not complete. 2 of its 16 parts are here.
+      i Run the same command again to fetch only what is missing.
+      Caused by error:
+      ! This is as much as the map server allows in one download.
 
 # a downloaded place works offline, and a new one says why it cannot
 

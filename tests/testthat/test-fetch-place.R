@@ -1,75 +1,66 @@
 # SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
 
-test_that("a place is only downloaded once, and more layers can be added later", {
+test_that("a place is only downloaded once, and every layer comes with it", {
   local_test_cache()
   servers <- fake_servers()
 
   fetch_kochi(sea = TRUE)
-  expect_equal(servers$asked, c("place", "roads_driving", "sea"))
-  fetch_kochi(sea = TRUE)
-  expect_length(servers$asked, 3)
-  kochi <- fetch_kochi(sea = TRUE, water = TRUE)
-  expect_equal(servers$asked[-(1:3)], "water")
+  expect_equal(servers$asked, c("place", "map", rep("tile", 16)))
+  kochi <- fetch_kochi(sea = TRUE, water = TRUE, roads = "all")
+  expect_length(servers$asked, 18)
   expect_named(kochi$layers, c("roads", "sea", "water"))
+  expect_true("path" %in% kochi$layers$roads$class)
+  expect_false("path" %in% fetch_kochi()$layers$roads$class)
 
   fetch_kochi(refresh = TRUE)
-  expect_equal(servers$asked[-(1:4)], c("place", "roads_driving"))
+  expect_length(servers$asked, 36)
 })
 
-test_that("driving roads are taken from all roads if those are already there", {
+test_that("if the download stops halfway, what arrived is kept and only the rest is fetched", {
   local_test_cache()
-  some <- "{\"elements\": [
-    {\"type\": \"way\", \"tags\": {\"highway\": \"primary\"}, \"geometry\": [{\"lat\": 9.96, \"lon\": 76.24}, {\"lat\": 9.97, \"lon\": 76.24}]},
-    {\"type\": \"way\", \"tags\": {\"highway\": \"footway\"}, \"geometry\": [{\"lat\": 9.96, \"lon\": 76.25}, {\"lat\": 9.97, \"lon\": 76.25}]}]}"
-  servers <- fake_servers(list(roads_all = some))
-
-  expect_equal(fetch_kochi(roads = "all")$layers$roads$class, c("primary", "path"))
-  driving <- fetch_kochi()
-  expect_equal(driving$layers$roads$class, "primary")
-  expect_equal(driving$road_type, "driving")
-  expect_equal(servers$asked, c("place", "roads_all"))
-})
-
-test_that("if one layer fails, the others are kept and only it is fetched again", {
-  local_test_cache()
-  working <- FALSE
-  servers <- fake_servers(list(water = function() {
-    if (working) list(status = 200, text = empty_answer) else list(status = 504, text = "")
+  left <- 10
+  servers <- fake_servers(list(tile = function(url) {
+    left <<- left - 1
+    if (left < 0) return(says(504)(url))
+    list(status = 200, content = unpack(tile_data(url)))
   }))
+  expect_snapshot(error = TRUE, suppressMessages(fetch_kochi(sea = TRUE)))
 
-  expect_error(fetch_kochi(sea = TRUE, water = TRUE), class = "bhoopatam_error_incomplete")
-  expect_snapshot(error = TRUE, fetch_kochi(sea = TRUE, water = TRUE, parks = TRUE))
-
-  working <- TRUE
+  left <- Inf
   servers$asked <- character()
-  kochi <- fetch_kochi(sea = TRUE, water = TRUE)
-  expect_equal(servers$asked, "water")
-  expect_named(kochi$layers, c("roads", "sea", "water"))
+  expect_message(
+    fetch_place("Kochi", "India", distance = 2500, sea = TRUE), "new part of the map, about 38%"
+  )
+  expect_equal(servers$asked, c("map", rep("tile", 6)))
 })
 
 test_that("a busy server is asked again", {
   local_test_cache()
   tries <- 0
-  fake_servers(list(sea = function() {
+  fake_servers(list(map = function(url) {
     tries <<- tries + 1
-    if (tries < 3) list(status = 429, text = "") else list(status = 200, text = empty_answer)
+    if (tries < 3) return(says(429)(url))
+    list(status = 200, content = unpack(charToRaw("{\"tiles\": [\"https://maps.example/{z}/{x}/{y}.pbf\"]}")))
   }))
-  fetch_kochi(sea = TRUE)
+  fetch_kochi()
   expect_equal(tries, 3)
 })
 
-test_that("an answer that ran out of time is not taken as a map", {
+test_that("an answer that is not a map is not taken as one", {
   local_test_cache()
-  cut_short <- "{\"elements\": [], \"remark\": \"runtime error: Query timed out\"}"
-  fake_servers(list(sea = cut_short))
-  expect_error(fetch_kochi(sea = TRUE), class = "bhoopatam_error_incomplete")
+  page <- "<html>Sorry!</html>"
+  fake_servers(list(tile = page))
+  expect_error(fetch_kochi(), class = "bhoopatam_error_incomplete")
+  expect_length(list.files(cache_dir("tiles")), 0)
+  fake_servers(list(map = page))
+  expect_error(fetch_kochi(), class = "bhoopatam_error_incomplete")
 })
 
 test_that("a server that goes silent is asked once more, and is not blamed on the connection", {
   local_test_cache()
-  servers <- fake_servers(list(sea = function() list(status = "silent", text = "")))
-  expect_snapshot(error = TRUE, suppressMessages(fetch_kochi(sea = TRUE)))
-  expect_equal(sum(servers$asked == "sea"), 2)
+  servers <- fake_servers(list(map = says("silent")))
+  expect_snapshot(error = TRUE, suppressMessages(fetch_kochi()))
+  expect_equal(sum(servers$asked == "map"), 2)
 
   expect_equal(server_trouble(simpleError("Operation timed out after 130000 ms")), "silent")
   expect_null(server_trouble(simpleError("Connection timed out after 15000 ms")))
@@ -77,23 +68,22 @@ test_that("a server that goes silent is asked once more, and is not blamed on th
 
 test_that("a server that refuses the connection is asked once more, and then left alone", {
   local_test_cache()
-  refusing <- TRUE
-  servers <- fake_servers(list(sea = function() {
-    if (refusing) list(status = "refused", text = "") else list(status = 200, text = empty_answer)
-  }))
-  expect_snapshot(error = TRUE, suppressMessages(fetch_kochi(sea = TRUE)))
-  expect_equal(sum(servers$asked == "sea"), 2)
+  servers <- fake_servers()
+  fetch_kochi()
+  servers <- fake_servers(list(map = says("refused")))
+  expect_snapshot(error = TRUE, suppressMessages(fetch_kochi(refresh = TRUE)))
+  expect_equal(sum(servers$asked == "map"), 2)
 
   # Running it again does not reach the server, but what was downloaded still works
-  refusing <- FALSE
-  expect_snapshot(error = TRUE, suppressMessages(fetch_kochi(sea = TRUE)))
-  expect_equal(sum(servers$asked == "sea"), 2)
-  expect_named(fetch_kochi()$layers, "roads")
+  servers <- fake_servers()
+  expect_snapshot(error = TRUE, suppressMessages(fetch_kochi(refresh = TRUE)))
+  expect_false("map" %in% servers$asked)
+  expect_named(fetch_kochi(sea = TRUE)$layers, c("roads", "sea"))
 
   # Other servers are not affected, and the rest comes to an end
   expect_false(recently_refused(nominatim_url()))
-  assign(host_of(overpass_url()), Sys.time() - refusal_rest - 1, envir = refusals_seen)
-  expect_named(fetch_kochi(sea = TRUE)$layers, c("roads", "sea"))
+  assign(host_of(tiles_url()), Sys.time() - refusal_rest - 1, envir = refusals_seen)
+  expect_named(fetch_kochi(refresh = TRUE)$layers, "roads")
 })
 
 test_that("a refusal is not blamed on the user's connection", {
@@ -101,32 +91,30 @@ test_that("a refusal is not blamed on the user's connection", {
   expect_null(server_trouble(simpleError("Could not resolve host: example.org")))
 })
 
-test_that("without a map server, nothing is downloaded, but kept maps still work", {
+test_that("another map server can be used, and its key is never shown", {
   local_test_cache()
-  servers <- fake_servers()
-  fetch_kochi()
-  servers$asked <- character()
+  servers <- fake_servers(list(tile = says(403)))
+  withr::local_options(bhoopatam.tiles_url = NULL)
+  withr::local_envvar(BHOOPATAM_TILES_URL = "https://other.example/SECRET-KEY/{z}/{x}/{y}.pbf")
+  message <- tryCatch(fetch_kochi(), error = function(e) paste(format(e), collapse = " "))
+  # It says where the tiles are, so there is nothing to ask first. A mistake is not repeated.
+  expect_equal(servers$asked, c("place", "tile"))
+  expect_match(servers$urls[2], "^https://other.example/SECRET-KEY/14/[0-9]+/[0-9]+.pbf$")
+  expect_match(message, "403")
+  expect_no_match(message, "SECRET")
 
-  withr::local_options(bhoopatam.overpass_url = NULL)
-  withr::local_envvar(BHOOPATAM_OVERPASS_URL = NA)
-  expect_named(fetch_kochi()$layers, "roads")
-  expect_snapshot(error = TRUE, fetch_kochi(sea = TRUE))
-  expect_length(servers$asked, 0)
-
-  withr::local_envvar(BHOOPATAM_OVERPASS_URL = "https://maps.example/api/interpreter")
-  expect_named(fetch_kochi(sea = TRUE)$layers, c("roads", "sea"))
+  withr::local_envvar(BHOOPATAM_TILES_URL = "maps.example/SECRET-KEY/planet")
+  expect_snapshot(error = TRUE, tiles_url())
 })
 
-test_that("a map server's address that is not one is explained, without showing a key", {
-  withr::local_options(bhoopatam.overpass_url = "maps.example/SECRET-KEY/interpreter")
-  expect_snapshot(error = TRUE, overpass_url())
-})
-
-test_that("a mistake in the request is not repeated", {
+test_that("one download stays within what the server allows", {
   local_test_cache()
-  servers <- fake_servers(list(roads_driving = function() list(status = 400, text = "")))
-  expect_error(fetch_kochi(), class = "bhoopatam_error_incomplete")
-  expect_equal(sum(servers$asked == "roads_driving"), 1)
+  servers <- fake_servers(list(tile = function(url) {
+    list(status = 200, content = structure(raw(), sent = 30e6))
+  }))
+  expect_snapshot(error = TRUE, suppressMessages(fetch_kochi()))
+  expect_equal(sum(servers$asked == "tile"), 2)
+  expect_error(tiles_for(89, 0, 20000), "too large")
 })
 
 test_that("a downloaded place works offline, and a new one says why it cannot", {
@@ -143,7 +131,7 @@ test_that("a downloaded place works offline, and a new one says why it cannot", 
 
 test_that("a place without a coast has no sea", {
   local_test_cache()
-  fake_servers(list(sea = empty_answer))
+  fake_servers(list(tile = says(200)))
   kochi <- fetch_kochi(sea = TRUE)
   expect_true("sea" %in% names(kochi$layers))
   expect_null(kochi$layers$sea)

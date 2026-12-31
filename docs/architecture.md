@@ -30,9 +30,8 @@ fetch_place()  ->  poster()  ->  + layers, text, theme  ->  save_poster()
 | `R/fetch-place.R` | `fetch_place()`, and what a fetched place is |
 | `R/places.R` | Finding a place by name, with its names in other languages |
 | `R/http.R` | Every request to a map server, with polite retries and clear errors |
-| `R/overpass.R` | What to ask OpenStreetMap's Overpass server for, for each layer |
-| `R/shapes.R` | Turning the answers into roads, lakes, parks, and the sea |
-| `R/squares.R` | Which squares a map needs, cutting shapes up for them, and joining them again |
+| `R/tiles.R` | Which tiles a map needs, downloading them, and reading the layers in them |
+| `R/shapes.R` | Joining the tiles into roads, lakes, parks, and the sea, in metres |
 | `R/cache.R` | Saving and removing downloaded data; `cache_info()` and `cache_clear()` |
 | `R/move-place.R` | `move_place()`, and working out a new frame |
 | `R/poster.R` | `poster()`, page sizes, adding parts with `+`, and the preview |
@@ -49,13 +48,12 @@ fetch_place()  ->  poster()  ->  + layers, text, theme  ->  save_poster()
 
 ## How the map is kept
 
-Shapes are kept in degrees, in fixed squares of 0.05 degrees. `from_overpass()` turns an answer into
-shapes, `cut_into_squares()` divides them, `join_squares()` puts them together, and `onto_map()` moves
-them to metres around the centre of the map.
+The map comes in tiles from a fixed worldwide grid. `gather_tiles()` downloads those that are missing,
+`read_tile()` turns each into shapes, which are kept in Web Mercator metres, and `onto_map()` joins them
+and moves them to metres around the centre of the map.
 
-- Roads and coastlines are kept whole in every square they touch, and used once.
-- Lakes and parks are cut at the edges, with an overlap of about a metre, so no gaps appear.
-- The sea is not kept. It is built from the coastline for each map.
+- Roads are cut at the edges of the tiles.
+- Lakes, parks, and the sea overlap by a metre, so no gaps appear when they are joined.
 
 ## Known traps
 
@@ -63,10 +61,10 @@ them to metres around the centre of the map.
   every line of text is checked for letters from other fonts first.
 - `sf` looks up the map projection again at every step. Dropping it where everything is already in
   metres made the blend about twenty times faster.
-- `osmdata` puts every ring of a lake into one shape, even with several outer shorelines. Repairing
-  that shape fills in the islands. Shapes are therefore built from the edges themselves.
-- Overpass can answer "200 OK" after running out of time, with only a remark inside. That counts
-  as a failure.
+- `sf::st_cast()` can keep only the first part of a road when single and many-part lines are mixed. That
+  lost 158 km of Kochi's streets in a trial, so `single_lines()` splits them by hand.
+- Nature reserves are in the tiles' `park` layer, but parks are in `landcover`.
+- GDAL warns about every driver that is missing a library, even if it has nothing to do with maps.
 - A busy server can accept a request and then say nothing for minutes. That is not a problem with
   the user's connection.
 - An inland place has no coastline. That is normal, not an error.

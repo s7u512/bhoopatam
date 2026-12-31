@@ -20,18 +20,27 @@ chosen_server <- function(option, variable) {
         "i" = "It should look like {.val https://example.org/path/}.",
         "i" = "It is set in {.code options({option} = )} or {.envvar {variable}}."
       ),
-      class = c("bhoopatam_error_no_server", "bhoopatam_error"),
+      class = "bhoopatam_error",
       call = NULL
     )
   }
   url
 }
 
-# One request. Returns list(status, text), or stops if the server cannot be reached. A server that
-# was found but refused to talk, or stayed silent, gets the status "refused" or "silent".
-http_request <- function(url, body = NULL, timeout = 130) {
-  handle <- curl::new_handle(useragent = user_agent(), timeout = timeout, connecttimeout = 15)
-  if (!is.null(body)) curl::handle_setopt(handle, copypostfields = body)
+# One connection is used again and again, which spares the server work
+connection <- new.env(parent = emptyenv())
+
+# One request. Returns list(status, content), or stops if the server cannot be reached. A server that
+# was found but refused to talk, or stayed silent, gets the status "refused" or "silent". The content
+# is raw, and its attribute "sent" says how many bytes came over the network.
+http_request <- function(url, timeout = 30) {
+  if (is.null(connection$handle)) connection$handle <- curl::new_handle()
+  handle <- curl::handle_reset(connection$handle)
+  curl::handle_setopt(
+    handle,
+    useragent = user_agent(), timeout = timeout, connecttimeout = 15,
+    accept_encoding = "gzip", http_content_decoding = 0
+  )
   res <- tryCatch(
     curl::curl_fetch_memory(url, handle),
     error = function(e) {
@@ -40,10 +49,19 @@ http_request <- function(url, body = NULL, timeout = 130) {
       status
     }
   )
-  if (is.character(res)) return(list(status = res, text = ""))
-  text <- rawToChar(res$content)
+  if (is.character(res)) return(list(status = res, content = raw()))
+  list(status = res$status_code, content = unpack(res$content))
+}
+
+unpack <- function(content) {
+  packed <- length(content) > 2 && identical(content[1:2], as.raw(c(0x1f, 0x8b)))
+  structure(if (packed) memDecompress(content, "gzip") else content, sent = length(content))
+}
+
+as_text <- function(content) {
+  text <- rawToChar(as.vector(content))
   Encoding(text) <- "UTF-8"
-  list(status = res$status_code, text = text)
+  text
 }
 
 # Whether an error is the server's doing, and not that of the user's connection. curl says
@@ -73,25 +91,25 @@ abort_unreachable <- function(url, reason) {
 retry_waits <- function() getOption("bhoopatam.retry_waits", c(15, 30, 60))
 
 # Asks again, with longer and longer waits, while the server is busy. A silent server is only asked
-# twice, because each try can take two minutes. So is one that refuses the connection, because it may
+# twice, because each try takes long. So is one that refuses the connection, because it may
 # have blocked the user, and asking more could make that last longer.
-# `failed(res)` says why an answer that looks fine is not, or returns NULL.
-request_politely <- function(url, body = NULL, what, failed = function(res) NULL) {
+# `failed(content)` says why an answer that looks fine is not, or returns NULL.
+request_politely <- function(url, what, failed = function(content) NULL) {
   if (recently_refused(url)) abort_refused(url, what, asked = FALSE)
   waits <- retry_waits()
   silences <- 0
   refusals <- 0
   for (try in seq_len(length(waits) + 1)) {
-    res <- http_request(url, body)
+    res <- http_request(url)
     silences <- silences + (res$status == "silent")
     refusals <- refusals + (res$status == "refused")
     reason <- switch(as.character(res$status),
-      "200" = failed(res),
+      "200" = failed(res$content),
       silent = "It did not answer in time",
       refused = "It refused the connection",
       paste("It answered with error", res$status)
     )
-    if (is.null(reason)) return(res$text)
+    if (is.null(reason)) return(res$content)
     busy <- res$status %in% c("silent", "refused", 200, 429, 502, 503, 504)
     if (!busy || silences == 2 || refusals == 2 || try > length(waits)) break
     trouble <- if (res$status == "refused") "refused the connection" else "is busy"

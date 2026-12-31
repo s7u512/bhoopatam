@@ -25,10 +25,11 @@ Installed separately by R, along with the packages they need. None is copied int
 
 | What | Where | Licence | Source |
 |---|---|---|---|
-| A small, simplified extract of Kochi's harbour | `tests/testthat/data/` | ODbL 1.0, © OpenStreetMap contributors | https://www.openstreetmap.org/copyright |
+| Map tiles of Kochi's harbour, with only the layers we read | `tests/testthat/data/tiles/` | ODbL 1.0, © OpenStreetMap contributors; layout © OpenMapTiles | https://openfreemap.org |
 
-The package downloads other map data from OpenStreetMap when it is used. That data is under the same
-licence, which is why every poster must carry the credit.
+The package downloads other map tiles from OpenFreeMap when it is used. They hold OpenStreetMap data
+under the same licence, in the layout of [OpenMapTiles](https://openmaptiles.org), which asks to be
+credited too. That is why every poster must carry both names.
 
 ## Themes
 

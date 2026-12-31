@@ -7,9 +7,13 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 
 - **An R package, hosted on GitHub.** It meets CRAN's standards but is not submitted there.
 - **`sf` handles the map data.** It is heavy to install, but writing our own handling for lakes
-  with islands and for coastlines would be slower and less reliable.
-- **Map data comes straight from OpenStreetMap's Overpass server**, not through `osmdata`, which
-  flooded islands and dropped lakes in our trials.
+  with islands would be slower and less reliable.
+- **Map data comes from [OpenFreeMap](https://openfreemap.org)**, as ready-made vector tiles of
+  OpenStreetMap data. They are plain files, so the server has little to do: Kochi takes about five
+  seconds, where a search on an Overpass server took minutes or failed. It needs no key, and
+  [its terms](https://openfreemap.org/tos/) let an app's users download up to 3,000 tiles and 50 MB at
+  a time. For Kochi, Bengaluru, and Delhi, roads and water match the Overpass
+  maps almost exactly.
 - **Not planned:** a web interface, a documentation website, or `NEWS.md`.
 
 ## Using it
@@ -26,7 +30,7 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 - **Layers are drawn in a fixed order**, whatever order they are added in: parks, inland water,
   sea, roads, fade, text. Otherwise the sea could cover bridges.
 - **Roads only, by default.** The sea, inland water, and parks are each switched on separately.
-- **`roads` is `"driving"` or `"all"`.** Footpaths and lanes add detail, but make downloads bigger.
+- **`roads` is `"driving"` or `"all"`**, which adds footpaths and lanes.
 
 ## Fetching
 
@@ -42,8 +46,9 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   named place, a warning says so, which also catches swapped numbers.
 - **Nothing downloads by surprise.** If a layer is missing, `make_poster()` asks in an interactive
   session, and stops with the fix in a script. `download = TRUE` allows it.
-- **Each layer is saved as it arrives.** If one fails, the others are kept, the call stops and
-  names it, and the next call fetches only what is missing.
+- **Every tile is saved as it arrives.** If the download stops, the call stops and says how much is
+  there, and the next call fetches only what is missing. Part of a map is never shown as the whole.
+- **One download has every layer**, because each tile does. Adding the sea later needs no download.
 - **Requests say who sent them:** the package's name, version, and GitHub address, as the servers'
   rules ask. Nothing about the user is sent, apart from the place they asked for.
 - **Places are found with Nominatim, by its rules.** Its
@@ -56,9 +61,9 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   [OpenStreetMap wiki](https://wiki.openstreetmap.org/wiki/Overpass_API) strongly discourages apps
   that only use the data, and [its terms](https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/)
   allow about 10 requests a minute for all users of an app together.
-- **The user chooses the map server**, with `options(bhoopatam.overpass_url = )` or
-  `BHOOPATAM_OVERPASS_URL`, which can include a key. There is no default yet. Messages show only the
-  server's name, never the key.
+- **Another map server can be used**, with `options(bhoopatam.tiles_url = )` or `BHOOPATAM_TILES_URL`,
+  which can include a key. It must serve the OpenMapTiles layout. No key is ever needed for the
+  default. Messages show only the server's name, never the key.
 - **A busy server is asked again**, up to three times with longer and longer waits, and one that is
   silent or refuses only once more. Neither is blamed on the user's connection. The servers are free
   and shared, so patience is polite.
@@ -67,16 +72,15 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   forgotten when R is closed, and maps already in the cache still work.
 - **`cache_clear()` says that maps must be downloaded again**, but does not ask for confirmation, so
   scripts keep working.
-- **The map is kept in squares of 0.05 degrees**, about 5 km, which overlapping maps share. Moving a
-  map only fetches the squares that are missing, and zooming in fetches nothing. A first download
-  covers a little more than the page.
-- **Only finished shapes are kept**, not the raw downloads, which are several times larger.
-- **The cache is limited to 200 MB** of maps. The squares unused for longest are removed first.
+- **The map is kept in tiles**, about 2.4 km wide at the equator, which overlapping maps share. Moving
+  a map only fetches the tiles that are missing, and zooming in fetches nothing.
+- **Only finished shapes are kept**, not the raw tiles, so opening a map again is quick.
+- **The cache is limited to 200 MB** of maps. The tiles unused for longest are removed first.
 
 ## The map
 
-- **The sea is built from coastlines.** OpenStreetMap draws them with the land on the left, so no
-  worldwide dataset is needed.
+- **The sea and inland water are told apart by the map itself**, which marks the ocean separately.
+- **Parks include nature reserves**, but not wider protected areas, which can cover whole towns.
 - **Inland water is never treated as sea.** Where the two meet, one colour fades into the other,
   over three times the width of the opening and at most 1.5 km.
 - **Sea without inland water:** a note, once per place, says that harbours and backwaters may look

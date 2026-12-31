@@ -48,7 +48,7 @@ If you do not choose a size, the preview fills its window, as ggplot2's plots do
 or less of the map to fit. The page itself is still 30 by 30 cm. If you choose a size, the preview
 keeps the shape of the page.
 
-Every poster credits the OpenStreetMap contributors, as the map data's licence requires, and
+Every poster credits OpenMapTiles and the OpenStreetMap contributors, as their licences require, and
 carries a tiny bhoopatam logo.
 }
 \examples{

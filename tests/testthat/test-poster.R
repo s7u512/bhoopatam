@@ -81,19 +81,24 @@ test_that("the credit and the stamp are on every poster, over whatever is there"
   }
 })
 
-test_that("a layer the place does not have stops with the fix, or is downloaded if allowed", {
+test_that("a layer that must be downloaded stops with the fix, or is downloaded if allowed", {
   local_test_cache()
   servers <- fake_servers()
   kochi <- fetch_kochi()
   rlang::local_interactive(FALSE)
+
+  # Its tiles are kept, so there is nothing to download
+  servers$asked <- character()
+  expect_false(is.null((poster(kochi) + layer_sea())$place$layers$sea))
+  expect_length(servers$asked, 0)
+
+  suppressMessages(cache_clear())
   expect_snapshot(error = TRUE, {
     poster(kochi) + layer_sea()
     poster(kochi) + layer_roads("all")
   })
-
-  servers$asked <- character()
   p <- suppressMessages(poster(kochi, download = TRUE) + layer_sea())
-  expect_equal(servers$asked, "sea")
+  expect_true("tile" %in% servers$asked)
   expect_false(is.null(p$place$layers$sea))
 })
 
@@ -169,4 +174,15 @@ test_that("a page whose size was chosen keeps its shape, with nothing painted ar
   p <- poster(tiny_place(), width = 20, height = 20) + layer_sea()
   window <- preview(p, c(600, 300))
   expect_equal(range(which(painted(window[150, ]))), c(151, 450), tolerance = 0.01)
+})
+
+test_that("footpaths can be left out of a map that has them", {
+  place <- tiny_place()
+  place$road_type <- "all"
+  place$layers$roads$class <- "path"
+  middle <- function(roads) {
+    p <- poster(place) + layer_roads(roads, width = 5)
+    colour_at(look(p), p, 500, 500)
+  }
+  expect_false(middle("all") == middle("driving"))
 })

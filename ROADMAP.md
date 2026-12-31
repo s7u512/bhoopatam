@@ -1,11 +1,10 @@
 # Roadmap
 
-**Status:** in development. The features planned for 0.1.0 are built. Where the data comes from,
-the README, help pages, and a final check are left.
+**Status:** in development. Everything planned for 0.1.0 is built. The README, help pages,
+and a final check are left.
 
 ## 0.1.0
 
-- [ ] Choose where the map data comes from, now that overpass-api.de is not used
 - [x] Package skeleton and project files
 - [x] `fetch_place()` and the cache
 - [x] `poster()` and the map layers

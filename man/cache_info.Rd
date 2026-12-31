@@ -10,7 +10,7 @@ cache_info()
 cache_clear(place = NULL)
 }
 \arguments{
-\item{place}{The name of a place to remove, as \code{cache_info()} shows it. Squares that other places
+\item{place}{The name of a place to remove, as \code{cache_info()} shows it. Tiles that other places
 use are kept. If you leave it out, everything is removed, including fonts from Google Fonts.}
 }
 \value{
@@ -26,7 +26,7 @@ are removed.
 Clear the cache only if you need to. The map servers are free and shared, and downloading a lot in
 a short time can make them block you for a while.
 
-The map is kept in squares of about 5 km. Places that are close together share some of them, so
+The map is kept in tiles, each about 2 km wide. Places that are close together share some of them, so
 their sizes can add up to more than the cache holds.
 }
 \examples{
