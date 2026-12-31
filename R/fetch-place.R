@@ -22,6 +22,8 @@
 #'
 #' OpenStreetMap's servers are free and shared, and a big city can take a minute or two. When a
 #' server is busy, `fetch_place()` waits and tries again a few times before it gives up.
+#' If a server refuses the connection, it may have blocked you for a while after many downloads. It is
+#' then left alone for 15 minutes, or until you restart R, but it is best to wait a few hours.
 #'
 #' @param ... The place: its name in one or more parts, such as `"Munnar", "India"`; or a latitude
 #'   and a longitude in degrees, optionally followed by its name.
@@ -212,11 +214,16 @@ mention_nothing <- function(layer) {
 abort_incomplete <- function(layer, wanted, cnd) {
   missing <- layer_labels[wanted[seq(match(layer, wanted), length(wanted))]]
   done <- layer_labels[wanted[seq_len(match(layer, wanted) - 1)]]
+  again <- if (inherits(cnd, "bhoopatam_error_refused")) {
+    "When the server lets you in again, the same command fetches only what is missing."
+  } else {
+    "Run the same command again to fetch only what is missing."
+  }
   cli::cli_abort(
     c(
       "The map is not complete. Still missing: {missing}.",
       "i" = if (length(done) > 0) "Kept for next time: {done}.",
-      "i" = "Run the same command again to fetch only what is missing."
+      "i" = again
     ),
     class = c("bhoopatam_error_incomplete", "bhoopatam_error"),
     parent = cnd,

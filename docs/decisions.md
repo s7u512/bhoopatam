@@ -46,8 +46,14 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   names it, and the next call fetches only what is missing.
 - **Requests say who sent them:** the package's name, version, and GitHub address, as the servers'
   rules ask. Nothing about the user is sent, apart from the place they asked for.
-- **A busy server is asked again**, up to four times with longer and longer waits, and a silent one
-  only once more. A server that refuses or stays silent is not blamed on the user's connection. The servers are free and shared, so patience is polite.
+- **A busy server is asked again**, up to three times with longer and longer waits, and one that is
+  silent or refuses only once more. Neither is blamed on the user's connection. The servers are free
+  and shared, so patience is polite.
+- **A server that refuses is left alone for 15 minutes**, even if the user runs the command again. It
+  may have blocked them for downloading a lot, and asking more could make that last longer. This is
+  forgotten when R is closed, and maps already in the cache still work.
+- **`cache_clear()` says that maps must be downloaded again**, but does not ask for confirmation, so
+  scripts keep working.
 - **The map is kept in squares of 0.05 degrees**, about 5 km, which overlapping maps share. Moving a
   map only fetches the squares that are missing, and zooming in fetches nothing. A first download
   covers a little more than the page.

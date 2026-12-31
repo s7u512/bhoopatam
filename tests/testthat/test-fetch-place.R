@@ -75,12 +75,28 @@ test_that("a server that goes silent is asked once more, and is not blamed on th
   expect_null(server_trouble(simpleError("Connection timed out after 15000 ms")))
 })
 
-test_that("a server that refuses the connection is asked again, and not blamed on the connection", {
+test_that("a server that refuses the connection is asked once more, and then left alone", {
   local_test_cache()
-  servers <- fake_servers(list(sea = function() list(status = "refused", text = "")))
-  expect_error(fetch_kochi(sea = TRUE), class = "bhoopatam_error_incomplete")
-  expect_equal(sum(servers$asked == "sea"), 3)
+  refusing <- TRUE
+  servers <- fake_servers(list(sea = function() {
+    if (refusing) list(status = "refused", text = "") else list(status = 200, text = empty_answer)
+  }))
+  expect_snapshot(error = TRUE, suppressMessages(fetch_kochi(sea = TRUE)))
+  expect_equal(sum(servers$asked == "sea"), 2)
 
+  # Running it again does not reach the server, but what was downloaded still works
+  refusing <- FALSE
+  expect_snapshot(error = TRUE, suppressMessages(fetch_kochi(sea = TRUE)))
+  expect_equal(sum(servers$asked == "sea"), 2)
+  expect_named(fetch_kochi()$layers, "roads")
+
+  # Other servers are not affected, and the rest comes to an end
+  expect_false(recently_refused(nominatim_url))
+  assign(host_of(overpass_url()), Sys.time() - refusal_rest - 1, envir = refusals_seen)
+  expect_named(fetch_kochi(sea = TRUE)$layers, c("roads", "sea"))
+})
+
+test_that("a refusal is not blamed on the user's connection", {
   expect_equal(server_trouble(simpleError("Failed to connect to example.org:443")), "refused")
   expect_null(server_trouble(simpleError("Could not resolve host: example.org")))
 })

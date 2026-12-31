@@ -26,6 +26,36 @@
       x It did not answer in time.
       i It is a free, shared service. Please try again in a few minutes.
 
+# a server that refuses the connection is asked once more, and then left alone
+
+    Code
+      suppressMessages(fetch_kochi(sea = TRUE))
+    Condition
+      Error:
+      ! The map is not complete. Still missing: coastline.
+      i Kept for next time: roads.
+      i When the server lets you in again, the same command fetches only what is missing.
+      Caused by error:
+      ! The map server did not return the coastline.
+      x "overpass-api.de" refused the connection.
+      i It may be overloaded, or it may have blocked you for a while after many downloads.
+      i Please wait a few hours before you try again. Maps you already have still work.
+
+---
+
+    Code
+      suppressMessages(fetch_kochi(sea = TRUE))
+    Condition
+      Error:
+      ! The map is not complete. Still missing: coastline.
+      i Kept for next time: roads.
+      i When the server lets you in again, the same command fetches only what is missing.
+      Caused by error:
+      ! The map server did not return the coastline.
+      x "overpass-api.de" refused the connection a short while ago, so it was not asked again.
+      i It may be overloaded, or it may have blocked you for a while after many downloads.
+      i Please wait a few hours before you try again. Maps you already have still work.
+
 # a downloaded place works offline, and a new one says why it cannot
 
     Code

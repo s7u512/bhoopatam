@@ -23,6 +23,9 @@ cache holds up to 200 MB of maps. When it is full, the parts you have gone longe
 are removed.
 }
 \details{
+Clear the cache only if you need to. The map servers are free and shared, and downloading a lot in
+a short time can make them block you for a while.
+
 The map is kept in squares of about 5 km. Places that are close together share some of them, so
 their sizes can add up to more than the cache holds.
 }

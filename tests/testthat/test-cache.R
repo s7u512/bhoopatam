@@ -28,7 +28,7 @@ test_that("removing a place keeps the squares that another place uses", {
   own <- add_place("Aluva", 2, also = shared)
 
   expect_message(cache_clear("Delhi"), "not in the cache")
-  suppressMessages(cache_clear("aluva"))
+  expect_message(cache_clear("aluva"), "download it again")
   expect_equal(file.exists(c(shared, own)), c(TRUE, FALSE))
   expect_equal(cache_info()$place, "Kochi")
 

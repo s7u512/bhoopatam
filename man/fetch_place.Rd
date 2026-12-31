@@ -58,6 +58,8 @@ Everything after the place must be given by its name, such as \code{distance = 5
 
 OpenStreetMap's servers are free and shared, and a big city can take a minute or two. When a
 server is busy, \code{fetch_place()} waits and tries again a few times before it gives up.
+If a server refuses the connection, it may have blocked you for a while after many downloads. It is
+then left alone for 15 minutes, or until you restart R, but it is best to wait a few hours.
 }
 \section{Data}{
 

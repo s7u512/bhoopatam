@@ -38,7 +38,7 @@ server_trouble <- function(error) {
 }
 
 abort_unreachable <- function(url, reason) {
-  host <- sub("^https?://([^/]+).*", "\\1", url)
+  host <- host_of(url)
   cli::cli_abort(
     c(
       "Could not reach {.val {host}}.",
@@ -51,17 +51,21 @@ abort_unreachable <- function(url, reason) {
 }
 
 # Seconds to wait before each new try when a server is busy
-retry_waits <- function() getOption("bhoopatam.retry_waits", c(10, 20, 40, 60))
+retry_waits <- function() getOption("bhoopatam.retry_waits", c(15, 30, 60))
 
 # Asks again, with longer and longer waits, while the server is busy. A silent server is only asked
-# twice, because each try can take two minutes.
+# twice, because each try can take two minutes. So is one that refuses the connection, because it may
+# have blocked the user, and asking more could make that last longer.
 # `failed(res)` says why an answer that looks fine is not, or returns NULL.
 request_politely <- function(url, body = NULL, what, failed = function(res) NULL) {
+  if (recently_refused(url)) abort_refused(url, what, asked = FALSE)
   waits <- retry_waits()
   silences <- 0
+  refusals <- 0
   for (try in seq_len(length(waits) + 1)) {
     res <- http_request(url, body)
     silences <- silences + (res$status == "silent")
+    refusals <- refusals + (res$status == "refused")
     reason <- switch(as.character(res$status),
       "200" = failed(res),
       silent = "It did not answer in time",
@@ -70,9 +74,14 @@ request_politely <- function(url, body = NULL, what, failed = function(res) NULL
     )
     if (is.null(reason)) return(res$text)
     busy <- res$status %in% c("silent", "refused", 200, 429, 502, 503, 504)
-    if (!busy || silences == 2 || try > length(waits)) break
-    cli::cli_inform("The map server is busy. Trying again in {waits[try]} second{?s}.")
+    if (!busy || silences == 2 || refusals == 2 || try > length(waits)) break
+    trouble <- if (res$status == "refused") "refused the connection" else "is busy"
+    cli::cli_inform("The map server {trouble}. Trying again in {waits[try]} second{?s}.")
     Sys.sleep(waits[try])
+  }
+  if (res$status == "refused") {
+    note_refusal(url)
+    abort_refused(url, what, asked = TRUE)
   }
   cli::cli_abort(
     c(
@@ -81,6 +90,41 @@ request_politely <- function(url, body = NULL, what, failed = function(res) NULL
       "i" = if (busy) "It is a free, shared service. Please try again in a few minutes."
     ),
     class = c("bhoopatam_error_server", "bhoopatam_error"),
+    call = NULL
+  )
+}
+
+# Leaving a server alone after it refused ------------------------------------------------------
+
+# When each server last refused, by its address. Only kept until R is closed.
+refusals_seen <- new.env(parent = emptyenv())
+
+refusal_rest <- 15 * 60 # seconds to leave a server alone
+
+host_of <- function(url) sub("^https?://([^/]+).*", "\\1", url)
+
+note_refusal <- function(url) assign(host_of(url), Sys.time(), envir = refusals_seen)
+
+recently_refused <- function(url) {
+  last <- refusals_seen[[host_of(url)]]
+  !is.null(last) && difftime(Sys.time(), last, units = "secs") < refusal_rest
+}
+
+# `asked` is whether the server was asked just now, or left alone because it refused before
+abort_refused <- function(url, what, asked) {
+  host <- host_of(url)
+  cli::cli_abort(
+    c(
+      "The map server did not return the {what}.",
+      "x" = if (asked) {
+        "{.val {host}} refused the connection."
+      } else {
+        "{.val {host}} refused the connection a short while ago, so it was not asked again."
+      },
+      "i" = "It may be overloaded, or it may have blocked you for a while after many downloads.",
+      "i" = "Please wait a few hours before you try again. Maps you already have still work."
+    ),
+    class = c("bhoopatam_error_refused", "bhoopatam_error_server", "bhoopatam_error"),
     call = NULL
   )
 }

@@ -102,6 +102,9 @@ kept_places <- function() {
 #' cache holds up to 200 MB of maps. When it is full, the parts you have gone longest without using
 #' are removed.
 #'
+#' Clear the cache only if you need to. The map servers are free and shared, and downloading a lot in
+#' a short time can make them block you for a while.
+#'
 #' The map is kept in squares of about 5 km. Places that are close together share some of them, so
 #' their sizes can add up to more than the cache holds.
 #'
@@ -140,6 +143,14 @@ cache_clear <- function(place = NULL) {
     unlink(places$file[chosen])
     places <- places[chosen, ]
   }
-  cli::cli_inform("Removed {nrow(places)} place{?s} from the cache.")
+  cli::cli_inform(c(
+    "Removed {nrow(places)} place{?s} from the cache.",
+    "i" = if (nrow(places) > 0) {
+      "To use {cli::qty(nrow(places))}{?it/them} again, you will have to download {?it/them} again."
+    },
+    "i" = if (nrow(places) > 0) {
+      "Many downloads in a short time can make a map server block you for a while."
+    }
+  ))
   invisible(nrow(places))
 }
