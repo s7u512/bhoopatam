@@ -36,7 +36,7 @@ fetch_place()  ->  poster()  ->  + layers, text, theme  ->  save_poster()
 | `R/cache.R` | Saving and removing downloaded data; `cache_info()` and `cache_clear()` |
 | `R/update-frame.R` | `update_frame()`, `poster_frame()`, `last_poster()`, and working out a new frame |
 | `R/poster.R` | `poster()`, page sizes, adding parts with `+`, and the preview |
-| `R/layers.R` | The `layer_*()` functions, and fetching a layer that is missing |
+| `R/layers.R` | The `layer_*()` functions, and saying when a map has nothing for a layer |
 | `R/blend.R` | Fading the sea into inland water |
 | `R/draw.R` | Drawing the finished poster in the right order, with the credit and the stamp |
 | `R/fonts.R` | Finding fonts on the computer, then on Google Fonts, with the right letters |
@@ -46,6 +46,9 @@ fetch_place()  ->  poster()  ->  + layers, text, theme  ->  save_poster()
 | `R/save.R` | `save_poster()` |
 | `R/make-poster.R` | `make_poster()` |
 | `R/checks.R` | Checking arguments, with messages that name the mistake |
+
+The scripts in `data-raw/` make what is not written by hand: the names of countries, the map tiles for the
+tests, and the pictures in the README.
 
 ## How the map is kept
 
@@ -68,6 +71,6 @@ and moves them to metres around the centre of the map.
   seconds, and `join_roads()` takes 0.2.
 - Nature reserves are in the tiles' `park` layer, but parks are in `landcover`.
 - GDAL warns about every driver that is missing a library, even if it has nothing to do with maps.
-- A busy server can accept a request and then say nothing for minutes. That is not a problem with
-  the user's connection.
+- A busy server can accept a request and then say nothing. That is not a problem with the user's
+  connection, so it is reported as the server's trouble.
 - An inland place has no coastline. That is normal, not an error.

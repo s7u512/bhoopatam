@@ -82,6 +82,9 @@ Indian scripts and coastal cities are first-class.
 - `tests/testthat/`: tests, and the map extract they use.
 - `inst/`: files installed with the package, such as themes and the stamp.
 - `design/`: the logo and the script that builds it.
+- `data-raw/`: scripts that make the names of countries, the test tiles, and the README's pictures.
+- `services.json`: the addresses of the services. Every installed copy reads it from `main`, so it MUST NOT
+  be moved or renamed.
 - `README.md` and `FAQ.md`: for users. `data-raw/readme_posters.R` makes the pictures.
 - `docs/`: `decisions.md` (what is decided) and `architecture.md` (how it fits together).
 

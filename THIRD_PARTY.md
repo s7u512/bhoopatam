@@ -69,6 +69,8 @@ need.
 | pkgload | Loading the package while working on it | MIT | https://cran.r-project.org/package=pkgload |
 | rcmdcheck | Running R's package check | MIT | https://cran.r-project.org/package=rcmdcheck |
 | withr | Tidying up after tests | MIT | https://cran.r-project.org/package=withr |
+| ImageMagick | Putting the pictures in the README together | ImageMagick | https://imagemagick.org |
+| vectorcraft-cli | Building the logo | MIT and Apache-2.0, with parts under others | https://github.com/storytold/vectorcraft |
 | renv | Pinning versions; its `renv/activate.R` is committed here | MIT | https://cran.r-project.org/package=renv |
 
 ## Our own work

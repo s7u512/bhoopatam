@@ -20,6 +20,7 @@ What 0.1.0 does and does not do is in [`docs/decisions.md`](docs/decisions.md).
 
 In no particular order, and none promised:
 
+- A getting-started vignette
 - Make a theme with a function in R
 - Apply a colour look to a theme, including standard `.cube` files
 - Add your own ggplot2 layers, such as a dot marking your home

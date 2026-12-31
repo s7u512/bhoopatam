@@ -14,6 +14,8 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   [its terms](https://openfreemap.org/tos/) let an app's users download up to 3,000 tiles and 50 MB at
   a time. For Kochi, Bengaluru, and Delhi, roads and water match the Overpass
   maps almost exactly.
+- **No vignette yet.** The README, the FAQ, and the help pages cover the same ground, and packages from
+  GitHub are often installed without their vignettes. It is in the roadmap.
 - **Not planned:** a web interface, a documentation website, or `NEWS.md`.
 
 ## Using it
@@ -23,10 +25,11 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   fetches the place with the usual settings. Anything more needs `fetch_place()`.
 - **`+` changes the design, and `update_poster()` changes what it shows**: the frame, the page, or
   the place. A design can be used for another place, and its title follows.
-- **`update_frame()` is for finding the right view by hand.** It moves or zooms the last poster shown,
-  and each call goes on from the one before. `last_poster()` keeps the result, as `last_plot()` does
-  in ggplot2. No variable changes behind the user's back, so `update_poster()` returns a new poster,
-  as R functions do. `poster_frame()` does the same as a part to add with `+`. `zoom` is compared with now: `2` is twice as close.
+- **`update_frame()` is for finding the right view by hand.** It moves or zooms the last poster
+  shown, and each call goes on from the one before. `last_poster()` keeps the result, as
+  `last_plot()` does in ggplot2. No variable changes behind the user's back, so `update_poster()`
+  returns a new poster, as R functions do. `poster_frame()` does the same as a part to add with `+`.
+  `zoom` is compared with now: `2` is twice as close.
 - **`poster()` starts empty**, as `ggplot()` does.
 - **Posters are drawn with `grid`**, R's own graphics system, which ggplot2 is built on. The `+`
   feels the same, with one large dependency less.
@@ -52,8 +55,9 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   added later.
 - **Every tile is saved as it arrives.** If the download stops, the call stops and says how much is
   there, and the next call fetches only what is missing. Part of a map is never shown as the whole.
-- **Requests say who sent them:** the package's name, version, and GitHub address, as the servers'
-  rules ask. Nothing about the user is sent, apart from the place they asked for.
+- **Requests for maps and places say who sent them:** the package's name, version, and GitHub address,
+  as the servers' rules ask. Nothing about the user is sent, apart from the place they asked for. Fonts
+  are fetched by `systemfonts`, which is only given the name of the font.
 - **Places are found with Nominatim, by its rules.** Its
   [usage policy](https://operations.osmfoundation.org/policies/nominatim/) asks for at most one
   request a second, answers that are kept, and a way to change to another service without an update.
@@ -64,9 +68,9 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   session, and only when it has to go online. If that fails, it uses the last ones it knows. The user's
   own choice always comes first.
 - **Bhoopatam does not use overpass-api.de**, the best-known server for this data, and does not
-  suggest it. Volunteers run it for people who edit OpenStreetMap. The
-  [OpenStreetMap wiki](https://wiki.openstreetmap.org/wiki/Overpass_API) strongly discourages apps
-  that only use the data, and [its terms](https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/)
+  suggest it. Volunteers run it for people who edit OpenStreetMap. The [OpenStreetMap
+  wiki](https://wiki.openstreetmap.org/wiki/Overpass_API) strongly discourages apps that only use
+  the data, and [its terms](https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/)
   allow about 10 requests a minute for all users of an app together.
 - **Another map server can be used**, with `options(bhoopatam.tiles_url = )` or `BHOOPATAM_TILES_URL`,
   which can include a key. It must serve the OpenMapTiles layout. No key is ever needed for the
@@ -127,24 +131,26 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   user is told if they had chosen the font. A chosen font is never swapped silently.
 - **Lines of text are placed by the real height and depth of their letters**, so hanging and tall
   letters never touch, whatever the script.
-- **Text has a faint glow** in the colour of the paper, so the map does not run into it. Its width is
-  8% of the letters' height, so small text does not get too much. The credit always gets a readable colour, even if the theme's is not.
+- **Text has a faint glow** in the colour of the paper, so the map does not run into it. Its width
+  is 8% of the letters' height, so small text does not get too much. The credit always gets a
+  readable colour, even if the theme's is not.
 
 ## Look
 
 - **Themes are JSON files**, one each. Twelve are included, five light and seven dark.
-- **`panchavarna` uses the five colours of Kerala's temple murals**: red land, green water and parks, ochre roads,
-  lime white text, and a lamp black fade.
-- **The default is `bhoopatam_dark`**, with `bhoopatam_light` as its light partner. Light and dark are tuned separately,
-  but share one green for parks.
+- **`panchavarna` uses the five colours of Kerala's temple murals**: red land, green water and
+  parks, ochre roads, lime white text, and a lamp black fade.
+- **The default is `bhoopatam_dark`**, with `bhoopatam_light` as its light partner. Light and dark
+  are tuned separately, but share one green for parks.
 - **Colours come only from the theme**, so there is one place to change them. `theme_poster()` can
   also change single colours.
 - **A theme file can be short.** Colours that are left out are worked out from the others, and
   misspelt names stop with a message. Themes made for maptoposter also work.
 - **The credit and the logo stamp are always there.** The credit is required by the licences of the
-  data and its layout. For print, the
-  [OpenStreetMap Foundation](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines) asks for
-  the address openstreetmap.org/copyright in full. It is on two lines, beside the stamp. Neither can be turned off.
+  data and its layout. For print, the [OpenStreetMap
+  Foundation](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines) asks for the address
+  openstreetmap.org/copyright in full. It is on two lines, beside the stamp. Neither can be turned
+  off.
 
 ## Saving
 
