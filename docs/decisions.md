@@ -40,7 +40,7 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 - **Any place, not only cities.** Its name can have several parts, such as `"Fort Kochi", "Kochi",
   "India"`. For a place much larger than a map, such as a state, a note says that only its centre is
   shown.
-- **`fetch_place()` covers 10 km by default and 20 km at most**, from the centre to the farther
+- **`fetch_place()` covers 10 km by default and 25 km at most**, from the centre to the farther
   page edges. It fetches a square, so any page shape fits without a new download.
 - **Several places with the same name:** take OpenStreetMap's first match and show its full address.
   Anyone who wants another place can add to the name, or give coordinates.

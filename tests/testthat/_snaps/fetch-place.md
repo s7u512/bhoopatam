@@ -128,10 +128,10 @@
 # mistakes in the arguments are explained
 
     Code
-      fetch_place("Kochi", distance = 25000)
+      fetch_place("Kochi", distance = 30000)
     Condition
       Error:
-      ! `distance` must be between 500 and 20,000 metres.
+      ! `distance` must be between 500 and 25,000 metres.
       i It is measured from the centre to the farther edges of the page.
     Code
       fetch_place("Kochi", lat = 9.95)

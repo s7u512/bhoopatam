@@ -140,9 +140,9 @@ test_that("the zooms that an error suggests do work", {
     message <- tryCatch(new_distance(now, 1000, NULL), error = conditionMessage)
     limits <- as.numeric(strsplit(sub(".*can be from ([0-9.]+) to ([0-9.]+)\\..*", "\\1 \\2", message), " ")[[1]])
     expect_gte(new_distance(now, limits[2], NULL), 500)
-    expect_lte(new_distance(now, limits[1], NULL), 20000)
+    expect_lte(new_distance(now, limits[1], NULL), widest)
   }
-  expect_error(new_distance(20000, 0.5, NULL), "already as wide")
+  expect_error(new_distance(widest, 0.5, NULL), "already as wide")
 })
 
 test_that("a move can be added with +, and leaves the last poster shown alone", {

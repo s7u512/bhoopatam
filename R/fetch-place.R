@@ -34,7 +34,7 @@
 #' @param ... The place: its name in one or more parts, such as `"Munnar", "India"`; or a latitude
 #'   and a longitude in degrees, optionally followed by its name.
 #' @param distance How far the map reaches, in metres, from the centre to the farther edges of the
-#'   page. At most 20,000 (20 km).
+#'   page. At most 25,000 (25 km).
 #' @param roads `"driving"` for roads that cars use, or `"all"` to add lanes and footpaths.
 #' @param sea,water,parks `TRUE` to include the sea, inland water (lakes, rivers, and backwaters),
 #'   or parks (with gardens, grass, woods, and golf courses).

@@ -242,7 +242,7 @@ test_that("a place that makes no sense is explained", {
 
 test_that("mistakes in the arguments are explained", {
   expect_snapshot(error = TRUE, {
-    fetch_place("Kochi", distance = 25000)
+    fetch_place("Kochi", distance = 30000)
     fetch_place("Kochi", lat = 9.95)
     fetch_place("Kochi", sea = "yes")
     fetch_place("Kochi", roads = "walking")

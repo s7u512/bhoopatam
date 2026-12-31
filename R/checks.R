@@ -15,11 +15,15 @@ check_flag <- function(x, arg) {
 
 is_number <- function(x) is.numeric(x) && length(x) == 1 && is.finite(x)
 
+# How far a map can reach, in metres
+closest <- 500
+widest <- 25000
+
 check_distance <- function(x) {
-  if (!is_number(x) || x < 500 || x > 20000) {
+  if (!is_number(x) || x < closest || x > widest) {
     cli::cli_abort(
       c(
-        "{.arg distance} must be between 500 and 20,000 metres.",
+        "{.arg distance} must be between 500 and 25,000 metres.",
         "i" = "It is measured from the centre to the farther edges of the page."
       ),
       call = NULL

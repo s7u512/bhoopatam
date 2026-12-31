@@ -19,7 +19,7 @@
     Condition
       Error:
       ! A `zoom` of 100 would show 0.04 km from the centre.
-      i From here, `zoom` can be from 0.2 to 8.
+      i From here, `zoom` can be from 0.16 to 8.
     Code
       move_place(kochi, zoom = -0.5)
     Condition

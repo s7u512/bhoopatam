@@ -131,10 +131,6 @@ new_frame <- function(place, given, north, east, zoom, distance) {
   list(lat = centre[1], lon = centre[2], distance = new_distance(place$distance, zoom, distance))
 }
 
-# How far a map can reach, in metres
-closest <- 500
-widest <- 20000
-
 abort_zoom <- function(now, zoom) {
   # Rounded inwards, so that the numbers shown always work
   least <- ceiling(100 * now / widest) / 100

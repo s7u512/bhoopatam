@@ -21,7 +21,7 @@ fetch_place(
 and a longitude in degrees, optionally followed by its name.}
 
 \item{distance}{How far the map reaches, in metres, from the centre to the farther edges of the
-page. At most 20,000 (20 km).}
+page. At most 25,000 (25 km).}
 
 \item{roads}{\code{"driving"} for roads that cars use, or \code{"all"} to add lanes and footpaths.}
 
