@@ -5,8 +5,9 @@
 #' bhoopatam makes print-quality posters of city maps from OpenStreetMap data.
 #' The name is Malayalam for "map".
 #'
-#' **This version is a skeleton. It has no working functions yet.** The plan is
-#' in the project's [roadmap](https://github.com/s7u512/bhoopatam/blob/main/ROADMAP.md).
+#' **This version is not finished.** It can download and keep the map of a city with
+#' [fetch_city()], but it cannot draw posters yet. The plan is in the project's
+#' [roadmap](https://github.com/s7u512/bhoopatam/blob/main/ROADMAP.md).
 #'
 #' @keywords internal
 "_PACKAGE"

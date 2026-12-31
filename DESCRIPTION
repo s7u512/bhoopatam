@@ -7,12 +7,23 @@ Authors@R:
 Description: Makes print-quality posters of city maps from 'OpenStreetMap'
     data. Titles can be set in any script, including Indian ones, and coastal
     cities are drawn with their sea, harbours, and backwaters. This version
-    is a skeleton: it has no working functions yet.
+    can download and keep map data. It cannot draw posters yet.
 License: GPL-2 | file LICENSE
 URL: https://github.com/s7u512/bhoopatam
 BugReports: https://github.com/s7u512/bhoopatam/issues
 Depends:
     R (>= 4.1.0)
+Imports:
+    cli,
+    curl,
+    jsonlite,
+    rlang (>= 1.1.0),
+    sf,
+    tools
+Suggests:
+    testthat (>= 3.0.0),
+    withr
+Config/testthat/edition: 3
 Encoding: UTF-8
 Language: en-GB
 Roxygen: list(markdown = TRUE)

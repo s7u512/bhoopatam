@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
+
+# Going online. Every request to a map server passes through http_request().
+
+user_agent <- function() {
+  getOption("bhoopatam.user_agent", "city map poster package for R")
+}
+
+# One request. Returns list(status, text), or stops if the server cannot be reached. A server that
+# was reached but then stayed silent gets the status "silent".
+http_request <- function(url, body = NULL, timeout = 130) {
+  handle <- curl::new_handle(useragent = user_agent(), timeout = timeout, connecttimeout = 15)
+  if (!is.null(body)) curl::handle_setopt(handle, copypostfields = body)
+  res <- tryCatch(
+    curl::curl_fetch_memory(url, handle),
+    error = function(e) {
+      if (!went_silent(e)) abort_unreachable(url, conditionMessage(e))
+    }
+  )
+  if (is.null(res)) return(list(status = "silent", text = ""))
+  text <- rawToChar(res$content)
+  Encoding(text) <- "UTF-8"
+  list(status = res$status_code, text = text)
+}
+
+# curl says "Connection timed out" if it never got through, and "Operation timed out" if it did
+went_silent <- function(error) grepl("Operation timed out", conditionMessage(error), fixed = TRUE)
+
+abort_unreachable <- function(url, reason) {
+  host <- sub("^https?://([^/]+).*", "\\1", url)
+  cli::cli_abort(
+    c(
+      "Could not reach {.val {host}}.",
+      "x" = "{reason}",
+      "i" = "Check your internet connection, then run the same command again."
+    ),
+    class = c("bhoopatam_error_unreachable", "bhoopatam_error"),
+    call = NULL
+  )
+}
+
+# Seconds to wait before each new try when a server is busy
+retry_waits <- function() getOption("bhoopatam.retry_waits", c(10, 20, 40, 60))
+
+# Asks again, with longer and longer waits, while the server is busy. A silent server is only asked
+# twice, because each try can take two minutes.
+# `failed(res)` says why an answer that looks fine is not, or returns NULL.
+request_politely <- function(url, body = NULL, what, failed = function(res) NULL) {
+  waits <- retry_waits()
+  silences <- 0
+  for (try in seq_len(length(waits) + 1)) {
+    res <- http_request(url, body)
+    silences <- silences + (res$status == "silent")
+    reason <- switch(as.character(res$status),
+      "200" = failed(res),
+      silent = "It did not answer in time",
+      paste("It answered with error", res$status)
+    )
+    if (is.null(reason)) return(res$text)
+    busy <- res$status %in% c("silent", 200, 429, 502, 503, 504)
+    if (!busy || silences == 2 || try > length(waits)) break
+    cli::cli_inform("The map server is busy. Trying again in {waits[try]} second{?s}.")
+    Sys.sleep(waits[try])
+  }
+  cli::cli_abort(
+    c(
+      "The map server did not return the {what}.",
+      "x" = "{reason}.",
+      "i" = if (busy) "It is a free, shared service. Please try again in a few minutes."
+    ),
+    class = c("bhoopatam_error_server", "bhoopatam_error"),
+    call = NULL
+  )
+}

@@ -1,11 +1,11 @@
 # Roadmap
 
-**Status:** in development. Nothing is usable yet.
+**Status:** in development. Maps can be downloaded, but not drawn yet.
 
 ## 0.1.0
 
 - [x] Package skeleton and project files
-- [ ] `fetch_city()` and the cache
+- [x] `fetch_city()` and the cache
 - [ ] `poster()` and the map layers
 - [ ] Text and fonts
 - [ ] Themes, `make_poster()`, and `save_poster()`

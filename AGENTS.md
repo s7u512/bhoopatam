@@ -86,7 +86,7 @@ Indian scripts and coastal cities are first-class.
 
 - Set up: `Rscript -e 'renv::restore()'`
 - Help pages: `Rscript -e 'roxygen2::roxygenise()'`
-- Tests, once the first ones exist: `Rscript -e 'testthat::test_local()'`
+- Tests: `Rscript -e 'testthat::test_local()'`
 - Full check: `Rscript -e 'rcmdcheck::rcmdcheck(args = "--no-manual", error_on = "warning")'`
 - Logo, after changing it: `python3 design/build_logo.py` (needs `vectorcraft-cli`)
 

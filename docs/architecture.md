@@ -1,7 +1,7 @@
 # Architecture
 
-How bhoopatam is meant to fit together. **Status: planned.** Only the package skeleton exists so
-far. This page is updated as each part is built.
+How bhoopatam fits together. **Status: in progress.** Fetching and the cache are built. The rest is
+planned, and this page is updated as each part is built.
 
 ## The path from city to file
 
@@ -24,15 +24,24 @@ fetch_city()  ->  poster()  ->  + layers, text, theme  ->  save_poster()
 4. **One drawing for every format.** Text, the blend, and the stamp are plain shapes, so PNG, SVG,
    and PDF match.
 
-## Planned files
+## Files
+
+Built:
 
 | File | Job |
 |---|---|
 | `R/fetch-city.R` | `fetch_city()`, and what a fetched city is |
 | `R/places.R` | Finding a place by name, with its names in other languages |
-| `R/overpass.R` | Asking OpenStreetMap's Overpass server for data, with polite retries |
+| `R/http.R` | Every request to a map server, with polite retries and clear errors |
+| `R/overpass.R` | What to ask OpenStreetMap's Overpass server for, for each layer |
 | `R/shapes.R` | Turning the answers into roads, lakes, parks, and the sea |
 | `R/cache.R` | Saving and removing downloaded data; `cache_info()` and `cache_clear()` |
+| `R/checks.R` | Checking arguments, with messages that name the mistake |
+
+Planned:
+
+| File | Job |
+|---|---|
 | `R/poster.R` | `poster()`, page sizes, and adding parts with `+` |
 | `R/layers.R` | The `layer_*()` functions |
 | `R/blend.R` | Fading the sea into inland water |
@@ -49,4 +58,6 @@ fetch_city()  ->  poster()  ->  + layers, text, theme  ->  save_poster()
   that shape fills in the islands. Shapes are therefore built from the edges themselves.
 - Overpass can answer "200 OK" after running out of time, with only a remark inside. That counts
   as a failure.
+- A busy server can accept a request and then say nothing for minutes. That is not a problem with the
+  user's connection.
 - An inland city has no coastline. That is normal, not an error.

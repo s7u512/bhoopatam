@@ -5,7 +5,26 @@ dependency, theme, font, image, or piece of data is added here in the same chang
 
 ## Runtime dependencies
 
-None yet, apart from R itself.
+Installed separately by R, along with the packages they need. None is copied into this repository.
+
+| Component | Used for | Licence | Source |
+|---|---|---|---|
+| cli | Messages | MIT | https://cran.r-project.org/package=cli |
+| curl | Downloading | MIT | https://cran.r-project.org/package=curl |
+| jsonlite | Reading the servers' answers | MIT | https://cran.r-project.org/package=jsonlite |
+| rlang | Checking arguments, and errors | MIT | https://cran.r-project.org/package=rlang |
+| sf | Map shapes | GPL-2 or MIT | https://cran.r-project.org/package=sf |
+
+`sf` needs `s2`, which is under Apache-2.0. The Universal FOSS Exception covers it.
+
+## Map data
+
+| What | Where | Licence | Source |
+|---|---|---|---|
+| A small, simplified extract of Kochi's harbour | `tests/testthat/data/` | ODbL 1.0, © OpenStreetMap contributors | https://www.openstreetmap.org/copyright |
+
+The package downloads other map data from OpenStreetMap when it is used. That data is under the same
+licence, which is why every poster must carry the credit.
 
 ## Development tools
 
@@ -18,6 +37,7 @@ need.
 | testthat | Tests | MIT | https://cran.r-project.org/package=testthat |
 | pkgload | Loading the package while working on it | MIT | https://cran.r-project.org/package=pkgload |
 | rcmdcheck | Running R's package check | MIT | https://cran.r-project.org/package=rcmdcheck |
+| withr | Tidying up after tests | MIT | https://cran.r-project.org/package=withr |
 | renv | Pinning versions; its `renv/activate.R` is committed here | MIT | https://cran.r-project.org/package=renv |
 
 ## Our own work

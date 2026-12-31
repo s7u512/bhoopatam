@@ -1,0 +1,137 @@
+# SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
+
+test_that("a city is only downloaded once, and more layers can be added later", {
+  local_test_cache()
+  servers <- fake_servers()
+
+  fetch_kochi(sea = TRUE)
+  expect_equal(servers$asked, c("place", "roads_driving", "sea"))
+  fetch_kochi(sea = TRUE)
+  expect_length(servers$asked, 3)
+  kochi <- fetch_kochi(sea = TRUE, water = TRUE)
+  expect_equal(servers$asked[-(1:3)], "water")
+  expect_named(kochi$layers, c("roads", "sea", "water"))
+
+  fetch_kochi(refresh = TRUE)
+  expect_equal(servers$asked[-(1:4)], c("place", "roads_driving"))
+})
+
+test_that("driving roads are taken from all roads if those are already there", {
+  local_test_cache()
+  some <- "{\"elements\": [
+    {\"type\": \"way\", \"tags\": {\"highway\": \"primary\"}, \"geometry\": [{\"lat\": 9.96, \"lon\": 76.24}, {\"lat\": 9.97, \"lon\": 76.24}]},
+    {\"type\": \"way\", \"tags\": {\"highway\": \"footway\"}, \"geometry\": [{\"lat\": 9.96, \"lon\": 76.25}, {\"lat\": 9.97, \"lon\": 76.25}]}]}"
+  servers <- fake_servers(list(roads_all = some))
+
+  expect_equal(fetch_kochi(roads = "all")$layers$roads$class, c("primary", "path"))
+  driving <- fetch_kochi()
+  expect_equal(driving$layers$roads$class, "primary")
+  expect_equal(driving$road_type, "driving")
+  expect_equal(servers$asked, c("place", "roads_all"))
+})
+
+test_that("if one layer fails, the others are kept and only it is fetched again", {
+  local_test_cache()
+  working <- FALSE
+  servers <- fake_servers(list(water = function() {
+    if (working) list(status = 200, text = empty_answer) else list(status = 504, text = "")
+  }))
+
+  expect_error(fetch_kochi(sea = TRUE, water = TRUE), class = "bhoopatam_error_incomplete")
+  expect_snapshot(error = TRUE, fetch_kochi(sea = TRUE, water = TRUE, parks = TRUE))
+
+  working <- TRUE
+  servers$asked <- character()
+  kochi <- fetch_kochi(sea = TRUE, water = TRUE)
+  expect_equal(servers$asked, "water")
+  expect_named(kochi$layers, c("roads", "sea", "water"))
+})
+
+test_that("a busy server is asked again", {
+  local_test_cache()
+  tries <- 0
+  fake_servers(list(sea = function() {
+    tries <<- tries + 1
+    if (tries < 3) list(status = 429, text = "") else list(status = 200, text = empty_answer)
+  }))
+  fetch_kochi(sea = TRUE)
+  expect_equal(tries, 3)
+})
+
+test_that("an answer that ran out of time is not taken as a map", {
+  local_test_cache()
+  cut_short <- "{\"elements\": [], \"remark\": \"runtime error: Query timed out\"}"
+  fake_servers(list(sea = cut_short))
+  expect_error(fetch_kochi(sea = TRUE), class = "bhoopatam_error_incomplete")
+})
+
+test_that("a server that goes silent is asked once more, and is not blamed on the connection", {
+  local_test_cache()
+  servers <- fake_servers(list(sea = function() list(status = "silent", text = "")))
+  expect_snapshot(error = TRUE, suppressMessages(fetch_kochi(sea = TRUE)))
+  expect_equal(sum(servers$asked == "sea"), 2)
+
+  expect_true(went_silent(simpleError("Operation timed out after 130000 milliseconds")))
+  expect_false(went_silent(simpleError("Connection timed out after 15000 milliseconds")))
+})
+
+test_that("a mistake in the request is not repeated", {
+  local_test_cache()
+  servers <- fake_servers(list(roads_driving = function() list(status = 400, text = "")))
+  expect_error(fetch_kochi(), class = "bhoopatam_error_incomplete")
+  expect_equal(sum(servers$asked == "roads_driving"), 1)
+})
+
+test_that("a downloaded city works offline, and a new one says why it cannot", {
+  local_test_cache()
+  fake_servers()
+  fetch_kochi()
+
+  local_mocked_bindings(http_request = function(url, ...) {
+    abort_unreachable(url, "Could not resolve host")
+  })
+  expect_named(fetch_kochi()$layers, "roads")
+  expect_snapshot(error = TRUE, fetch_city("Chennai", "India"))
+})
+
+test_that("a city without a coast has no sea", {
+  local_test_cache()
+  fake_servers(list(sea = empty_answer))
+  kochi <- fetch_kochi(sea = TRUE)
+  expect_true("sea" %in% names(kochi$layers))
+  expect_null(kochi$layers$sea)
+  expect_match(format(kochi)[2], "sea (none here)", fixed = TRUE)
+})
+
+test_that("the place's names in other languages are kept", {
+  local_test_cache()
+  fake_servers()
+  kochi <- fetch_kochi()
+  expect_equal(kochi$local_names[["ml"]], "\u0d15\u0d4a\u0d1a\u0d4d\u0d1a\u0d3f")
+  expect_equal(kochi$country, "India")
+})
+
+test_that("an unknown place stops, unless a centre is given", {
+  local_test_cache()
+  fake_servers(list(place = "[]"))
+  expect_error(fetch_kochi(), class = "bhoopatam_error_not_found")
+  home <- fetch_kochi(lat = 9.95, lon = 76.25)
+  expect_equal(c(home$lat, home$lon), c(9.95, 76.25))
+  expect_equal(home$name, "Kochi")
+})
+
+test_that("mistakes in the arguments are explained", {
+  expect_snapshot(error = TRUE, {
+    fetch_city("Kochi", distance = 25000)
+    fetch_city("Kochi", lat = 9.95)
+    fetch_city("Kochi", sea = "yes")
+    fetch_city("Kochi", roads = "walking")
+  })
+})
+
+test_that("printing a city shows which layers it has", {
+  local_test_cache()
+  local_reproducible_output(unicode = TRUE)
+  fake_servers()
+  expect_snapshot(print(fetch_kochi(water = TRUE)))
+})

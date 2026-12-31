@@ -26,12 +26,16 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 
 - **`fetch_city()` covers 10 km by default and 20 km at most**, from the centre to the farther
   page edges. It fetches a square, so any page shape fits without a new download.
-- **Several places with the same name:** take the best match and say which it was. Larger places
-  come first, because the top match for "Delhi" is Old Delhi.
+- **Several places with the same name:** take OpenStreetMap's first match and show its full address.
+  Anyone who wants another place can add to the name, or set `lat` and `lon`.
 - **Nothing downloads by surprise.** If a layer is missing, `make_poster()` asks in an interactive
   session, and stops with the fix in a script. `download = TRUE` allows it.
 - **Each layer is saved as it arrives.** If one fails, the others are kept, the call stops and
   names it, and the next call fetches only what is missing.
+- **A busy server is asked again**, up to four times with longer and longer waits, and a silent one
+  only once more. The servers are free and shared, so patience is polite.
+- **Only finished shapes are kept**, not the raw downloads. Bengaluru's roads shrink from 65 MB to
+  about 8 MB.
 - **The cache is limited to 200 MB.** The least recently used cities are removed first.
 
 ## The map

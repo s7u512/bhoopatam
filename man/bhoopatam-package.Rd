@@ -10,8 +10,9 @@ bhoopatam makes print-quality posters of city maps from OpenStreetMap data.
 The name is Malayalam for "map".
 }
 \details{
-\strong{This version is a skeleton. It has no working functions yet.} The plan is
-in the project's \href{https://github.com/s7u512/bhoopatam/blob/main/ROADMAP.md}{roadmap}.
+\strong{This version is not finished.} It can download and keep the map of a city with
+\code{\link[=fetch_city]{fetch_city()}}, but it cannot draw posters yet. The plan is in the project's
+\href{https://github.com/s7u512/bhoopatam/blob/main/ROADMAP.md}{roadmap}.
 }
 \seealso{
 Useful links:

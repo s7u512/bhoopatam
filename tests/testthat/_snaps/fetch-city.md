@@ -1,0 +1,70 @@
+# if one layer fails, the others are kept and only it is fetched again
+
+    Code
+      fetch_kochi(sea = TRUE, water = TRUE, parks = TRUE)
+    Condition
+      Error:
+      ! The map is not complete. Still missing: inland water and parks.
+      i Kept for next time: roads and coastline.
+      i Run the same command again to fetch only what is missing.
+      Caused by error:
+      ! The map server did not return the inland water.
+      x It answered with error 504.
+      i It is a free, shared service. Please try again in a few minutes.
+
+# a server that goes silent is asked once more, and is not blamed on the connection
+
+    Code
+      suppressMessages(fetch_kochi(sea = TRUE))
+    Condition
+      Error:
+      ! The map is not complete. Still missing: coastline.
+      i Kept for next time: roads.
+      i Run the same command again to fetch only what is missing.
+      Caused by error:
+      ! The map server did not return the coastline.
+      x It did not answer in time.
+      i It is a free, shared service. Please try again in a few minutes.
+
+# a downloaded city works offline, and a new one says why it cannot
+
+    Code
+      fetch_city("Chennai", "India")
+    Condition
+      Error:
+      ! Could not reach "nominatim.openstreetmap.org".
+      x Could not resolve host
+      i Check your internet connection, then run the same command again.
+
+# mistakes in the arguments are explained
+
+    Code
+      fetch_city("Kochi", distance = 25000)
+    Condition
+      Error:
+      ! `distance` must be between 500 and 20,000 metres.
+      i It is measured from the centre to the farther edges of the page.
+    Code
+      fetch_city("Kochi", lat = 9.95)
+    Condition
+      Error:
+      ! Give both `lat` and `lon`, or neither.
+    Code
+      fetch_city("Kochi", sea = "yes")
+    Condition
+      Error:
+      ! `sea` must be `TRUE` or `FALSE`.
+    Code
+      fetch_city("Kochi", roads = "walking")
+    Condition
+      Error in `fetch_city()`:
+      ! `roads` must be one of "driving" or "all", not "walking".
+
+# printing a city shows which layers it has
+
+    Code
+      print(fetch_kochi(water = TRUE))
+    Output
+      Kochi, India (9.9679° N, 76.2444° E), 2.5 km
+      ✔ roads (driving)   ✖ sea   ✔ water   ✖ parks
+
