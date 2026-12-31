@@ -4,7 +4,8 @@
 #'
 #' `poster()` makes a blank poster of a place. Add layers to it with `+`, such as [layer_roads()]
 #' and [layer_sea()], a title with [poster_title()], and
-#' other colours with [theme_poster()]. Save it with [save_poster()]. Print it to see a preview.
+#' other colours with [theme_poster()]. Move it, or change its page, with
+#' [update_poster()]. Save it with [save_poster()]. Print it to see a preview.
 #'
 #' Layers are always drawn in the same order, whatever order you add them in: parks, inland water,
 #' sea, roads, the fade, and then the text. Adding a part again replaces the earlier one.
@@ -35,15 +36,7 @@
 #' @export
 poster <- function(place, width = NULL, height = NULL, units = c("cm", "mm", "in"),
                    paper = NULL, orientation = c("portrait", "landscape"), download = FALSE) {
-  if (!inherits(place, "bhoopatam_place")) {
-    cli::cli_abort(
-      c(
-        "{.arg place} must be a downloaded place, and not its name.",
-        "i" = "Get one with {.fn fetch_place}."
-      ),
-      call = NULL
-    )
-  }
+  check_place(place)
   units <- rlang::arg_match(units)
   orientation <- rlang::arg_match(orientation)
   check_flag(download, "download")

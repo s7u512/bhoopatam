@@ -34,7 +34,8 @@ A poster.
 \description{
 \code{poster()} makes a blank poster of a place. Add layers to it with \code{+}, such as \code{\link[=layer_roads]{layer_roads()}}
 and \code{\link[=layer_sea]{layer_sea()}}, a title with \code{\link[=poster_title]{poster_title()}}, and
-other colours with \code{\link[=theme_poster]{theme_poster()}}. Save it with \code{\link[=save_poster]{save_poster()}}. Print it to see a preview.
+other colours with \code{\link[=theme_poster]{theme_poster()}}. Move it, or change its page, with
+\code{\link[=update_poster]{update_poster()}}. Save it with \code{\link[=save_poster]{save_poster()}}. Print it to see a preview.
 }
 \details{
 Layers are always drawn in the same order, whatever order you add them in: parks, inland water,

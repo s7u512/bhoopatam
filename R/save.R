@@ -25,12 +25,7 @@
 #' @export
 save_poster <- function(poster, path, width = NULL, height = NULL, units = c("cm", "mm", "in"),
                         paper = NULL, orientation = c("portrait", "landscape"), dpi = 300) {
-  if (!inherits(poster, "bhoopatam_poster")) {
-    cli::cli_abort(
-      c("{.arg poster} must be a poster.", "i" = "Make one with {.fn poster}."),
-      call = NULL
-    )
-  }
+  check_poster(poster)
   units <- rlang::arg_match(units)
   orientation <- rlang::arg_match(orientation)
   if (!is.null(paper) || !is.null(width) || !is.null(height)) {

@@ -16,6 +16,10 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 
 - **Two ways in.** Layers added with `+`, as in ggplot2, and `make_poster()` for everything in one
   call. Both give the same poster.
+- **`+` changes the design, and `update_poster()` changes what it shows**: the frame, the page, or
+  the place. A design can be used for another place, and its title follows.
+- **`move_place()` moves a map** by coordinates, by metres, or with `zoom`, which is compared with
+  now: `2` is twice as close.
 - **`poster()` starts empty**, as `ggplot()` does.
 - **Posters are drawn with `grid`**, R's own graphics system, which ggplot2 is built on. The `+`
   feels the same, with one large dependency less.
@@ -43,10 +47,12 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 - **Requests say who sent them:** the package's name, version, and GitHub address, as the servers'
   rules ask. Nothing about the user is sent, apart from the place they asked for.
 - **A busy server is asked again**, up to four times with longer and longer waits, and a silent one
-  only once more. The servers are free and shared, so patience is polite.
-- **Only finished shapes are kept**, not the raw downloads. Bengaluru's roads shrink from 65 MB to
-  about 8 MB.
-- **The cache is limited to 200 MB.** The least recently used places are removed first.
+  only once more. A server that refuses or stays silent is not blamed on the user's connection. The servers are free and shared, so patience is polite.
+- **The map is kept in squares of 0.05 degrees**, about 5 km, which overlapping maps share. Moving a
+  map only fetches the squares that are missing, and zooming in fetches nothing. A first download
+  covers a little more than the page.
+- **Only finished shapes are kept**, not the raw downloads, which are several times larger.
+- **The cache is limited to 200 MB** of maps. The squares unused for longest are removed first.
 
 ## The map
 
