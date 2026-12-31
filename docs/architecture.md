@@ -1,0 +1,52 @@
+# Architecture
+
+How bhoopatam is meant to fit together. **Status: planned.** Only the package skeleton exists so
+far. This page is updated as each part is built.
+
+## The path from city to file
+
+```text
+fetch_city()  ->  poster()  ->  + layers, text, theme  ->  save_poster()
+     |                |                                         |
+ finds the place   holds a description of              draws everything once,
+ and downloads     the poster; nothing is              in a fixed order, at the
+ or reuses data    drawn yet                           exact page size
+```
+
+`make_poster()` is a shortcut for the middle part.
+
+## Principles
+
+1. **Describe first, draw last.** Adding a layer only records what is wanted. That is how the
+   drawing order stays fixed, and how the sea and inland water can blend.
+2. **The network is in one place.** Only the fetching code goes online, except for Google Fonts.
+3. **Map handling is in one place.** Only a few files use `sf`, so it could be replaced.
+4. **One drawing for every format.** Text, the blend, and the stamp are plain shapes, so PNG, SVG,
+   and PDF match.
+
+## Planned files
+
+| File | Job |
+|---|---|
+| `R/fetch-city.R` | `fetch_city()`, and what a fetched city is |
+| `R/places.R` | Finding a place by name, with its names in other languages |
+| `R/overpass.R` | Asking OpenStreetMap's Overpass server for data, with polite retries |
+| `R/shapes.R` | Turning the answers into roads, lakes, parks, and the sea |
+| `R/cache.R` | Saving and removing downloaded data; `cache_info()` and `cache_clear()` |
+| `R/poster.R` | `poster()`, page sizes, and adding parts with `+` |
+| `R/layers.R` | The `layer_*()` functions |
+| `R/blend.R` | Fading the sea into inland water |
+| `R/fonts.R` | Finding fonts on the computer, then on Google Fonts |
+| `R/text.R` | Shaping text and turning it into outlines; `poster_title()` and `poster_subtitle()` |
+| `R/theme.R` | Reading and checking theme files; `theme_poster()` and `list_themes()` |
+| `R/draw.R` | Drawing the finished poster, with the credit and the stamp |
+| `R/save.R` | `save_poster()` |
+| `R/make-poster.R` | `make_poster()` |
+
+## Known traps
+
+- `osmdata` puts every ring of a lake into one shape, even with several outer shorelines. Repairing
+  that shape fills in the islands. Shapes are therefore built from the edges themselves.
+- Overpass can answer "200 OK" after running out of time, with only a remark inside. That counts
+  as a failure.
+- An inland city has no coastline. That is normal, not an error.

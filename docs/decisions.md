@@ -1,0 +1,86 @@
+# Decisions
+
+What is decided for bhoopatam 0.1.0, with a short reason for each. Anything not listed is open:
+propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`](../ROADMAP.md).
+
+## Scope
+
+- **An R package, hosted on GitHub.** It meets CRAN's standards but is not submitted there.
+- **`sf` handles the map data.** It is heavy to install, but writing our own handling for lakes
+  with islands and for coastlines would be slower and less reliable.
+- **Map data comes straight from OpenStreetMap's Overpass server**, not through `osmdata`, which
+  flooded islands and dropped lakes in our trials.
+- **Not planned:** a web interface, a documentation website, or `NEWS.md`.
+
+## Using it
+
+- **Two ways in.** Layers added with `+`, as in ggplot2, and `make_poster()` for everything in one
+  call. Both give the same poster.
+- **`poster()` starts empty**, as `ggplot()` does.
+- **Layers are drawn in a fixed order**, whatever order they are added in: parks, inland water,
+  sea, roads, fade, text. Otherwise the sea could cover bridges.
+- **Roads only, by default.** The sea, inland water, and parks are each switched on separately.
+- **`roads` is `"driving"` or `"all"`.** Footpaths and lanes add detail, but make downloads bigger.
+
+## Fetching
+
+- **`fetch_city()` covers 10 km by default and 20 km at most**, from the centre to the farther
+  page edges. It fetches a square, so any page shape fits without a new download.
+- **Several places with the same name:** take the best match and say which it was. Larger places
+  come first, because the top match for "Delhi" is Old Delhi.
+- **Nothing downloads by surprise.** If a layer is missing, `make_poster()` asks in an interactive
+  session, and stops with the fix in a script. `download = TRUE` allows it.
+- **Each layer is saved as it arrives.** If one fails, the others are kept, the call stops and
+  names it, and the next call fetches only what is missing.
+- **The cache is limited to 200 MB.** The least recently used cities are removed first.
+
+## The map
+
+- **The sea is built from coastlines.** OpenStreetMap draws them with the land on the left, so no
+  worldwide dataset is needed.
+- **Inland water is never treated as sea.** Where the two meet, one colour fades into the other,
+  over three times the width of the opening and at most 1.5 km.
+- **Sea without inland water:** where the two meet, a note says that harbours and backwaters may
+  look like land.
+- **Road lines get thinner as the distance grows**, by its square root, and thicker close up,
+  up to double. `width` adjusts them further.
+- **The fade covers the top 12% and bottom 22%**, reaching 90% strength at the edge. It is
+  measured against the page's shorter side, so tall pages do not get a taller fade.
+
+## The page
+
+- **30 × 30 cm by default.** `paper = "A3"` and `orientation = "landscape"` also work. Units are
+  SI by default.
+- **Lines and text scale with the page's shorter side**, so a small and a large print look alike.
+- **Text is drawn as shapes in every format**, so SVG and PDF files look right without the fonts.
+
+## Text
+
+- **Title:** the English city name, `"local"` with a language code such as `"ml"`, or any text.
+  The code is needed because OpenStreetMap's main name in India is often the English one.
+- **Subtitle:** the English country name, the English city name, or any text.
+- **Coordinates are shown by default** and can be turned off.
+- **Only Latin text is capitalised and letter-spaced.** It would break other scripts.
+- **Fonts are named, not supplied as files.** The computer is searched first, then Google Fonts.
+  The default is Noto Sans, which has matching fonts for many scripts. If a font lacks the
+  letters needed, the matching Noto Sans is used, and the user is told.
+
+## Look
+
+- **Themes are JSON files**, one each. Twelve are included, six light and six dark.
+- **The defaults are `bhoopatam_light` and `bhoopatam_dark`.** Light and dark are tuned separately,
+  but share one green for parks.
+- **Colours come only from the theme**, so there is one place to change them.
+- **The OpenStreetMap credit and the logo stamp are always there.** The credit is required by the
+  data's licence. Neither can be turned off.
+
+## Saving
+
+- **`save_poster()` writes PNG, SVG, or PDF**, chosen by the file name, at the exact page size. It
+  replaces an existing file, as `ggsave()` does.
+
+## Licence
+
+- **GPL-2.0-only WITH Universal-FOSS-exception-1.0.** Never GPLv3, never "or later". The exception
+  allows use with free software under other licences, such as `s2`, which is under Apache-2.0.
+- `DESCRIPTION` says `GPL-2 | file LICENSE`, because R does not recognise the full name.
