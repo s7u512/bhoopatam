@@ -10,6 +10,10 @@
 #' own variables are not changed: after `update_frame()`, a poster you called `p` still has its old
 #' view, until you run `p <- last_poster()`.
 #'
+#' While you build a poster with `+`, use `poster_frame()` instead. It moves or zooms that poster, and
+#' has no effect on the last one you saw. A second title replaces the first, but a second
+#' `poster_frame()` moves the map further.
+#'
 #' The new centre and reach are shown each time. Give them to [fetch_place()] to get the same view in
 #' a script. To change a poster in a script, or its page or place, use [update_poster()].
 #'
@@ -22,7 +26,8 @@
 #' @param zoom How much closer to look, compared with now. `2` is twice as close, and `0.5` shows
 #'   twice as much.
 #' @param distance How far the map reaches, in metres, instead of `zoom`.
-#' @returns A poster.
+#' @returns `update_frame()` and `last_poster()` return a poster. `poster_frame()` returns a part to add
+#'   to a poster with `+`.
 #' @examplesIf interactive()
 #' mumbai <- fetch_place("Mumbai", "India", sea = TRUE)
 #' p <- make_poster(mumbai, sea = TRUE)
@@ -31,6 +36,8 @@
 #' update_frame(north = -4000) # 8 km south by now
 #' update_frame(zoom = 1.5)
 #' p <- last_poster()
+#'
+#' p + theme_poster("blueprint") + poster_frame(east = 500)
 #' @export
 update_frame <- function(..., north = 0, east = 0, zoom = NULL, distance = NULL) {
   given <- list(...)
@@ -67,6 +74,24 @@ last_poster <- function() {
     ),
     call = NULL
   )
+}
+
+#' @rdname update_frame
+#' @export
+poster_frame <- function(..., north = 0, east = 0, zoom = NULL, distance = NULL) {
+  structure(
+    list(
+      kind = "frame",
+      change = list(..., north = north, east = east, zoom = zoom, distance = distance)
+    ),
+    class = c("bhoopatam_frame", "bhoopatam_part")
+  )
+}
+
+#' @export
+add_part.bhoopatam_frame <- function(part, poster) {
+  poster$place <- do.call(move_place, c(list(poster$place), part$change))
+  poster
 }
 
 # The same place with a new frame. Only the parts that are not there yet are downloaded.
@@ -106,6 +131,30 @@ new_frame <- function(place, given, north, east, zoom, distance) {
   list(lat = centre[1], lon = centre[2], distance = new_distance(place$distance, zoom, distance))
 }
 
+# How far a map can reach, in metres
+closest <- 500
+widest <- 20000
+
+abort_zoom <- function(now, zoom) {
+  # Rounded inwards, so that the numbers shown always work
+  least <- ceiling(100 * now / widest) / 100
+  most <- floor(100 * now / closest) / 100
+  hint <- if (zoom < 1 && least >= 1) {
+    "This map is already as wide as it can be ({widest / 1000} km)."
+  } else if (zoom > 1 && most <= 1) {
+    "This map is already as close as it can be ({closest / 1000} km)."
+  } else {
+    "From here, {.arg zoom} can be from {least} to {most}."
+  }
+  cli::cli_abort(
+    c(
+      "A {.arg zoom} of {zoom} would show {signif(now / zoom / 1000, 3)} km from the centre.",
+      "i" = hint
+    ),
+    call = NULL
+  )
+}
+
 new_distance <- function(now, zoom, distance) {
   if (!is.null(zoom) && !is.null(distance)) {
     cli::cli_abort("Give {.arg zoom} or {.arg distance}, not both.", call = NULL)
@@ -116,19 +165,16 @@ new_distance <- function(now, zoom, distance) {
   }
   if (is.null(zoom)) return(now)
   if (!is_number(zoom) || zoom <= 0) {
-    cli::cli_abort("{.arg zoom} must be a number above 0. {.val {2}} is twice as close.", call = NULL)
-  }
-  new <- now / zoom
-  if (new < 500 || new > 20000) {
     cli::cli_abort(
       c(
-        "A {.arg zoom} of {zoom} would show {signif(new / 1000, 3)} km from the centre.",
-        "x" = "A map can show from 0.5 to 20 km.",
-        "i" = "This one shows {now / 1000} km now."
+        "{.arg zoom} must be a number above 0.",
+        "i" = "Use {.code zoom = 2} to look closer, or {.code zoom = 0.5} to see more."
       ),
       call = NULL
     )
   }
+  new <- now / zoom
+  if (new < closest || new > widest) abort_zoom(now, zoom)
   new
 }
 

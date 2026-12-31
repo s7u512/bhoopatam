@@ -78,6 +78,16 @@ page_size <- function(width, height, units, paper, orientation) {
 
 #' @export
 `+.bhoopatam_poster` <- function(e1, e2) {
+  if (!missing(e2) && inherits(e2, "bhoopatam_poster")) {
+    cli::cli_abort(
+      c(
+        "A poster cannot be added to another poster.",
+        "i" = "{.fn update_frame} and {.fn update_poster} return a whole poster.",
+        "i" = "To move or zoom the map with {.code +}, use {.fn poster_frame}."
+      ),
+      call = NULL
+    )
+  }
   if (missing(e2) || !inherits(e2, "bhoopatam_part")) {
     cli::cli_abort(
       c(

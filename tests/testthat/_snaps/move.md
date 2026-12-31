@@ -19,8 +19,19 @@
     Condition
       Error:
       ! A `zoom` of 100 would show 0.04 km from the centre.
-      x A map can show from 0.5 to 20 km.
-      i This one shows 4 km now.
+      i From here, `zoom` can be from 0.2 to 8.
+    Code
+      move_place(kochi, zoom = -0.5)
+    Condition
+      Error:
+      ! `zoom` must be a number above 0.
+      i Use `zoom = 2` to look closer, or `zoom = 0.5` to see more.
+    Code
+      move_place(move_place(kochi, distance = 500), zoom = 2)
+    Condition
+      Error:
+      ! A `zoom` of 2 would show 0.25 km from the centre.
+      i This map is already as close as it can be (0.5 km).
     Code
       move_place(kochi, zoom = 2, distance = 2000)
     Condition
@@ -55,4 +66,14 @@
       Error:
       ! `update_frame()` works on the last poster you saw, so it does not take one.
       i To move a certain poster, use `p <- update_poster(p, ...)`.
+
+# a move can be added with +, and leaves the last poster shown alone
+
+    Code
+      p + p
+    Condition
+      Error:
+      ! A poster cannot be added to another poster.
+      i `update_frame()` and `update_poster()` return a whole poster.
+      i To move or zoom the map with `+`, use `poster_frame()`.
 

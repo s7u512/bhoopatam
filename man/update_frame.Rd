@@ -3,11 +3,14 @@
 \name{update_frame}
 \alias{update_frame}
 \alias{last_poster}
+\alias{poster_frame}
 \title{Find the right view}
 \usage{
 update_frame(..., north = 0, east = 0, zoom = NULL, distance = NULL)
 
 last_poster()
+
+poster_frame(..., north = 0, east = 0, zoom = NULL, distance = NULL)
 }
 \arguments{
 \item{...}{A new centre, as a latitude and a longitude in degrees. You can paste them as a map
@@ -21,7 +24,8 @@ twice as much.}
 \item{distance}{How far the map reaches, in metres, instead of \code{zoom}.}
 }
 \value{
-A poster.
+\code{update_frame()} and \code{last_poster()} return a poster. \code{poster_frame()} returns a part to add
+to a poster with \code{+}.
 }
 \description{
 \code{update_frame()} moves or zooms the last poster you saw, and shows it again. Each call goes on from
@@ -32,6 +36,10 @@ keep it with \code{last_poster()}.
 The last poster you saw is the last one that was printed, or that \code{update_frame()} returned. Your
 own variables are not changed: after \code{update_frame()}, a poster you called \code{p} still has its old
 view, until you run \code{p <- last_poster()}.
+
+While you build a poster with \code{+}, use \code{poster_frame()} instead. It moves or zooms that poster, and
+has no effect on the last one you saw. A second title replaces the first, but a second
+\code{poster_frame()} moves the map further.
 
 The new centre and reach are shown each time. Give them to \code{\link[=fetch_place]{fetch_place()}} to get the same view in
 a script. To change a poster in a script, or its page or place, use \code{\link[=update_poster]{update_poster()}}.
@@ -48,5 +56,7 @@ update_frame(north = -4000)
 update_frame(north = -4000) # 8 km south by now
 update_frame(zoom = 1.5)
 p <- last_poster()
+
+p + theme_poster("blueprint") + poster_frame(east = 500)
 \dontshow{\}) # examplesIf}
 }

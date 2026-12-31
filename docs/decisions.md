@@ -25,7 +25,7 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 - **`update_frame()` is for finding the right view by hand.** It moves or zooms the last poster shown,
   and each call goes on from the one before. `last_poster()` keeps the result, as `last_plot()` does
   in ggplot2. No variable changes behind the user's back, so `update_poster()` returns a new poster,
-  as R functions do. `zoom` is compared with now: `2` is twice as close.
+  as R functions do. `poster_frame()` does the same as a part to add with `+`. `zoom` is compared with now: `2` is twice as close.
 - **`poster()` starts empty**, as `ggplot()` does.
 - **Posters are drawn with `grid`**, R's own graphics system, which ggplot2 is built on. The `+`
   feels the same, with one large dependency less.

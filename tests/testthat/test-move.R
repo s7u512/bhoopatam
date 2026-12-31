@@ -58,6 +58,8 @@ test_that("mistakes in moving are explained", {
     move_place(kochi, 9.96)
     move_place(kochi, "near the port")
     move_place(kochi, zoom = 100)
+    move_place(kochi, zoom = -0.5)
+    move_place(move_place(kochi, distance = 500), zoom = 2)
     move_place(kochi, zoom = 2, distance = 2000)
     move_place(kochi, south = 200)
     move_place("Kochi", north = 200)
@@ -131,4 +133,30 @@ test_that("each update of the frame goes on from the last poster shown", {
   expect_error(update_frame(zoom = 100), "would show")
   expect_equal(last_poster(), kept)
   expect_snapshot(error = TRUE, update_frame(p, north = 500))
+})
+
+test_that("the zooms that an error suggests do work", {
+  for (now in c(700, 6666.7, 10000, 13000)) {
+    message <- tryCatch(new_distance(now, 1000, NULL), error = conditionMessage)
+    limits <- as.numeric(strsplit(sub(".*can be from ([0-9.]+) to ([0-9.]+)\\..*", "\\1 \\2", message), " ")[[1]])
+    expect_gte(new_distance(now, limits[2], NULL), 500)
+    expect_lte(new_distance(now, limits[1], NULL), 20000)
+  }
+  expect_error(new_distance(20000, 0.5, NULL), "already as wide")
+})
+
+test_that("a move can be added with +, and leaves the last poster shown alone", {
+  local_test_cache()
+  local_any_font()
+  fake_servers()
+  seen$last <- NULL
+  withr::defer(seen$last <- NULL)
+  p <- make_poster(fake_place(sea = TRUE), sea = TRUE)
+  moved <- p + theme_poster("blueprint") + poster_frame(east = 500) + poster_frame(east = 500, zoom = 2)
+  expect_equal(km_between(moved$place$lat, moved$place$lon, 9.975, 76.225), 1, tolerance = 0.01)
+  expect_equal(moved$place$distance, 2000)
+  expect_equal(moved$theme, (p + theme_poster("blueprint"))$theme)
+  expect_equal((p + poster_frame(9.96, 76.25))$place$lat, 9.96)
+  expect_null(seen$last)
+  expect_snapshot(error = TRUE, p + p)
 })
