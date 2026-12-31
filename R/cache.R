@@ -6,6 +6,7 @@
 # <cache>/tiles/<x>_<y>.rds       the map, in tiles (see tiles.R). A tile with nothing in it is kept
 #                                 too. The file's date says when it was last used.
 # <cache>/places/<hash>.rds       which tiles each place uses
+# <cache>/services.rds            the last known address for finding places (see places.R)
 # <cache>/fonts/<name>/           fonts from Google Fonts
 
 cache_limit <- 200e6 # bytes, for the map

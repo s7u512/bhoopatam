@@ -9,6 +9,7 @@ kochi_place <- "[{\"lat\": \"9.9679032\", \"lon\": \"76.2444378\", \"name\": \"K
 
 # What a request is for
 requested <- function(url) {
+  if (url == services_url) return("services")
   if (grepl("/reverse?", url, fixed = TRUE)) return("reverse")
   if (grepl("/search?", url, fixed = TRUE)) return("place")
   if (grepl("\\.pbf$", url)) "tile" else "map"
@@ -27,6 +28,7 @@ tile_data <- function(url) {
 fake_servers <- function(answers = list(), env = parent.frame()) {
   answers <- utils::modifyList(
     list(
+      services = says(404),
       place = kochi_place,
       # One place, and not a list of them
       reverse = sub("^\\[(.*)\\]$", "\\1", kochi_place),
@@ -67,6 +69,8 @@ local_test_cache <- function(env = parent.frame()) {
   forget <- function() {
     rm(list = ls(refusals_seen), envir = refusals_seen)
     lookups$last <- NULL
+    # Most tests are not about the file with addresses, so it counts as read
+    services$nominatim <- "https://nominatim.openstreetmap.org/"
   }
   forget()
   withr::defer(forget(), envir = env)

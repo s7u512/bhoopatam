@@ -29,6 +29,7 @@ fetch_place()  ->  poster()  ->  + layers, text, theme  ->  save_poster()
 |---|---|
 | `R/fetch-place.R` | `fetch_place()`, and what a fetched place is |
 | `R/places.R` | Finding a place by name, with its names in other languages |
+| `services.json` | Not in the package: the address for finding places, which it reads from GitHub |
 | `R/http.R` | Every request to a map server, with polite retries and clear errors |
 | `R/tiles.R` | Which tiles a map needs, downloading them, and reading the layers in them |
 | `R/shapes.R` | Joining the tiles into roads, lakes, parks, and the sea, in metres |

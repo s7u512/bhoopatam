@@ -38,7 +38,7 @@ http_request <- function(url, timeout = 30) {
   handle <- curl::handle_reset(connection$handle)
   curl::handle_setopt(
     handle,
-    useragent = user_agent(), timeout = timeout, connecttimeout = 15,
+    useragent = user_agent(), timeout = timeout, connecttimeout = min(15, timeout),
     accept_encoding = "gzip", http_content_decoding = 0
   )
   res <- tryCatch(
