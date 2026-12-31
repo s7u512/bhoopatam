@@ -111,3 +111,33 @@ test_that("the credit is readable even if the theme's text is not", {
   theme$text <- theme$bg
   expect_gt(contrast(readable_ink(theme), theme$bg), 4.5)
 })
+
+test_that("the subtitle can be the country's name in another language", {
+  local_any_font()
+  kannada <- "\u0cad\u0cbe\u0cb0\u0ca4"
+  words <- function(place, language) {
+    (poster(place) + poster_subtitle("local", language = language))$subtitle$words
+  }
+  # By its code if it is known, and by its name if not
+  place <- tiny_place()
+  expect_equal(words(place, "kn"), kannada)
+  place$country <- "A name that is in no list"
+  place$country_code <- "IN"
+  expect_equal(words(place, "kn"), kannada)
+  p <- make_poster(named_place(), title = "local", subtitle = "local", language = "ml")
+  expect_equal(c(p$title$words, p$subtitle$words), c(malayalam, "\u0d07\u0d28\u0d4d\u0d24\u0d4d\u0d2f"))
+
+  expect_snapshot(error = TRUE, {
+    poster_subtitle("local")
+    poster(tiny_place()) + poster_subtitle("local", language = "xx")
+  })
+})
+
+test_that("the country's code is kept when a place is fetched and moved", {
+  local_test_cache()
+  coded <- sub("\"country\": \"India\"", "\"country\": \"India\", \"country_code\": \"in\"", kochi_place)
+  fake_servers(list(place = coded))
+  kochi <- fetch_kochi()
+  expect_equal(kochi$country_code, "IN")
+  expect_equal(suppressMessages(move_place(kochi, north = 100))$country_code, "IN")
+})

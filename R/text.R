@@ -20,7 +20,8 @@
 #'
 #' @param text For the title: `"name"` for the place's English name, `"local"` for its name in the
 #'   language you choose with `language`, or any text of your own. For the subtitle: `"country"` or
-#'   `"name"` for their English names, or any text of your own. `NULL` leaves the subtitle out.
+#'   `"name"` for their English names, `"local"` for the country's name in the language you choose, or
+#'   any text of your own. `NULL` leaves the subtitle out.
 #' @param language A language code for `text = "local"`, such as `"ml"` for Malayalam, `"hi"` for
 #'   Hindi, or `"kn"` for Kannada.
 #' @param font The name of a font.
@@ -33,7 +34,7 @@
 #' poster(kochi) + layer_roads() + poster_title() + poster_subtitle()
 #' poster(kochi) + layer_roads() +
 #'   poster_title("local", language = "ml", font = "Gayathri") +
-#'   poster_subtitle("name")
+#'   poster_subtitle("local", language = "ml")
 #' @export
 poster_title <- function(text = "name", language = NULL, font = "Noto Sans", size = NULL,
                          caps = TRUE) {
@@ -42,29 +43,36 @@ poster_title <- function(text = "name", language = NULL, font = "Noto Sans", siz
   check_text(font, "font")
   check_size(size)
   check_flag(caps, "caps")
-  if (identical(text, "local") && is.null(language)) {
-    cli::cli_abort(
-      c(
-        "{.code text = \"local\"} needs a {.arg language}, such as {.val ml} for Malayalam.",
-        "i" = "OpenStreetMap's main name for a place is often the English one."
-      ),
-      call = NULL
-    )
-  }
+  check_language(text, language)
   new_text("title", text = text, language = language, font = font, size = size, caps = caps)
 }
 
 #' @rdname poster_title
 #' @export
-poster_subtitle <- function(text = "country", font = "Noto Sans", size = NULL, caps = TRUE,
-                            coordinates = TRUE) {
+poster_subtitle <- function(text = "country", language = NULL, font = "Noto Sans", size = NULL,
+                            caps = TRUE, coordinates = TRUE) {
   check_text(text, "text", optional = TRUE)
+  check_text(language, "language", optional = TRUE)
   check_text(font, "font")
   check_size(size)
   check_flag(caps, "caps")
   check_flag(coordinates, "coordinates")
+  check_language(text, language)
   new_text(
-    "subtitle", text = text, font = font, size = size, caps = caps, coordinates = coordinates
+    "subtitle",
+    text = text, language = language, font = font, size = size, caps = caps,
+    coordinates = coordinates
+  )
+}
+
+check_language <- function(text, language) {
+  if (!identical(text, "local") || !is.null(language)) return(invisible())
+  cli::cli_abort(
+    c(
+      "{.code \"local\"} needs a {.arg language}, such as {.val ml} for Malayalam.",
+      "i" = "OpenStreetMap's main name for a place is often the English one."
+    ),
+    call = NULL
   )
 }
 
@@ -93,7 +101,11 @@ add_part.bhoopatam_text <- function(part, poster) {
 text_words <- function(part, place) {
   switch(part$text,
     name = place$name,
-    local = if (part$kind == "title") local_name(place, part$language) else part$text,
+    local = if (part$kind == "title") {
+      local_name(place, part$language)
+    } else {
+      local_country(place, part$language)
+    },
     country = if (part$kind == "subtitle") country_name(place) else part$text,
     part$text
   )
@@ -120,6 +132,28 @@ country_name <- function(place) {
       "The country of {place$name} is not known.",
       "i" = "Type it yourself: {.code poster_subtitle(\"...\")}, or use {.code NULL} for none."
     ),
+    call = NULL
+  )
+}
+
+# The country's name in another language, from Unicode's list
+local_country <- function(place, language) {
+  english <- country_name(place)
+  file <- system.file("country-names.rds", package = "bhoopatam", mustWork = TRUE)
+  names <- readRDS(file)
+  code <- place$country_code
+  # The country of a place typed by hand is only known by its name
+  if (is.null(code) || is.na(code)) {
+    code <- names(names$en)[match(tolower(english), tolower(names$en))]
+  }
+  found <- if (language %in% names(names) && !is.na(code)) names[[language]][code]
+  if (!is.null(found) && !is.na(found)) return(unname(found))
+  cli::cli_abort(
+    c(
+      "There is no name for {english} in the language {.val {language}}.",
+      "i" = "Type it yourself: {.code poster_subtitle(\"...\")}."
+    ),
+    class = c("bhoopatam_error_no_name", "bhoopatam_error"),
     call = NULL
   )
 }

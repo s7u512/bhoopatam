@@ -106,7 +106,9 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 
 - **Title:** the English name, `"local"` with a language code such as `"ml"`, or any text.
   The code is needed because OpenStreetMap's main name in India is often the English one.
-- **Subtitle:** the English name of the country or the place, or any text.
+- **Subtitle:** the English name of the country or the place, `"local"` with a language code for the
+  country, or any text. The countries' names come with the package, from Unicode's CLDR, so nothing
+  has to be looked up.
 - **Coordinates are shown by default** and can be turned off.
 - **Only Latin text is capitalised and letter-spaced.** It would break other scripts.
 - **Fonts are named, not supplied as files.** The computer is searched first, then Google Fonts.

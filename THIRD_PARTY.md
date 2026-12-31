@@ -27,6 +27,14 @@ Installed separately by R, along with the packages they need. None is copied int
 |---|---|---|---|
 | Map tiles of Kochi's harbour, with only the layers we read | `tests/testthat/data/tiles/` | ODbL 1.0, © OpenStreetMap contributors; layout © OpenMapTiles | https://openfreemap.org |
 
+## Names of countries
+
+| What | Where | Licence | Source |
+|---|---|---|---|
+| Country names in many languages, from Unicode's CLDR 49.1 | `inst/country-names.rds` | Unicode-3.0, © Unicode, Inc. | https://github.com/unicode-org/cldr-json |
+
+## Maps that are downloaded
+
 The package downloads other map tiles from OpenFreeMap when it is used. They hold OpenStreetMap data
 under the same licence, in the layout of [OpenMapTiles](https://openmaptiles.org), which asks to be
 credited too. That is why every poster must carry both names.

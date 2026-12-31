@@ -9,7 +9,8 @@
 #' @param sea,water,parks `TRUE` to show the sea, inland water, or parks.
 #' @param roads `"driving"` or `"all"`. If you leave it out, every road that was fetched is drawn.
 #' @param road_width How thick the roads are. `1` is the usual width.
-#' @param title,language,font The title, as in [poster_title()]. `NULL` leaves it out.
+#' @param title,font The title, as in [poster_title()]. `NULL` leaves it out.
+#' @param language A language code, for a title or subtitle that is `"local"`.
 #' @param subtitle,subtitle_font,coordinates The lines under it, as in [poster_subtitle()].
 #' @param theme A theme's name or the path of a JSON file, as in [theme_poster()].
 #' @param fade `FALSE` to leave out the fade around the edges.
@@ -18,8 +19,8 @@
 #' kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)
 #' make_poster(kochi, sea = TRUE, water = TRUE)
 #' make_poster(kochi,
-#'   sea = TRUE, water = TRUE, title = "local", language = "ml", font = "Gayathri",
-#'   theme = "laterite", paper = "A3"
+#'   sea = TRUE, water = TRUE, title = "local", subtitle = "local", language = "ml",
+#'   font = "Gayathri", theme = "laterite", paper = "A3"
 #' )
 #' @export
 make_poster <- function(place, sea = FALSE, water = FALSE, parks = FALSE, roads = NULL,
@@ -43,7 +44,9 @@ make_poster <- function(place, sea = FALSE, water = FALSE, parks = FALSE, roads 
   if (fade) p <- p + layer_fade()
   if (!is.null(title)) p <- p + poster_title(title, language = language, font = font)
   if (!is.null(subtitle) || coordinates) {
-    p <- p + poster_subtitle(subtitle, font = subtitle_font, coordinates = coordinates)
+    p <- p + poster_subtitle(
+      subtitle, language = language, font = subtitle_font, coordinates = coordinates
+    )
   }
   p
 }

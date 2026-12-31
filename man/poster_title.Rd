@@ -15,6 +15,7 @@ poster_title(
 
 poster_subtitle(
   text = "country",
+  language = NULL,
   font = "Noto Sans",
   size = NULL,
   caps = TRUE,
@@ -24,7 +25,8 @@ poster_subtitle(
 \arguments{
 \item{text}{For the title: \code{"name"} for the place's English name, \code{"local"} for its name in the
 language you choose with \code{language}, or any text of your own. For the subtitle: \code{"country"} or
-\code{"name"} for their English names, or any text of your own. \code{NULL} leaves the subtitle out.}
+\code{"name"} for their English names, \code{"local"} for the country's name in the language you choose, or
+any text of your own. \code{NULL} leaves the subtitle out.}
 
 \item{language}{A language code for \code{text = "local"}, such as \code{"ml"} for Malayalam, \code{"hi"} for
 Hindi, or \code{"kn"} for Kannada.}
@@ -64,6 +66,6 @@ kochi <- fetch_place("Kochi", "India")
 poster(kochi) + layer_roads() + poster_title() + poster_subtitle()
 poster(kochi) + layer_roads() +
   poster_title("local", language = "ml", font = "Gayathri") +
-  poster_subtitle("name")
+  poster_subtitle("local", language = "ml")
 \dontshow{\}) # examplesIf}
 }

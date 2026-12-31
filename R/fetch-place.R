@@ -216,7 +216,7 @@ mention_nothing <- function(layer) {
 
 # What is known about a place, apart from its map
 place_details <- function(place) {
-  place[c("name", "country", "local_names", "address", "size_km", "home", "lat", "lon")]
+  place[c("name", "country", "country_code", "local_names", "address", "size_km", "home", "lat", "lon")]
 }
 
 # The layers a place has, by the names they are fetched with

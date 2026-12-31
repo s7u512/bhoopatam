@@ -36,7 +36,9 @@ make_poster(
 
 \item{road_width}{How thick the roads are. \code{1} is the usual width.}
 
-\item{title, language, font}{The title, as in \code{\link[=poster_title]{poster_title()}}. \code{NULL} leaves it out.}
+\item{title, font}{The title, as in \code{\link[=poster_title]{poster_title()}}. \code{NULL} leaves it out.}
+
+\item{language}{A language code, for a title or subtitle that is \code{"local"}.}
 
 \item{subtitle, subtitle_font, coordinates}{The lines under it, as in \code{\link[=poster_subtitle]{poster_subtitle()}}.}
 
@@ -67,8 +69,8 @@ and a subtitle. It returns the same kind of poster, so you can still add to it w
 kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)
 make_poster(kochi, sea = TRUE, water = TRUE)
 make_poster(kochi,
-  sea = TRUE, water = TRUE, title = "local", language = "ml", font = "Gayathri",
-  theme = "laterite", paper = "A3"
+  sea = TRUE, water = TRUE, title = "local", subtitle = "local", language = "ml",
+  font = "Gayathri", theme = "laterite", paper = "A3"
 )
 \dontshow{\}) # examplesIf}
 }

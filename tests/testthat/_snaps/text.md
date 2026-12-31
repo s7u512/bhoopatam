@@ -4,7 +4,7 @@
       poster_title("local")
     Condition
       Error:
-      ! `text = "local"` needs a `language`, such as "ml" for Malayalam.
+      ! `"local"` needs a `language`, such as "ml" for Malayalam.
       i OpenStreetMap's main name for a place is often the English one.
     Code
       poster(place) + poster_title("local", language = "ta")
@@ -24,4 +24,19 @@
     Condition
       Error:
       ! `size` must be a number of points above 0, such as 40.
+
+# the subtitle can be the country's name in another language
+
+    Code
+      poster_subtitle("local")
+    Condition
+      Error:
+      ! `"local"` needs a `language`, such as "ml" for Malayalam.
+      i OpenStreetMap's main name for a place is often the English one.
+    Code
+      poster(tiny_place()) + poster_subtitle("local", language = "xx")
+    Condition
+      Error:
+      ! There is no name for India in the language "xx".
+      i Type it yourself: `poster_subtitle("...")`.
 
