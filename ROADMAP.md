@@ -1,6 +1,6 @@
 # Roadmap
 
-**Status:** in development. Everything planned for 0.1.0 is built. A final check is left.
+Version 0.1.0 is the first release.
 
 ## 0.1.0
 
@@ -12,7 +12,7 @@
 - [x] Help pages
 - [x] Licences, and the rules of the services we use
 - [x] README with posters, and the FAQ
-- [ ] A final check
+- [x] A final check
 
 What 0.1.0 does and does not do is in [`docs/decisions.md`](docs/decisions.md).
 

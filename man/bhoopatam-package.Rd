@@ -22,9 +22,6 @@ Related functions:
 \item \code{\link[=save_poster]{save_poster()}} saves a poster as PNG, SVG, or PDF.
 \item \code{\link[=fetch_place]{fetch_place()}} and \code{\link[=poster]{poster()}} build a poster from layers.
 }
-
-This version is under development and has not been released. See the
-\href{https://github.com/s7u512/bhoopatam/blob/main/ROADMAP.md}{roadmap}.
 }
 \seealso{
 Useful links:

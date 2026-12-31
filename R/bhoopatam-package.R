@@ -18,8 +18,5 @@
 #' * [save_poster()] saves a poster as PNG, SVG, or PDF.
 #' * [fetch_place()] and [poster()] build a poster from layers.
 #'
-#' This version is under development and has not been released. See the
-#' [roadmap](https://github.com/s7u512/bhoopatam/blob/main/ROADMAP.md).
-#'
 #' @keywords internal
 "_PACKAGE"

@@ -1,7 +1,5 @@
 # Bhoopatam <img src="man/figures/logo.svg" align="right" height="138" alt="Bhoopatam logo: a yellow map pin on a red tile, with a sickle cut out of it">
 
-> Bhoopatam is under development and has not been released. The interface may change.
-
 <img src="man/figures/cities.jpg" width="100%" alt="Ten posters, each titled in its own language: a large one of Thiruvananthapuram in Malayalam, and small ones of Bengaluru in Kannada, Addis Ababa in Amharic, Karachi in Urdu, Delhi in Hindi, Málaga in Spanish, Chennai in Tamil, São Paulo in Portuguese, Kazan in Tatar, and Chongqing in Chinese">
 
 ## Overview
@@ -16,7 +14,7 @@ take on it for R, with a different interface and many different design choices.
 
 ## Installation
 
-Bhoopatam is not on CRAN. Install the development version from GitHub:
+Bhoopatam is not on CRAN. Install it from GitHub:
 
 ```r
 # install.packages("pak")
