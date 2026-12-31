@@ -1,0 +1,15 @@
+^\.Rprofile$
+^\.claude$
+^\.cursor$
+^\.github$
+^.*\.Rproj$
+^\.Rproj\.user$
+^AGENTS\.md$
+^CLAUDE\.md$
+^CONTRIBUTING\.md$
+^ROADMAP\.md$
+^THIRD_PARTY\.md$
+^design$
+^docs$
+^renv$
+^renv\.lock$

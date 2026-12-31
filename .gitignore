@@ -1,0 +1,14 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+*.Rcheck/
+*.tar.gz
+
+# Python (design/build_logo.py)
+__pycache__/
+
+# Agent tool files
+.claude/
+.cursor/
