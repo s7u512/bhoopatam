@@ -41,9 +41,8 @@ tiny_place <- function(layers = c("roads", "sea", "water")) {
   place <- list(
     name = "Tiny", country = "India", local_names = NULL, address = "Tiny, India", lat = 0, lon = 0
   )
-  chosen <- shapes[layers]
-  names(chosen) <- sub("^roads$", "roads_driving", layers)
-  new_place(c(place, distance = 1000), chosen)
+  shapes[setdiff(names(shapes), layers)] <- list(NULL)
+  new_place(c(place, distance = 1000), c(shapes, list(parks = NULL)))
 }
 
 draw_on_nothing <- function(poster) {

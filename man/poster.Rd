@@ -10,8 +10,7 @@ poster(
   height = NULL,
   units = c("cm", "mm", "in"),
   paper = NULL,
-  orientation = c("portrait", "landscape"),
-  download = FALSE
+  orientation = c("portrait", "landscape")
 )
 }
 \arguments{
@@ -24,9 +23,6 @@ poster(
 \item{paper}{A paper size instead of \code{width} and \code{height}, from \code{"A0"} to \code{"A6"}.}
 
 \item{orientation}{\code{"portrait"} or \code{"landscape"}. Only used with \code{paper}.}
-
-\item{download}{\code{TRUE} to download without asking, if you add a layer and the place's map is no longer
-kept. You will rarely need it, because a place comes with all its layers.}
 }
 \value{
 A poster.
@@ -53,7 +49,7 @@ carries a tiny bhoopatam logo.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)
+kochi <- fetch_place("Kochi", "India")
 poster(kochi) + layer_sea() + layer_water() + layer_roads() + layer_fade() +
   poster_title() + poster_subtitle()
 poster(kochi, paper = "A3", orientation = "landscape") + layer_roads()

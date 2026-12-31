@@ -119,7 +119,7 @@ gather_tiles <- function(tiles, refresh = FALSE) {
       }
     )
   }
-  list(tiles = lapply(kept, function(k) k$value), downloaded = length(missing) > 0)
+  lapply(kept, function(k) k$value)
 }
 
 abort_enough <- function() {

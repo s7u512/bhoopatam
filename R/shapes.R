@@ -15,15 +15,11 @@ place_square <- function(lat, lon, distance, grow = 1) {
 
 # One layer of a map, or NULL if there is nothing of that kind on it
 onto_map <- function(layer, tiles, square) {
-  kind <- sub("_.*", "", layer)
-  pieces <- Filter(Negate(is.null), lapply(tiles, function(tile) tile[[kind]]))
+  pieces <- Filter(Negate(is.null), lapply(tiles, function(tile) tile[[layer]]))
   if (length(pieces) == 0) return(NULL)
-  shapes <- if (kind == "roads") join_roads(pieces) else do.call(c, pieces)
+  shapes <- if (layer == "roads") join_roads(pieces) else do.call(c, pieces)
   shapes <- sf::st_transform(sf::st_set_crs(shapes, 3857), sf::st_crs(square))
-  if (kind == "roads") {
-    if (layer == "roads_driving") shapes <- only_driving(shapes)
-    return(if (nrow(shapes) > 0) shapes)
-  }
+  if (layer == "roads") return(shapes)
   # Joining comes first, so that the edges of the tiles disappear
   on_page <- only_polygons(sf::st_intersection(sf::st_union(shapes), square))
   if (length(on_page) > 0) on_page
@@ -37,11 +33,8 @@ join_roads <- function(pieces) {
   )
 }
 
-# What to call each layer in messages
-layer_labels <- c(
-  roads_driving = "roads", roads_all = "roads and paths",
-  sea = "sea", water = "inland water", parks = "parks"
-)
+# The layers of a map, and what to call them in messages
+layer_labels <- c(roads = "roads", sea = "sea", water = "inland water", parks = "parks")
 
 road_classes <- c("motorway", "primary", "secondary", "tertiary", "residential", "path")
 

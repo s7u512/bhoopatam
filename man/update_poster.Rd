@@ -52,16 +52,16 @@ change the design itself, add parts with \code{+}: a new theme, title, or layer 
 To find the right view by trying, \code{\link[=update_frame]{update_frame()}} is quicker.
 
 With \code{place}, the same design is used for another place. A title such as \code{"name"} or \code{"local"}
-follows the new place, and a title you typed yourself stays. The new place gets the
-same layers.
+follows the new place, and a title you typed yourself stays. The new place shows
+the same layers.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-mumbai <- fetch_place("Mumbai", "India", sea = TRUE)
+mumbai <- fetch_place("Mumbai", "India")
 p <- make_poster(mumbai, sea = TRUE, theme = "teal_orange")
 p <- update_poster(p, north = 2000, zoom = 1.3)
 p <- update_poster(p, 18.9277, 72.8342)
 large <- update_poster(p, paper = "A3")
-kochi <- update_poster(p, place = fetch_place("Kochi", "India", sea = TRUE))
+kochi <- update_poster(p, place = fetch_place("Kochi", "India"))
 \dontshow{\}) # examplesIf}
 }

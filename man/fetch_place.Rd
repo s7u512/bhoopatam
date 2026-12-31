@@ -4,17 +4,7 @@
 \alias{fetch_place}
 \title{Download the map of a place}
 \usage{
-fetch_place(
-  ...,
-  distance = 10000,
-  roads = c("driving", "all"),
-  sea = FALSE,
-  water = FALSE,
-  parks = FALSE,
-  lat = NULL,
-  lon = NULL,
-  refresh = FALSE
-)
+fetch_place(..., distance = 10000, lat = NULL, lon = NULL, refresh = FALSE)
 }
 \arguments{
 \item{...}{The place: its name in one or more parts, such as \verb{"Munnar", "India"}; or a latitude
@@ -23,17 +13,12 @@ and a longitude in degrees, optionally followed by its name.}
 \item{distance}{How far the map reaches, in metres, from the centre to the farther edges of the
 page. From 500 to 25,000 (25 km).}
 
-\item{roads}{\code{"driving"} for roads that cars use, or \code{"all"} to add lanes and footpaths.}
-
-\item{sea, water, parks}{\code{TRUE} to include the sea, inland water (lakes, rivers, and backwaters),
-or parks (with gardens, grass, woods, and golf courses).}
-
 \item{lat, lon}{The centre of the map, in degrees. The same as giving coordinates first.}
 
 \item{refresh}{\code{TRUE} to download everything you ask for again, even if you have it.}
 }
 \value{
-A place, ready to be made into a poster. Print it to see which layers it has.
+A place, ready to be made into a poster. Print it to see what is on its map.
 }
 \description{
 Finds a place and downloads its map, made from OpenStreetMap data. It can be a city, a village, a
@@ -55,9 +40,9 @@ looked up.
 
 Everything after the place must be given by its name, such as \code{distance = 5000}.
 
-One download brings every layer, so you can also leave out the sea, inland water, and parks here,
-and add them to the poster later. The first download takes a few seconds for most cities, and can
-take a few minutes for the largest maps.
+You choose what to show later, when you make the poster: every download has the roads, the sea, inland
+water, and parks. The first download takes a few seconds for most cities, and can take a few minutes
+for the largest maps.
 
 The map comes from \href{https://openfreemap.org}{OpenFreeMap}, which is free and runs on donations. If
 it is busy, \code{fetch_place()} waits and tries again a few times before it gives up. If it refuses
@@ -80,7 +65,7 @@ The map data is copyright OpenStreetMap contributors, and is available under the
 
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)
+kochi <- fetch_place("Kochi", "India")
 kochi
 make_poster(kochi, sea = TRUE, water = TRUE)
 

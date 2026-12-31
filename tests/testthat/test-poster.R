@@ -81,27 +81,6 @@ test_that("the credit and the stamp are on every poster, over whatever is there"
   }
 })
 
-test_that("a layer that must be downloaded stops with the fix, or is downloaded if allowed", {
-  local_test_cache()
-  servers <- fake_servers()
-  kochi <- fetch_kochi()
-  rlang::local_interactive(FALSE)
-
-  # Its tiles are kept, so there is nothing to download
-  servers$asked <- character()
-  expect_false(is.null((poster(kochi) + layer_sea())$place$layers$sea))
-  expect_length(servers$asked, 0)
-
-  suppressMessages(cache_clear())
-  expect_snapshot(error = TRUE, {
-    poster(kochi) + layer_sea()
-    poster(kochi) + layer_roads("all")
-  })
-  p <- suppressMessages(poster(kochi, download = TRUE) + layer_sea())
-  expect_true("tile" %in% servers$asked)
-  expect_false(is.null(p$place$layers$sea))
-})
-
 test_that("a place without a sea can still be drawn with one asked for", {
   place <- tiny_place()
   place$layers["sea"] <- list(NULL)
@@ -159,7 +138,6 @@ test_that("a page whose size was chosen keeps its shape, with nothing painted ar
 
 test_that("footpaths can be left out of a map that has them", {
   place <- tiny_place()
-  place$road_type <- "all"
   place$layers$roads$class <- "path"
   middle <- function(roads) {
     p <- poster(place) + layer_roads(roads, width = 5)
@@ -196,11 +174,12 @@ test_that("make_poster() can fetch a place from its name, its coordinates, or bo
   p <- make("Kochi, India", sea = TRUE)
   expect_match(servers$urls[1], "search?q=Kochi%2C%20India", fixed = TRUE)
   expect_equal(p$place$distance, 10000)
-  expect_named(p$place$layers, c("roads", "sea"))
+  expect_named(p$layers, c("sea", "roads", "fade"), ignore.order = TRUE)
   expect_equal(make("9.95, 76.25")$place$lat, 9.95)
-  both <- make("9.95, 76.25, Fort Kochi, India", roads = "all")$place
-  expect_equal(c(both$lat, both$lon), c(9.95, 76.25))
-  expect_equal(both$road_type, "all")
+  both <- make("9.95, 76.25, Fort Kochi, India", roads = "all")
+  expect_equal(c(both$place$lat, both$place$lon), c(9.95, 76.25))
+  expect_match(servers$urls[length(servers$urls)], "Fort%20Kochi", fixed = TRUE)
+  expect_equal(both$layers$roads$roads, "all")
   # One number is part of a name
   expect_equal(place_parts("21, Jump Street"), list("21", "Jump Street"))
 

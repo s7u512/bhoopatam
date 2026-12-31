@@ -47,11 +47,11 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 - **Coordinates can come first**, as map websites give them: `fetch_place(18.9277, 72.8342, "Mumbai")`.
   Without a name, the town or city there is looked up. If the centre is more than 50 km from the
   named place, a warning says so, which also catches swapped numbers.
-- **Nothing downloads by surprise.** If a layer is missing, `make_poster()` asks in an interactive
-  session, and stops with the fix in a script. `download = TRUE` allows it.
+- **`fetch_place()` is about where, and the poster about what to show.** Every download has all the
+  layers, because each tile does. So there is nothing to choose when fetching, and any layer can be
+  added later.
 - **Every tile is saved as it arrives.** If the download stops, the call stops and says how much is
   there, and the next call fetches only what is missing. Part of a map is never shown as the whole.
-- **One download has every layer**, because each tile does. Adding the sea later needs no download.
 - **Requests say who sent them:** the package's name, version, and GitHub address, as the servers'
   rules ask. Nothing about the user is sent, apart from the place they asked for.
 - **Places are found with Nominatim, by its rules.** Its

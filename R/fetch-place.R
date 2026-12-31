@@ -19,9 +19,9 @@
 #'
 #' Everything after the place must be given by its name, such as `distance = 5000`.
 #'
-#' One download brings every layer, so you can also leave out the sea, inland water, and parks here,
-#' and add them to the poster later. The first download takes a few seconds for most cities, and can
-#' take a few minutes for the largest maps.
+#' You choose what to show later, when you make the poster: every download has the roads, the sea, inland
+#' water, and parks. The first download takes a few seconds for most cities, and can take a few minutes
+#' for the largest maps.
 #'
 #' The map comes from [OpenFreeMap](https://openfreemap.org), which is free and runs on donations. If
 #' it is busy, `fetch_place()` waits and tries again a few times before it gives up. If it refuses
@@ -39,38 +39,26 @@
 #'   and a longitude in degrees, optionally followed by its name.
 #' @param distance How far the map reaches, in metres, from the centre to the farther edges of the
 #'   page. From 500 to 25,000 (25 km).
-#' @param roads `"driving"` for roads that cars use, or `"all"` to add lanes and footpaths.
-#' @param sea,water,parks `TRUE` to include the sea, inland water (lakes, rivers, and backwaters),
-#'   or parks (with gardens, grass, woods, and golf courses).
 #' @param lat,lon The centre of the map, in degrees. The same as giving coordinates first.
 #' @param refresh `TRUE` to download everything you ask for again, even if you have it.
-#' @returns A place, ready to be made into a poster. Print it to see which layers it has.
+#' @returns A place, ready to be made into a poster. Print it to see what is on its map.
 #' @section Data:
 #' The map data is copyright OpenStreetMap contributors, and is available under the
 #' [Open Database Licence](https://www.openstreetmap.org/copyright). It is arranged by
 #' [OpenMapTiles](https://openmaptiles.org).
 #' @examplesIf interactive()
-#' kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)
+#' kochi <- fetch_place("Kochi", "India")
 #' kochi
 #' make_poster(kochi, sea = TRUE, water = TRUE)
 #'
 #' # Centred on a point you choose, and closer
 #' fetch_place(18.9277, 72.8342, "Mumbai", "India", distance = 5000)
 #' @export
-fetch_place <- function(..., distance = 10000, roads = c("driving", "all"),
-                       sea = FALSE, water = FALSE, parks = FALSE,
-                       lat = NULL, lon = NULL, refresh = FALSE) {
+fetch_place <- function(..., distance = 10000, lat = NULL, lon = NULL, refresh = FALSE) {
   where <- read_where(list(...), lat, lon)
   check_distance(distance)
-  roads <- rlang::arg_match(roads)
-  check_flag(sea, "sea")
-  check_flag(water, "water")
-  check_flag(parks, "parks")
   check_flag(refresh, "refresh")
-
-  place <- locate(where, distance, refresh)
-  wanted <- c(paste0("roads_", roads), c("sea", "water", "parks")[c(sea, water, parks)])
-  fetch_layers(place, distance, wanted, refresh)
+  fetch_layers(locate(where, distance, refresh), distance, refresh)
 }
 
 # Sorts out the place: some text, two numbers, or two numbers and then some text. Returns a list
@@ -78,7 +66,15 @@ fetch_place <- function(..., distance = 10000, roads = c("driving", "all"),
 read_where <- function(given, lat = NULL, lon = NULL) {
   unknown <- setdiff(names(given), "")
   if (length(unknown) > 0) {
-    cli::cli_abort("{.fn fetch_place} has no argument called {.arg {unknown}}.", call = NULL)
+    cli::cli_abort(
+      c(
+        "{.fn fetch_place} has no argument called {.arg {unknown}}.",
+        "i" = if (any(unknown %in% names(layer_labels))) {
+          "Choose what to show when you make the poster, such as {.code make_poster(place, sea = TRUE)}."
+        }
+      ),
+      call = NULL
+    )
   }
   numbers <- vapply(given, is.numeric, NA)
   if (any(numbers)) {
@@ -197,26 +193,15 @@ abort_not_found <- function(parts) {
   )
 }
 
-# Puts the layers on a map, downloading only the tiles that are missing
-fetch_layers <- function(place, distance, wanted, refresh = FALSE) {
+# The place with its map, downloading only the tiles that are missing
+fetch_layers <- function(place, distance, refresh = FALSE) {
   square <- place_square(place$lat, place$lon, distance)
   tiles <- tiles_for(place$lat, place$lon, distance)
-  got <- gather_tiles(tiles, refresh)
-  layers <- list()
-  for (layer in wanted) {
-    shape <- onto_map(layer, got$tiles, square)
-    if (got$downloaded && is.null(shape)) mention_nothing(layer)
-    layers[layer] <- list(shape)
-  }
+  kept <- gather_tiles(tiles, refresh)
+  layers <- lapply(names(layer_labels), onto_map, tiles = kept, square = square)
+  names(layers) <- names(layer_labels)
   remember_use(place, tile_path(tiles))
   new_place(c(place, distance = distance), layers)
-}
-
-mention_nothing <- function(layer) {
-  cli::cli_inform(switch(layer,
-    sea = "There is no coastline here, so this map has no sea.",
-    "OpenStreetMap has no {layer_labels[[layer]]} here."
-  ))
 }
 
 # The place object ----------------------------------------------------------------------------
@@ -226,32 +211,18 @@ place_details <- function(place) {
   place[c("name", "country", "country_code", "local_names", "address", "size_km", "home", "lat", "lon")]
 }
 
-# The layers a place has, by the names they are fetched with
-layer_keys <- function(place) {
-  sub("^roads$", paste0("roads_", place$road_type), names(place$layers))
-}
-
+# `layers` has roads, sea, water, and parks. What is not there is NULL.
 new_place <- function(details, layers) {
-  roads <- grep("^roads_", names(layers), value = TRUE)
-  names(layers)[names(layers) == roads] <- "roads"
-  structure(
-    c(details, list(road_type = sub("^roads_", "", roads), layers = layers)),
-    class = "bhoopatam_place"
-  )
+  structure(c(details, list(layers = layers)), class = "bhoopatam_place")
 }
 
 #' @export
 format.bhoopatam_place <- function(x, ...) {
   place <- paste(c(x$name, if (!is.na(x$country)) x$country), collapse = ", ")
-  marks <- vapply(c("roads", "sea", "water", "parks"), function(layer) {
-    label <- if (layer == "roads") sprintf("roads (%s)", x$road_type) else layer
-    if (!layer %in% names(x$layers)) return(paste(cli::symbol$cross, label))
-    none <- if (is.null(x$layers[[layer]])) " (none here)" else ""
-    paste0(cli::symbol$tick, " ", label, none)
-  }, "")
+  there <- layer_labels[!vapply(x$layers[names(layer_labels)], is.null, NA)]
   c(
     sprintf("%s (%s), %s km", place, format_position(x$lat, x$lon), signif(x$distance / 1000, 3)),
-    paste(marks, collapse = "   ")
+    paste("On the map:", if (length(there) > 0) paste(there, collapse = ", ") else "nothing")
   )
 }
 

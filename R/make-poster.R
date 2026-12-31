@@ -11,7 +11,7 @@
 #'   another distance, get the place with [fetch_place()] first and give that instead.
 #' @inheritParams poster
 #' @param sea,water,parks `TRUE` to show the sea, inland water, or parks.
-#' @param roads `"driving"` or `"all"`. If you leave it out, every road that was fetched is drawn.
+#' @param roads `"driving"` for roads that cars use, or `"all"` to add lanes and footpaths.
 #' @param road_width How thick the roads are. `1` is the usual width.
 #' @param title The title: `"name"` for the place's English name, `"local"` for its name in `language`, or
 #'   any text of your own. `NULL` leaves it out.
@@ -34,14 +34,16 @@
 #'   font = "Gayathri", theme = "laterite", paper = "A3"
 #' )
 #' @export
-make_poster <- function(place, sea = FALSE, water = FALSE, parks = FALSE, roads = NULL,
+make_poster <- function(place, sea = FALSE, water = FALSE, parks = FALSE,
+                        roads = c("driving", "all"),
                         road_width = 1, title = "name", language = NULL, font = "Noto Sans",
                         subtitle = "country", subtitle_font = "Noto Sans", coordinates = TRUE,
                         theme = "bhoopatam_dark", fade = TRUE, width = NULL, height = NULL,
                         units = c("cm", "mm", "in"), paper = NULL,
-                        orientation = c("portrait", "landscape"), download = FALSE) {
+                        orientation = c("portrait", "landscape")) {
   units <- rlang::arg_match(units)
   orientation <- rlang::arg_match(orientation)
+  roads <- rlang::arg_match(roads)
   if (is.character(place) && is.character(sea)) {
     cli::cli_abort(
       c(
@@ -60,11 +62,9 @@ make_poster <- function(place, sea = FALSE, water = FALSE, parks = FALSE, roads 
     if (missing(title)) title <- "local"
     if (missing(subtitle)) subtitle <- "local"
   }
-  if (is.character(place)) {
-    place <- fetch_by_text(place, roads = roads %||% "driving", sea = sea, water = water, parks = parks)
-  }
+  if (is.character(place)) place <- fetch_by_text(place)
 
-  p <- poster(place, width, height, units, paper, orientation, download) + theme_poster(theme)
+  p <- poster(place, width, height, units, paper, orientation) + theme_poster(theme)
   if (parks) p <- p + layer_parks()
   if (water) p <- p + layer_water()
   if (sea) p <- p + layer_sea()
@@ -80,9 +80,9 @@ make_poster <- function(place, sea = FALSE, water = FALSE, parks = FALSE, roads 
 }
 
 # "Mumbai, India", "18.9277, 72.8342", or "18.9277, 72.8342, Mumbai, India"
-fetch_by_text <- function(text, ...) {
+fetch_by_text <- function(text) {
   check_text(text, "place")
-  do.call(fetch_place, c(place_parts(text), list(...)))
+  do.call(fetch_place, place_parts(text))
 }
 
 place_parts <- function(text) {

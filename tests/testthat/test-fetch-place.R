@@ -4,13 +4,13 @@ test_that("a place is only downloaded once, and every layer comes with it", {
   local_test_cache()
   servers <- fake_servers()
 
-  fetch_kochi(sea = TRUE)
+  kochi <- fetch_kochi()
   expect_equal(servers$asked, c("place", "map", rep("tile", 16)))
-  kochi <- fetch_kochi(sea = TRUE, water = TRUE, roads = "all")
+  expect_equal(fetch_kochi(), kochi)
   expect_length(servers$asked, 18)
-  expect_named(kochi$layers, c("roads", "sea", "water"))
+  expect_named(kochi$layers, c("roads", "sea", "water", "parks"))
+  expect_false(any(vapply(kochi$layers, is.null, NA)))
   expect_true("path" %in% kochi$layers$roads$class)
-  expect_false("path" %in% fetch_kochi()$layers$roads$class)
 
   fetch_kochi(refresh = TRUE)
   expect_length(servers$asked, 36)
@@ -24,12 +24,12 @@ test_that("if the download stops halfway, what arrived is kept and only the rest
     if (left < 0) return(says(504)(url))
     list(status = 200, content = unpack(tile_data(url)))
   }))
-  expect_snapshot(error = TRUE, suppressMessages(fetch_kochi(sea = TRUE)))
+  expect_snapshot(error = TRUE, suppressMessages(fetch_kochi()))
 
   left <- Inf
   servers$asked <- character()
   expect_message(
-    fetch_place("Kochi", "India", distance = 2500, sea = TRUE), "new part of the map, about 38%"
+    fetch_place("Kochi", "India", distance = 2500), "new part of the map, about 38%"
   )
   expect_equal(servers$asked, c("map", rep("tile", 6)))
 })
@@ -78,12 +78,12 @@ test_that("a server that refuses the connection is asked once more, and then lef
   servers <- fake_servers()
   expect_snapshot(error = TRUE, suppressMessages(fetch_kochi(refresh = TRUE)))
   expect_false("map" %in% servers$asked)
-  expect_named(fetch_kochi(sea = TRUE)$layers, c("roads", "sea"))
+  expect_s3_class(fetch_kochi()$layers$roads, "sf")
 
   # Other servers are not affected, and the rest comes to an end
   expect_false(recently_refused(nominatim_url()))
   assign(host_of(tiles_url()), Sys.time() - refusal_rest - 1, envir = refusals_seen)
-  expect_named(fetch_kochi(refresh = TRUE)$layers, "roads")
+  expect_s3_class(fetch_kochi(refresh = TRUE)$layers$roads, "sf")
 })
 
 test_that("a refusal is not blamed on the user's connection", {
@@ -125,17 +125,18 @@ test_that("a downloaded place works offline, and a new one says why it cannot", 
   local_mocked_bindings(http_request = function(url, ...) {
     abort_unreachable(url, "Could not resolve host")
   })
-  expect_named(fetch_kochi()$layers, "roads")
+  expect_s3_class(fetch_kochi()$layers$roads, "sf")
   expect_snapshot(error = TRUE, fetch_place("Chennai", "India"))
 })
 
-test_that("a place without a coast has no sea", {
+test_that("a place without a coast has no sea, and says so if one is asked for", {
   local_test_cache()
   fake_servers(list(tile = says(200)))
-  kochi <- fetch_kochi(sea = TRUE)
-  expect_true("sea" %in% names(kochi$layers))
+  kochi <- fetch_kochi()
+  expect_named(kochi$layers, c("roads", "sea", "water", "parks"))
   expect_null(kochi$layers$sea)
-  expect_match(format(kochi)[2], "sea (none here)", fixed = TRUE)
+  expect_equal(format(kochi)[2], "On the map: nothing")
+  expect_message(poster(kochi) + layer_sea(), "no sea")
 })
 
 test_that("the place's names in other languages are kept", {
@@ -244,8 +245,7 @@ test_that("mistakes in the arguments are explained", {
   expect_snapshot(error = TRUE, {
     fetch_place("Kochi", distance = 30000)
     fetch_place("Kochi", lat = 9.95)
-    fetch_place("Kochi", sea = "yes")
-    fetch_place("Kochi", roads = "walking")
+    fetch_place("Kochi", sea = TRUE)
   })
 })
 
@@ -253,5 +253,5 @@ test_that("printing a place shows which layers it has", {
   local_test_cache()
   local_reproducible_output(unicode = TRUE)
   fake_servers()
-  expect_snapshot(print(fetch_kochi(water = TRUE)))
+  expect_snapshot(print(fetch_kochi()))
 })

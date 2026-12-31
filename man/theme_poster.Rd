@@ -52,7 +52,7 @@ leave out others, they are worked out from the rest. Themes made for
 \examples{
 list_themes()
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-kochi <- fetch_place("Kochi", "India", sea = TRUE)
+kochi <- fetch_place("Kochi", "India")
 poster(kochi) + layer_sea() + layer_roads() + theme_poster("laterite")
 poster(kochi) + layer_sea() + layer_roads() + theme_poster("blueprint", sea = "#081428")
 \dontshow{\}) # examplesIf}

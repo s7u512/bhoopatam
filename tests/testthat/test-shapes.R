@@ -3,7 +3,7 @@
 test_that("Kochi's islands are dry, and its harbour is inland water, not sea", {
   local_test_cache()
   fake_servers()
-  kochi <- fetch_kochi(sea = TRUE, water = TRUE)$layers
+  kochi <- fetch_kochi()$layers
 
   # Arabian Sea
   expect_true(is_wet(kochi$sea, 76.2260, 9.9680))

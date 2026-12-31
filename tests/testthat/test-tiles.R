@@ -3,7 +3,7 @@
 test_that("no gaps are left in the water where tiles meet", {
   local_test_cache()
   fake_servers()
-  water <- fetch_kochi(water = TRUE)$layers$water
+  water <- fetch_kochi()$layers$water
   square <- place_square(9.9679032, 76.2444378, 2500)
   tiles <- tiles_for(9.9679032, 76.2444378, 2500)
   # Points along the edges between tiles, and 3 metres to each side of them

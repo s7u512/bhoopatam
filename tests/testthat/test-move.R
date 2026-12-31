@@ -7,7 +7,7 @@ fake_place <- function(...) {
 test_that("a map can be moved by coordinates, by metres, and closer", {
   local_test_cache()
   fake_servers()
-  kochi <- fake_place(sea = TRUE)
+  kochi <- fake_place()
   move <- function(...) suppressMessages(move_place(kochi, ...))
   frame <- function(place) c(place$lat, place$lon, place$distance)
 
@@ -25,7 +25,7 @@ test_that("a map can be moved by coordinates, by metres, and closer", {
   # The rest stays, and so does the original
   expect_equal(there$name, "Kochi")
   expect_equal(there$local_names, kochi$local_names)
-  expect_named(there$layers, c("roads", "sea"))
+  expect_named(there$layers, names(kochi$layers))
   expect_equal(kochi$lat, 9.975)
   expect_identical(move_place(kochi), kochi)
 })
@@ -70,7 +70,7 @@ test_that("a poster keeps its design when its frame or page changes", {
   local_test_cache()
   local_any_font()
   fake_servers()
-  p <- make_poster(fake_place(sea = TRUE), sea = TRUE, title = "Home", theme = "laterite")
+  p <- make_poster(fake_place(), sea = TRUE, title = "Home", theme = "laterite")
   new <- update_poster(p, zoom = 2, paper = "A5")
   expect_equal(new$place$distance, 2000)
   expect_equal(c(new$width, new$height), c(14.8, 21))
@@ -96,11 +96,9 @@ test_that("a design can be used for another place, and its title follows", {
   typed <- update_poster(make_poster(home, title = "My Town"), place = other)
   expect_equal(typed$title$words, "MY TOWN")
 
-  # The new place needs the layers that the poster shows
-  rlang::local_interactive(FALSE)
-  expect_error(
-    update_poster(make_poster(home, sea = TRUE), place = tiny_place("roads")),
-    class = "bhoopatam_error_missing_layer"
+  # What the new place does not have is pointed out
+  expect_message(
+    update_poster(make_poster(home, sea = TRUE), place = tiny_place("roads")), "no sea"
   )
 })
 
@@ -112,7 +110,7 @@ test_that("each update of the frame goes on from the last poster shown", {
   withr::defer(seen$last <- NULL)
   expect_snapshot(error = TRUE, update_frame(north = 500))
 
-  p <- make_poster(fake_place(sea = TRUE), sea = TRUE, theme = "laterite", paper = "A5")
+  p <- make_poster(fake_place(), sea = TRUE, theme = "laterite", paper = "A5")
   preview(p, c(200, 200))
   south <- function() suppressMessages(update_frame(north = -500))
   km_south <- function(poster) (p$place$lat - poster$place$lat) * 111
@@ -151,7 +149,7 @@ test_that("a move can be added with +, and leaves the last poster shown alone", 
   fake_servers()
   seen$last <- NULL
   withr::defer(seen$last <- NULL)
-  p <- make_poster(fake_place(sea = TRUE), sea = TRUE)
+  p <- make_poster(fake_place(), sea = TRUE)
   moved <- p + theme_poster("blueprint") + poster_frame(east = 500) + poster_frame(east = 500, zoom = 2)
   expect_equal(km_between(moved$place$lat, moved$place$lon, 9.975, 76.225), 1, tolerance = 0.01)
   expect_equal(moved$place$distance, 2000)

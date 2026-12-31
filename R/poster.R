@@ -25,27 +25,24 @@
 #' @param units The units of `width` and `height`: `"cm"`, `"mm"`, or `"in"`.
 #' @param paper A paper size instead of `width` and `height`, from `"A0"` to `"A6"`.
 #' @param orientation `"portrait"` or `"landscape"`. Only used with `paper`.
-#' @param download `TRUE` to download without asking, if you add a layer and the place's map is no longer
-#'   kept. You will rarely need it, because a place comes with all its layers.
 #' @returns A poster.
 #' @examplesIf interactive()
-#' kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)
+#' kochi <- fetch_place("Kochi", "India")
 #' poster(kochi) + layer_sea() + layer_water() + layer_roads() + layer_fade() +
 #'   poster_title() + poster_subtitle()
 #' poster(kochi, paper = "A3", orientation = "landscape") + layer_roads()
 #' @export
 poster <- function(place, width = NULL, height = NULL, units = c("cm", "mm", "in"),
-                   paper = NULL, orientation = c("portrait", "landscape"), download = FALSE) {
+                   paper = NULL, orientation = c("portrait", "landscape")) {
   check_place(place)
   units <- rlang::arg_match(units)
   orientation <- rlang::arg_match(orientation)
-  check_flag(download, "download")
   size <- page_size(width, height, units, paper, orientation)
   structure(
     list(
       place = place, width = size[[1]], height = size[[2]],
       size_chosen = !is.null(paper) || !is.null(width) || !is.null(height),
-      layers = list(), theme = read_theme("bhoopatam_dark"), download = download
+      layers = list(), theme = read_theme("bhoopatam_dark")
     ),
     class = "bhoopatam_poster"
   )

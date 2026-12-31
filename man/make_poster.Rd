@@ -9,7 +9,7 @@ make_poster(
   sea = FALSE,
   water = FALSE,
   parks = FALSE,
-  roads = NULL,
+  roads = c("driving", "all"),
   road_width = 1,
   title = "name",
   language = NULL,
@@ -23,8 +23,7 @@ make_poster(
   height = NULL,
   units = c("cm", "mm", "in"),
   paper = NULL,
-  orientation = c("portrait", "landscape"),
-  download = FALSE
+  orientation = c("portrait", "landscape")
 )
 }
 \arguments{
@@ -35,7 +34,7 @@ another distance, get the place with \code{\link[=fetch_place]{fetch_place()}} f
 
 \item{sea, water, parks}{\code{TRUE} to show the sea, inland water, or parks.}
 
-\item{roads}{\code{"driving"} or \code{"all"}. If you leave it out, every road that was fetched is drawn.}
+\item{roads}{\code{"driving"} for roads that cars use, or \code{"all"} to add lanes and footpaths.}
 
 \item{road_width}{How thick the roads are. \code{1} is the usual width.}
 
@@ -63,9 +62,6 @@ for the country's name in \code{language}, or any text of your own. \code{NULL} 
 \item{paper}{A paper size instead of \code{width} and \code{height}, from \code{"A0"} to \code{"A6"}.}
 
 \item{orientation}{\code{"portrait"} or \code{"landscape"}. Only used with \code{paper}.}
-
-\item{download}{\code{TRUE} to download without asking, if you add a layer and the place's map is no longer
-kept. You will rarely need it, because a place comes with all its layers.}
 }
 \value{
 A poster. Save it with \code{\link[=save_poster]{save_poster()}}.

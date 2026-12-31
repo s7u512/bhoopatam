@@ -8,8 +8,8 @@
 #' To find the right view by trying, [update_frame()] is quicker.
 #'
 #' With `place`, the same design is used for another place. A title such as `"name"` or `"local"`
-#' follows the new place, and a title you typed yourself stays. The new place gets the
-#' same layers.
+#' follows the new place, and a title you typed yourself stays. The new place shows
+#' the same layers.
 #'
 #' @param poster A poster from [poster()] or [make_poster()].
 #' @param place Another place, from [fetch_place()].
@@ -19,12 +19,12 @@
 #' @inheritParams poster
 #' @returns A poster. The original is not changed, so give the result a name to keep it.
 #' @examplesIf interactive()
-#' mumbai <- fetch_place("Mumbai", "India", sea = TRUE)
+#' mumbai <- fetch_place("Mumbai", "India")
 #' p <- make_poster(mumbai, sea = TRUE, theme = "teal_orange")
 #' p <- update_poster(p, north = 2000, zoom = 1.3)
 #' p <- update_poster(p, 18.9277, 72.8342)
 #' large <- update_poster(p, paper = "A3")
-#' kochi <- update_poster(p, place = fetch_place("Kochi", "India", sea = TRUE))
+#' kochi <- update_poster(p, place = fetch_place("Kochi", "India"))
 #' @export
 update_poster <- function(poster, ..., north = 0, east = 0, zoom = NULL, distance = NULL,
                           place = NULL, width = NULL, height = NULL, units = c("cm", "mm", "in"),

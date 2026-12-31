@@ -46,7 +46,7 @@ edited as text.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-kochi <- fetch_place("Kochi", "India", sea = TRUE)
+kochi <- fetch_place("Kochi", "India")
 p <- poster(kochi) + layer_sea() + layer_roads() + poster_title()
 save_poster(p, "kochi.png")
 save_poster(p, c("kochi.pdf", "kochi.svg"), paper = "A3")

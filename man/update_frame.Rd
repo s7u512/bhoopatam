@@ -49,7 +49,7 @@ zooming in downloads nothing.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-mumbai <- fetch_place("Mumbai", "India", sea = TRUE)
+mumbai <- fetch_place("Mumbai", "India")
 p <- make_poster(mumbai, sea = TRUE)
 p
 update_frame(north = -4000)

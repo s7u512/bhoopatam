@@ -1,20 +1,3 @@
-# a layer that must be downloaded stops with the fix, or is downloaded if allowed
-
-    Code
-      poster(kochi) + layer_sea()
-    Condition
-      Error:
-      ! Kochi's map does not have the sea yet.
-      i Add `sea = TRUE` to `fetch_place()`, or
-      i use `poster(..., download = TRUE)`.
-    Code
-      poster(kochi) + layer_roads("all")
-    Condition
-      Error:
-      ! Kochi's map does not have the roads and paths yet.
-      i Add `roads = "all"` to `fetch_place()`, or
-      i use `poster(..., download = TRUE)`.
-
 # mistakes in pages and layers are explained
 
     Code

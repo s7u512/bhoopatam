@@ -1,7 +1,7 @@
 # if the download stops halfway, what arrived is kept and only the rest is fetched
 
     Code
-      suppressMessages(fetch_kochi(sea = TRUE))
+      suppressMessages(fetch_kochi())
     Condition
       Error:
       ! The map is not complete. 10 of its 16 parts are here.
@@ -139,21 +139,17 @@
       Error:
       ! Give both `lat` and `lon`, or neither.
     Code
-      fetch_place("Kochi", sea = "yes")
+      fetch_place("Kochi", sea = TRUE)
     Condition
       Error:
-      ! `sea` must be `TRUE` or `FALSE`.
-    Code
-      fetch_place("Kochi", roads = "walking")
-    Condition
-      Error in `fetch_place()`:
-      ! `roads` must be one of "driving" or "all", not "walking".
+      ! `fetch_place()` has no argument called `sea`.
+      i Choose what to show when you make the poster, such as `make_poster(place, sea = TRUE)`.
 
 # printing a place shows which layers it has
 
     Code
-      print(fetch_kochi(water = TRUE))
+      print(fetch_kochi())
     Output
       Kochi, India (9.9679° N, 76.2444° E), 2.5 km
-      ✔ roads (driving)   ✖ sea   ✔ water   ✖ parks
+      On the map: roads, sea, inland water, parks
 

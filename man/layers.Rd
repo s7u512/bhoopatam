@@ -9,7 +9,7 @@
 \alias{layer_fade}
 \title{Add the map to a poster}
 \usage{
-layer_roads(roads = NULL, width = 1)
+layer_roads(roads = c("driving", "all"), width = 1)
 
 layer_sea(blend = TRUE)
 
@@ -20,7 +20,7 @@ layer_parks()
 layer_fade(reach = 0.25, strength = 0.7)
 }
 \arguments{
-\item{roads}{\code{"driving"} or \code{"all"}. If you leave it out, every road that was fetched is drawn.}
+\item{roads}{\code{"driving"} for roads that cars use, or \code{"all"} to add lanes and footpaths.}
 
 \item{width}{How thick the roads are. \code{2} is twice as thick as usual, and \code{0.5} is half. Lines
 already get thinner on maps that cover a larger area, and thicker on close-up ones.}
@@ -42,14 +42,10 @@ Each function adds one layer to a \code{\link[=poster]{poster()}}. Colours come 
 Where the sea meets inland water, such as at a harbour mouth, one colour fades into the other.
 OpenStreetMap counts harbours and backwaters as inland water, so without \code{layer_water()} they
 look like land.
-
-A place comes with all its layers, so you can add any of them. Only if its map is no longer kept,
-such as after \code{\link[=cache_clear]{cache_clear()}}, are you asked whether to download it again. In a script, it stops and
-shows what to change.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)
+kochi <- fetch_place("Kochi", "India")
 poster(kochi) + layer_sea() + layer_water() + layer_roads(width = 1.5)
 \dontshow{\}) # examplesIf}
 }

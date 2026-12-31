@@ -29,7 +29,7 @@
 #' @returns `update_frame()` and `last_poster()` return a poster. `poster_frame()` returns a part to add
 #'   to a poster with `+`.
 #' @examplesIf interactive()
-#' mumbai <- fetch_place("Mumbai", "India", sea = TRUE)
+#' mumbai <- fetch_place("Mumbai", "India")
 #' p <- make_poster(mumbai, sea = TRUE)
 #' p
 #' update_frame(north = -4000)
@@ -103,7 +103,7 @@ move_place <- function(place, ..., north = 0, east = 0, zoom = NULL, distance = 
   details$lat <- frame$lat
   details$lon <- frame$lon
   warn_if_far(details, frame$lat, frame$lon)
-  fetch_layers(details, frame$distance, layer_keys(place))
+  fetch_layers(details, frame$distance)
 }
 
 check_place <- function(place) {
