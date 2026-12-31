@@ -8,9 +8,10 @@
 
 tile_zoom <- 14 # the most detailed there is, to about half a metre
 
-# What OpenFreeMap's terms allow for one download (https://openfreemap.org/tos/)
+# OpenFreeMap's terms allow 3,000 tiles and 50 MB in one download (https://openfreemap.org/tos/). The
+# size is only known once a tile has arrived, so this leaves room for the last one.
 most_tiles <- 3000
-most_bytes <- 50e6
+most_bytes <- 48e6
 
 # Tiles are drawn in Web Mercator metres, on a square world this wide
 world_width <- 2 * pi * 6378137
