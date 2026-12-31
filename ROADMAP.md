@@ -1,6 +1,7 @@
 # Roadmap
 
-**Status:** in development. Posters can be made and previewed, but not saved yet.
+**Status:** in development. Everything planned for 0.1.0 is built. The README, help pages,
+and a final check are left.
 
 ## 0.1.0
 
@@ -8,7 +9,7 @@
 - [x] `fetch_city()` and the cache
 - [x] `poster()` and the map layers
 - [x] Text and fonts
-- [ ] Themes, `make_poster()`, and `save_poster()`
+- [x] Themes, `make_poster()`, and `save_poster()`
 - [ ] README with posters, help pages, and a final check
 
 What 0.1.0 does and does not do is in [`docs/decisions.md`](docs/decisions.md).

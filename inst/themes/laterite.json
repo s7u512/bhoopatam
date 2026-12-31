@@ -1,0 +1,15 @@
+{
+  "name": "Laterite",
+  "bg": "#24110D",
+  "text": "#F3DCC4",
+  "fade": "#24110D",
+  "sea": "#0D2730",
+  "water": "#1D4C55",
+  "parks": "#5E7A3A80",
+  "road_motorway": "#F6BE8A",
+  "road_primary": "#E28F57",
+  "road_secondary": "#B8683F",
+  "road_tertiary": "#8A4C33",
+  "road_residential": "#5E3428",
+  "road_path": "#48271F"
+}

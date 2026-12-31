@@ -1,0 +1,49 @@
+Parts of this package that are not only the work of its authors
+================================================================
+
+Themes adapted from maptoposter
+-------------------------------
+
+Files: inst/themes/blueprint.json, emerald.json, japanese_ink.json,
+       midnight_blue.json, neon_cyberpunk.json, terracotta.json
+Source: https://github.com/originalankur/maptoposter
+Changes: separate colours for the sea and for footpaths were added, and the
+colours of water and parks were changed. japanese_ink also has other colours
+for its main roads.
+
+MIT License
+
+Copyright (c) 2026 Ankur Gupta
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Themes made with colour looks from craft-libs
+---------------------------------------------
+
+Files: inst/themes/faded_film.json, mono_contrast.json, teal_orange.json
+Source: https://github.com/storytold/craft-libs (crates/cms/src/lutfile.rs)
+These are our own light theme with a colour look applied to it. The looks are
+dedicated to the public domain (CC0-1.0).
+
+Test data
+---------
+
+Files: tests/testthat/data/
+(c) OpenStreetMap contributors, under the Open Database Licence 1.0.
+https://www.openstreetmap.org/copyright

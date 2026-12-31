@@ -1,0 +1,15 @@
+{
+  "name": "Japanese Ink",
+  "bg": "#FAF8F5",
+  "text": "#2C2C2C",
+  "fade": "#FAF8F5",
+  "sea": "#8FA9C4",
+  "water": "#B9CEDD",
+  "parks": "#8FA88A80",
+  "road_motorway": "#8B2500",
+  "road_primary": "#8B2500",
+  "road_secondary": "#6A6A6A",
+  "road_tertiary": "#909090",
+  "road_residential": "#B8B8B8",
+  "road_path": "#CCCAC7"
+}

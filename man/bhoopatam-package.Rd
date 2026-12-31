@@ -10,9 +10,11 @@ bhoopatam makes print-quality posters of city maps from OpenStreetMap data.
 The name is Malayalam for "map".
 }
 \details{
-\strong{This version is not finished.} It can download the map of a city with \code{\link[=fetch_city]{fetch_city()}} and
-preview a \code{\link[=poster]{poster()}} of it, but it cannot save posters or change their theme. The plan is in the
-project's \href{https://github.com/s7u512/bhoopatam/blob/main/ROADMAP.md}{roadmap}.
+Start with \code{\link[=fetch_city]{fetch_city()}}, which downloads the map of a city. Then make a poster of it in one go
+with \code{\link[=make_poster]{make_poster()}}, or piece by piece with \code{\link[=poster]{poster()}}, and save it with \code{\link[=save_poster]{save_poster()}}.
+
+\strong{This version has not been released and may still change.} The plan is in the project's
+\href{https://github.com/s7u512/bhoopatam/blob/main/ROADMAP.md}{roadmap}.
 }
 \seealso{
 Useful links:
@@ -28,6 +30,11 @@ Useful links:
 Authors:
 \itemize{
   \item s7u512 \email{128656439+s7u512@users.noreply.github.com} [copyright holder]
+}
+
+Other contributors:
+\itemize{
+  \item Ankur Gupta (Six themes, adapted from maptoposter) [copyright holder]
 }
 
 }

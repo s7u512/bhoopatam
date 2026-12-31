@@ -1,0 +1,15 @@
+{
+  "name": "Mono Contrast",
+  "bg": "#FFFFFF",
+  "text": "#050505",
+  "fade": "#FFFFFF",
+  "sea": "#9C9C9C",
+  "water": "#C6C6C6",
+  "parks": "#6B6B6B80",
+  "road_motorway": "#101010",
+  "road_primary": "#101010",
+  "road_secondary": "#515151",
+  "road_tertiary": "#A4A4A4",
+  "road_residential": "#E7E7E7",
+  "road_path": "#BEBEBE"
+}

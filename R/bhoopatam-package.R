@@ -5,9 +5,11 @@
 #' bhoopatam makes print-quality posters of city maps from OpenStreetMap data.
 #' The name is Malayalam for "map".
 #'
-#' **This version is not finished.** It can download the map of a city with [fetch_city()] and
-#' preview a [poster()] of it, but it cannot save posters or change their theme. The plan is in the
-#' project's [roadmap](https://github.com/s7u512/bhoopatam/blob/main/ROADMAP.md).
+#' Start with [fetch_city()], which downloads the map of a city. Then make a poster of it in one go
+#' with [make_poster()], or piece by piece with [poster()], and save it with [save_poster()].
+#'
+#' **This version has not been released and may still change.** The plan is in the project's
+#' [roadmap](https://github.com/s7u512/bhoopatam/blob/main/ROADMAP.md).
 #'
 #' @keywords internal
 "_PACKAGE"

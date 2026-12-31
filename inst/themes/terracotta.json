@@ -1,0 +1,15 @@
+{
+  "name": "Terracotta",
+  "bg": "#F5EDE4",
+  "text": "#8B4513",
+  "fade": "#F5EDE4",
+  "sea": "#90B8B8",
+  "water": "#B0D3D3",
+  "parks": "#D7CBB2",
+  "road_motorway": "#A0522D",
+  "road_primary": "#B8653A",
+  "road_secondary": "#C9846A",
+  "road_tertiary": "#D9A08A",
+  "road_residential": "#E5C4B0",
+  "road_path": "#EAD0BF"
+}

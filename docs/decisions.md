@@ -59,8 +59,8 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 
 - **30 × 30 cm by default.** `paper = "A3"` and `orientation = "landscape"` also work. Units are
   SI by default.
-- **The preview fills its window**, as ggplot2's plots do, and shows more or less of the map to fit. If
-  a page size was chosen, the preview keeps that shape instead.
+- **The preview fills its window**, as ggplot2's plots do, and shows more or less of the map to fit.
+  If a page size was chosen, the preview keeps that shape instead.
 - **Lines and text scale with the page's shorter side**, so a small and a large print look alike.
 - **Text is drawn as shapes in every format**, so SVG and PDF files look right without the fonts.
 
@@ -85,14 +85,21 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 - **Themes are JSON files**, one each. Twelve are included, six light and six dark.
 - **The defaults are `bhoopatam_light` and `bhoopatam_dark`.** Light and dark are tuned separately,
   but share one green for parks.
-- **Colours come only from the theme**, so there is one place to change them.
+- **Colours come only from the theme**, so there is one place to change them. `theme_poster()` can
+  also change single colours.
+- **A theme file can be short.** Colours that are left out are worked out from the others, and
+  misspelt names stop with a message. Themes made for maptoposter also work.
 - **The OpenStreetMap credit and the logo stamp are always there.** The credit is required by the
   data's licence. Neither can be turned off.
 
 ## Saving
 
-- **`save_poster()` writes PNG, SVG, or PDF**, chosen by the file name, at the exact page size. It
-  replaces an existing file, as `ggsave()` does.
+- **`save_poster()` writes PNG, SVG, or PDF**, chosen by the file name. It replaces an existing
+  file, as `ggsave()` does.
+- **The page size can be given when saving**, and that one wins. Otherwise it is the one given to
+  `poster()`, or 30 × 30 cm.
+- **A file is only replaced once the new one is finished**, so a failure never spoils an earlier
+  poster.
 
 ## Licence
 

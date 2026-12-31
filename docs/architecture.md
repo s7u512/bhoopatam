@@ -1,7 +1,6 @@
 # Architecture
 
-How bhoopatam fits together. **Status: in progress.** Everything is built except choosing themes,
-`make_poster()`, and saving. Those are planned, and this page is updated as each part is built.
+How bhoopatam fits together.
 
 ## The path from city to file
 
@@ -26,8 +25,6 @@ fetch_city()  ->  poster()  ->  + layers, text, theme  ->  save_poster()
 
 ## Files
 
-Built:
-
 | File | Job |
 |---|---|
 | `R/fetch-city.R` | `fetch_city()`, and what a fetched city is |
@@ -42,16 +39,10 @@ Built:
 | `R/draw.R` | Drawing the finished poster in the right order, with the credit and the stamp |
 | `R/fonts.R` | Finding fonts on the computer, then on Google Fonts, with the right letters |
 | `R/text.R` | `poster_title()` and `poster_subtitle()`, and turning text into outlines |
-| `R/theme.R` | Reading themes; for now, only the default one |
-| `R/checks.R` | Checking arguments, with messages that name the mistake |
-
-Planned:
-
-| File | Job |
-|---|---|
 | `R/theme.R` | Reading and checking theme files; `theme_poster()` and `list_themes()` |
 | `R/save.R` | `save_poster()` |
 | `R/make-poster.R` | `make_poster()` |
+| `R/checks.R` | Checking arguments, with messages that name the mistake |
 
 ## Known traps
 

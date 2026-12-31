@@ -1,0 +1,15 @@
+{
+  "name": "Teal & Orange",
+  "bg": "#FDE6CF",
+  "text": "#1B2020",
+  "fade": "#FDE6CF",
+  "sea": "#4191CA",
+  "water": "#49B3CB",
+  "parks": "#2A913F80",
+  "road_motorway": "#6D1E09",
+  "road_primary": "#6D1E09",
+  "road_secondary": "#575C5A",
+  "road_tertiary": "#86857E",
+  "road_residential": "#BAAFA2",
+  "road_path": "#9C9281"
+}

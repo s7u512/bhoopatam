@@ -12,9 +12,10 @@ Installed separately by R, along with the packages they need. None is copied int
 | cli | Messages | MIT | https://cran.r-project.org/package=cli |
 | curl | Downloading | MIT | https://cran.r-project.org/package=curl |
 | jsonlite | Reading the servers' answers | MIT | https://cran.r-project.org/package=jsonlite |
-| ragg | Drawing previews | MIT | https://cran.r-project.org/package=ragg |
+| ragg | Previews and PNG files | MIT | https://cran.r-project.org/package=ragg |
 | rlang | Checking arguments, and errors | MIT | https://cran.r-project.org/package=rlang |
 | sf | Map shapes | GPL-2 or MIT | https://cran.r-project.org/package=sf |
+| svglite | SVG files | GPL-2 or later | https://cran.r-project.org/package=svglite |
 | systemfonts | Finding fonts, and the outlines of letters | MIT | https://cran.r-project.org/package=systemfonts |
 | textshaping | Placing letters correctly in any script | MIT | https://cran.r-project.org/package=textshaping |
 
@@ -28,6 +29,17 @@ Installed separately by R, along with the packages they need. None is copied int
 
 The package downloads other map data from OpenStreetMap when it is used. That data is under the same
 licence, which is why every poster must carry the credit.
+
+## Themes
+
+`inst/COPYRIGHTS` has the full notices, and is installed with the package.
+
+| Files in `inst/themes/` | Licence | Source |
+|---|---|---|
+| `blueprint`, `emerald`, `japanese_ink`, `midnight_blue`, `neon_cyberpunk`, `terracotta` (all changed) | MIT, © 2026 Ankur Gupta | https://github.com/originalankur/maptoposter |
+| `faded_film`, `mono_contrast`, `teal_orange` (our light theme, with a colour look applied) | The looks are CC0-1.0 | https://github.com/storytold/craft-libs, `crates/cms/src/lutfile.rs` |
+
+The other three are our own work.
 
 ## Fonts
 

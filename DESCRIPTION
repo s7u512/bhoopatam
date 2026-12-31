@@ -2,14 +2,16 @@ Package: bhoopatam
 Title: Make City Map Posters
 Version: 0.0.0.9000
 Authors@R:
-    person("s7u512", email = "128656439+s7u512@users.noreply.github.com",
-           role = c("aut", "cre", "cph"))
+    c(person("s7u512", email = "128656439+s7u512@users.noreply.github.com",
+             role = c("aut", "cre", "cph")),
+      person("Ankur", "Gupta", role = "cph",
+             comment = "Six themes, adapted from maptoposter"))
 Description: Makes print-quality posters of city maps from 'OpenStreetMap'
     data. Titles can be set in any script, including Indian ones, and coastal
-    cities are drawn with their sea, harbours, and backwaters. This version
-    can make and preview posters. It cannot save them or change their theme
-    yet.
+    cities are drawn with their sea, harbours, and backwaters. Posters are
+    saved as PNG, SVG, or PDF files.
 License: GPL-2 | file LICENSE
+Copyright: file inst/COPYRIGHTS
 URL: https://github.com/s7u512/bhoopatam
 BugReports: https://github.com/s7u512/bhoopatam/issues
 Depends:
@@ -23,6 +25,7 @@ Imports:
     ragg,
     rlang (>= 1.1.0),
     sf,
+    svglite,
     systemfonts (>= 1.1.0),
     textshaping (>= 1.0.0),
     tools,

@@ -3,7 +3,8 @@
 #' Start a poster
 #'
 #' `poster()` makes a blank poster of a city. Add layers to it with `+`, such as [layer_roads()]
-#' and [layer_sea()], and a title with [poster_title()]. Print it to see a preview.
+#' and [layer_sea()], a title with [poster_title()], and
+#' other colours with [theme_poster()]. Save it with [save_poster()]. Print it to see a preview.
 #'
 #' Layers are always drawn in the same order, whatever order you add them in: parks, inland water,
 #' sea, roads, the fade, and then the text. Adding a part again replaces the earlier one.
@@ -85,7 +86,7 @@ page_size <- function(width, height, units, paper, orientation) {
     cli::cli_abort(
       c(
         "Only bhoopatam's own parts can be added to a poster.",
-        "i" = "These are the functions that start with {.code layer_} or {.code poster_}."
+        "i" = "These are the functions that start with {.code layer_} or {.code poster_}, and {.fn theme_poster}."
       ),
       call = NULL
     )

@@ -4,8 +4,8 @@ bhoopatam (ഭൂപടം, Malayalam for "map") is an R package for making prin
 city maps from [OpenStreetMap](https://www.openstreetmap.org) data. Titles can be set in any
 script, and coastal cities are drawn with their sea, harbours, and backwaters.
 
-> **Not ready yet.** So far, bhoopatam can make a poster and show a preview of it, but it cannot save
-> it or change its theme. The plan is in [`ROADMAP.md`](ROADMAP.md), and what is decided is in
+> **Not ready yet.** bhoopatam can make and save posters, but it has not been released and may still
+> change. The plan is in [`ROADMAP.md`](ROADMAP.md), and what is decided is in
 > [`docs/decisions.md`](docs/decisions.md).
 
 ## Getting help

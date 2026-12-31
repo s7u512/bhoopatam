@@ -1,0 +1,15 @@
+{
+  "name": "Faded Film",
+  "bg": "#EBE1CD",
+  "text": "#3E3C38",
+  "fade": "#EBE1CD",
+  "sea": "#5D95BD",
+  "water": "#61B0C0",
+  "parks": "#4D955480",
+  "road_motorway": "#823B20",
+  "road_primary": "#823B20",
+  "road_secondary": "#736E65",
+  "road_tertiary": "#928D81",
+  "road_residential": "#B4AD9F",
+  "road_path": "#A19785"
+}
