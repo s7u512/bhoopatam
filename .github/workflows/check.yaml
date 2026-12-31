@@ -1,14 +1,26 @@
 # SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
 
 # Runs R's package check on GNU/Linux, Windows, and macOS, after every push to main and for every pull
-# request. Based on https://github.com/r-lib/actions/tree/v2/examples
+# request, unless only documents and pictures have changed. Based on https://github.com/r-lib/actions/tree/v2/examples
 
 name: check
 
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "*.md"
+      - "docs/**"
+      - "design/**"
+      - "data-raw/**"
+      - "man/figures/**"
   pull_request:
+    paths-ignore:
+      - "*.md"
+      - "docs/**"
+      - "design/**"
+      - "data-raw/**"
+      - "man/figures/**"
   workflow_dispatch:
 
 permissions:
