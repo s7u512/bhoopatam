@@ -155,3 +155,16 @@ test_that("a language on its own gives the local name", {
   p <- make_poster(place, language = "ml", subtitle = "country")
   expect_equal(c(p$title$words, p$subtitle$words), c(malayalam, "INDIA"))
 })
+
+test_that("the main name is used where it is in the only language of the country", {
+  malaga <- list(name = "Malaga", main_name = "M\u00e1laga", country = "Spain", country_code = "ES")
+  expect_equal(local_name(malaga, "es"), "M\u00e1laga")
+  expect_error(local_name(malaga, "ca"), class = "bhoopatam_error_no_name")
+  # A name of its own comes first
+  expect_equal(local_name(c(malaga, list(local_names = c(es = "Otra"))), "es"), "Otra")
+  # India has several languages, and its main names are often English
+  mumbai <- list(name = "Mumbai", main_name = "Mumbai", country = "India", country_code = "IN")
+  expect_error(local_name(mumbai, "hi"), class = "bhoopatam_error_no_name")
+  # Not known for places typed by hand
+  expect_error(local_name(list(name = "Home", country = NA_character_), "es"), class = "bhoopatam_error_no_name")
+})

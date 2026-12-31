@@ -113,6 +113,9 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   The code is needed because OpenStreetMap's main name in India is often the English one.
 - **A language on its own is enough.** `language = "ml"` gives the local name without `"local"`, and in
   `make_poster()` it covers the title and the subtitle.
+- **If a place has no separate name in a language, its main name is used if it is in that language.** That
+  is only taken for certain in countries with one national language, such as Málaga in Spain. Elsewhere
+  the call stops and lists the languages there are.
 - **Subtitle:** the English name of the country or the place, `"local"` with a language code for the
   country, or any text. The countries' names come with the package, from Unicode's CLDR, so nothing
   has to be looked up.

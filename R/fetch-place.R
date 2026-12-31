@@ -208,7 +208,7 @@ fetch_layers <- function(place, distance, refresh = FALSE) {
 
 # What is known about a place, apart from its map
 place_details <- function(place) {
-  place[c("name", "country", "country_code", "local_names", "address", "size_km", "home", "lat", "lon")]
+  place[c("name", "country", "country_code", "local_names", "main_name", "address", "size_km", "home", "lat", "lon")]
 }
 
 # `layers` has roads, sea, water, and parks. What is not there is NULL.

@@ -31,7 +31,7 @@ Installed separately by R, along with the packages they need. None is copied int
 
 | What | Where | Licence | Source |
 |---|---|---|---|
-| Country names in many languages, from Unicode's CLDR 49.1 | `inst/country-names.rds` | Unicode-3.0, © Unicode, Inc. | https://github.com/unicode-org/cldr-json |
+| Country names in many languages, and national languages, from Unicode's CLDR 49.1 | `inst/countries.rds` | Unicode-3.0, © Unicode, Inc. | https://github.com/unicode-org/cldr-json |
 
 ## Maps that are downloaded
 

@@ -62,6 +62,7 @@ read_place <- function(x) {
     country = first_known(x$address$country),
     country_code = first_known(toupper(x$address$country_code)),
     local_names = local,
+    main_name = x$namedetails[["name"]],
     address = x$display_name,
     lat = as.numeric(x$lat),
     lon = as.numeric(x$lon),

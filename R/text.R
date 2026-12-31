@@ -117,6 +117,9 @@ text_words <- function(part, place) {
 
 local_name <- function(place, language) {
   if (language %in% names(place$local_names)) return(place$local_names[[language]])
+  # Many places have no separate name in the language of their country, because the main one is in it
+  only <- country_data()$only_language[country_code(place)]
+  if (identical(unname(only), language) && !is.null(place$main_name)) return(place$main_name)
   known <- names(place$local_names)
   cli::cli_abort(
     c(
@@ -140,16 +143,22 @@ country_name <- function(place) {
   )
 }
 
-# The country's name in another language, from Unicode's list
+# From Unicode: the names of countries in many languages, and the language of those with only one
+country_data <- function() {
+  readRDS(system.file("countries.rds", package = "bhoopatam", mustWork = TRUE))
+}
+
+# The country of a place typed by hand is only known by its name
+country_code <- function(place) {
+  if (!is.null(place$country_code) && !is.na(place$country_code)) return(place$country_code)
+  english <- country_data()$names$en
+  names(english)[match(tolower(place$country), tolower(english))]
+}
+
 local_country <- function(place, language) {
   english <- country_name(place)
-  file <- system.file("country-names.rds", package = "bhoopatam", mustWork = TRUE)
-  names <- readRDS(file)
-  code <- place$country_code
-  # The country of a place typed by hand is only known by its name
-  if (is.null(code) || is.na(code)) {
-    code <- names(names$en)[match(tolower(english), tolower(names$en))]
-  }
+  names <- country_data()$names
+  code <- country_code(place)
   found <- if (language %in% names(names) && !is.na(code)) names[[language]][code]
   if (!is.null(found) && !is.na(found)) return(unname(found))
   cli::cli_abort(

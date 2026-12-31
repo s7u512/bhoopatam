@@ -52,8 +52,8 @@ https://www.openstreetmap.org/copyright
 Names of countries
 ------------------
 
-File: inst/country-names.rds
-Source: https://github.com/unicode-org/cldr-json (CLDR 49.1), rearranged by data-raw/country_names.R
+File: inst/countries.rds
+Source: https://github.com/unicode-org/cldr-json (CLDR 49.1), rearranged by data-raw/countries.R
 
 UNICODE LICENSE V3
 
