@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
-  <title>bhoopatam logo</title>
+  <title>Bhoopatam logo</title>
   <g id="Layer_1" data-name="Layer 1">
     <path id="Tile" d="M56.32 0 L199.68 0 C230.785 0 256 25.215 256 56.32 L256 199.68 C256 230.785 230.785 256 199.68 256 L56.32 256 C25.215 256 0 230.785 0 199.68 L0 56.32 C0 25.215 25.215 0 56.32 0 Z" fill="#c81400"/>
     <path id="Pin" d="M128 230 L67.62 144.781 C45.853 114.06 50.623 71.893 78.703 46.811 C106.782 21.73 149.218 21.73 177.297 46.811 C205.377 71.893 210.147 114.06 188.38 144.781 Z" fill="#ffe600"/>

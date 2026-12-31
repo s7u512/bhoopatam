@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
-"""Build the bhoopatam logo from code.
+"""Build the Bhoopatam logo from code.
 
 A yellow map pin on a red tile, with a sickle cut out of it. The tile, the colours, and the
 sickle's shape come from the WaveMaterial logo, which is our own work.
@@ -59,7 +59,7 @@ SICKLE = sickle(0.54, 126, 104)
 
 
 def build_logo():
-    steps = [{"command": "file.new", "params": {"name": "bhoopatam logo", "width": 256, "height": 256,
+    steps = [{"command": "file.new", "params": {"name": "Bhoopatam logo", "width": 256, "height": 256,
                                                 "units": "Pixels", "backgroundContents": "transparent"}}]
     for name, d, fill in [("Tile", TILE, RED), ("Pin", PIN, YELLOW), ("Sickle", SICKLE, RED)]:
         n = len(steps)  # index of the path.create step, referenced as "$n.id"

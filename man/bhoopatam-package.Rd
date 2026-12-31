@@ -4,9 +4,9 @@
 \name{bhoopatam-package}
 \alias{bhoopatam}
 \alias{bhoopatam-package}
-\title{bhoopatam: Make Map Posters of Any Place}
+\title{Bhoopatam: Make Map Posters of Any Place}
 \description{
-bhoopatam makes print-quality map posters of any place, from OpenStreetMap data.
+Bhoopatam makes print-quality map posters of any place, from OpenStreetMap data.
 The name is Malayalam for "map".
 }
 \details{

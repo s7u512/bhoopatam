@@ -1,6 +1,6 @@
 # Decisions
 
-What is decided for bhoopatam 0.1.0, with a short reason for each. Anything not listed is open:
+What is decided for Bhoopatam 0.1.0, with a short reason for each. Anything not listed is open:
 propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`](../ROADMAP.md).
 
 ## Scope
@@ -57,13 +57,13 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 - **Places are found with Nominatim, by its rules.** Its
   [usage policy](https://operations.osmfoundation.org/policies/nominatim/) asks for at most one
   request a second, answers that are kept, and a way to change to another service without an update.
-  bhoopatam waits between lookups, keeps every answer, and reads the address from
+  Bhoopatam waits between lookups, keeps every answer, and reads the address from
   `options(bhoopatam.nominatim_url = )` or `BHOOPATAM_NOMINATIM_URL`.
 - **We can move everyone to another service.** Nominatim may ask us to stop, and OpenFreeMap could
   close. So the package reads both addresses from `services.json` in this repository, at most once a
   session, and only when it has to go online. If that fails, it uses the last ones it knows. The user's
   own choice always comes first.
-- **bhoopatam does not use overpass-api.de**, the best-known server for this data, and does not
+- **Bhoopatam does not use overpass-api.de**, the best-known server for this data, and does not
   suggest it. Volunteers run it for people who edit OpenStreetMap. The
   [OpenStreetMap wiki](https://wiki.openstreetmap.org/wiki/Overpass_API) strongly discourages apps
   that only use the data, and [its terms](https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/)

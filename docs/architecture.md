@@ -1,6 +1,6 @@
 # Architecture
 
-How bhoopatam fits together.
+How Bhoopatam fits together.
 
 ## The path from place to file
 

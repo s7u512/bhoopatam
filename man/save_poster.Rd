@@ -47,7 +47,7 @@ edited as text.
 \section{Credit}{
 
 Every poster credits OpenMapTiles and OpenStreetMap, as their licences require, and carries a tiny
-bhoopatam logo. OpenStreetMap explains \href{https://osmfoundation.org/wiki/Licence/Attribution_Guidelines}{how its credit works}.
+Bhoopatam logo. OpenStreetMap explains \href{https://osmfoundation.org/wiki/Licence/Attribution_Guidelines}{how its credit works}.
 }
 
 \examples{

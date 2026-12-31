@@ -1,6 +1,6 @@
-# Contributing to bhoopatam
+# Contributing to Bhoopatam
 
-Thanks for your interest. bhoopatam is a small hobby project, so these rules are short.
+Thanks for your interest. Bhoopatam is a small hobby project, so these rules are short.
 [`AGENTS.md`](AGENTS.md) holds the full rules; they apply to people as well as AI agents.
 
 ## Before you start
@@ -11,7 +11,7 @@ Thanks for your interest. bhoopatam is a small hobby project, so these rules are
 
 ## Licence and sign-off
 
-bhoopatam is licensed **GPL-2.0-only WITH Universal-FOSS-exception-1.0**. By contributing, you
+Bhoopatam is licensed **GPL-2.0-only WITH Universal-FOSS-exception-1.0**. By contributing, you
 agree that your contribution is licensed under the same terms.
 
 Every commit must be signed off under the

@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
 
-#' bhoopatam: Make Map Posters of Any Place
+#' Bhoopatam: Make Map Posters of Any Place
 #'
-#' bhoopatam makes print-quality map posters of any place, from OpenStreetMap data.
+#' Bhoopatam makes print-quality map posters of any place, from OpenStreetMap data.
 #' The name is Malayalam for "map".
 #'
 #' The quickest way to a poster is one line:

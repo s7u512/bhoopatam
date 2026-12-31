@@ -26,7 +26,7 @@
       poster(place) + 1
     Condition
       Error:
-      ! Only bhoopatam's own parts can be added to a poster.
+      ! Only Bhoopatam's own parts can be added to a poster.
       i These are the functions that start with `layer_` or `poster_`, and `theme_poster()`.
     Code
       layer_roads(width = 0)
