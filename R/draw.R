@@ -164,7 +164,10 @@ stamp_gap <- 0.008 # between the two
 
 draw_credit <- function(poster) {
   side <- short_side(poster)
-  words <- "\u00a9 OpenMapTiles \u00a9 OpenStreetMap contributors"
+  # For print, OpenStreetMap asks for this address in full, and OpenMapTiles for its own
+  words <- paste(
+    "\u00a9 OpenMapTiles.org \u00a9 OpenStreetMap contributors,", "openstreetmap.org/copyright"
+  )
   credit <- text_outline(words, small_text_font(), 8 * side / 30)
   middle <- (corner_gap + stamp_size / 2) * side
   draw_outline(

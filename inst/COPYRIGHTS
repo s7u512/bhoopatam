@@ -44,7 +44,9 @@ Test data
 ---------
 
 Files: tests/testthat/data/
-(c) OpenMapTiles (c) OpenStreetMap contributors, under the Open Database Licence 1.0.
+The data is (c) OpenStreetMap contributors, under the Open Database Licence 1.0
+(https://opendatacommons.org/licenses/odbl/1-0/). Its layout is (c) OpenMapTiles.org, under the
+Creative Commons Attribution 4.0 licence (https://creativecommons.org/licenses/by/4.0/).
 https://www.openstreetmap.org/copyright
 
 Names of countries

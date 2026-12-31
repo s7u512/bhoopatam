@@ -17,8 +17,9 @@
 #' or less of the map to fit. The page itself is still 30 by 30 cm. If you choose a size, the preview
 #' keeps the shape of the page.
 #'
-#' Every poster credits OpenMapTiles and the OpenStreetMap contributors, as their licences require, and
-#' carries a tiny bhoopatam logo.
+#' @section Credit:
+#' Every poster credits OpenMapTiles and OpenStreetMap, as their licences require, and carries a tiny
+#' bhoopatam logo. OpenStreetMap explains [how its credit works](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines).
 #'
 #' @param place A place from [fetch_place()].
 #' @param width,height The size of the page. 30 by 30 cm if you leave them out.

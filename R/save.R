@@ -19,6 +19,7 @@
 #'   `width` and `height`, or a `paper` size from `"A0"` to `"A6"`.
 #' @inheritParams poster
 #' @returns `path`, invisibly.
+#' @inheritSection poster Credit
 #' @examplesIf interactive()
 #' kochi <- fetch_place("Kochi", "India")
 #' p <- poster(kochi) + layer_sea() + layer_roads() + poster_title()

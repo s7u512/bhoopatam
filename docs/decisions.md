@@ -59,6 +59,9 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   request a second, answers that are kept, and a way to change to another service without an update.
   bhoopatam waits between lookups, keeps every answer, and reads the address from
   `options(bhoopatam.nominatim_url = )` or `BHOOPATAM_NOMINATIM_URL`.
+- **We can move everyone to another service.** Nominatim may ask us to stop, so the package reads the
+  address from `services.json` in this repository, at most once a session, and only when it has to look
+  up a new place. If that fails, it uses the last address it knows.
 - **bhoopatam does not use overpass-api.de**, the best-known server for this data, and does not
   suggest it. Volunteers run it for people who edit OpenStreetMap. The
   [OpenStreetMap wiki](https://wiki.openstreetmap.org/wiki/Overpass_API) strongly discourages apps
@@ -134,8 +137,10 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   also change single colours.
 - **A theme file can be short.** Colours that are left out are worked out from the others, and
   misspelt names stop with a message. Themes made for maptoposter also work.
-- **The OpenStreetMap credit and the logo stamp are always there.** The credit is required by the
-  data's licence. Neither can be turned off.
+- **The credit and the logo stamp are always there.** The credit is required by the licences of the
+  data and its layout. For print, the
+  [OpenStreetMap Foundation](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines) asks for
+  the address openstreetmap.org/copyright in full. Neither can be turned off.
 
 ## Saving
 

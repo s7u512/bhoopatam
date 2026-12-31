@@ -8,12 +8,17 @@ script, and coastal cities are drawn with their sea, harbours, and backwaters.
 > change. The plan is in [`ROADMAP.md`](ROADMAP.md), and what is decided is in
 > [`docs/decisions.md`](docs/decisions.md).
 
-## Finding places
+## Where the map comes from
 
-Places are found by name with OpenStreetMap's [Nominatim](https://nominatim.org) service, which runs on
-donated servers. Please follow its
-[usage policy](https://operations.osmfoundation.org/policies/nominatim/), and do not use bhoopatam to
-look up long lists of places.
+- **The map** comes from [OpenFreeMap](https://openfreemap.org), a free service that runs on donations.
+  It holds [OpenStreetMap](https://www.openstreetmap.org/copyright) data, in the layout of
+  [OpenMapTiles](https://openmaptiles.org).
+- **Places** are found by name with OpenStreetMap's [Nominatim](https://nominatim.org), which runs on
+  donated servers. Please follow its
+  [usage policy](https://operations.osmfoundation.org/policies/nominatim/), and do not use bhoopatam to
+  look up long lists of places.
+
+Every poster carries the credit that these licences require.
 
 ## Getting help
 

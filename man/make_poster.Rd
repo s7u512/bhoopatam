@@ -70,6 +70,12 @@ A poster. Save it with \code{\link[=save_poster]{save_poster()}}.
 \code{make_poster()} is a shortcut for \code{\link[=poster]{poster()}} with the usual parts added: roads, the fade, a title,
 and a subtitle. It returns the same kind of poster, so you can still add to it with \code{+}.
 }
+\section{Credit}{
+
+Every poster credits OpenMapTiles and OpenStreetMap, as their licences require, and carries a tiny
+bhoopatam logo. OpenStreetMap explains \href{https://osmfoundation.org/wiki/Licence/Attribution_Guidelines}{how its credit works}.
+}
+
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 make_poster("Kochi, India", sea = TRUE, water = TRUE)

@@ -44,6 +44,12 @@ or else 30 by 30 cm.
 In SVG and PDF files, text is made of shapes. It looks right on every computer, but cannot be
 edited as text.
 }
+\section{Credit}{
+
+Every poster credits OpenMapTiles and OpenStreetMap, as their licences require, and carries a tiny
+bhoopatam logo. OpenStreetMap explains \href{https://osmfoundation.org/wiki/Licence/Attribution_Guidelines}{how its credit works}.
+}
+
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 kochi <- fetch_place("Kochi", "India")

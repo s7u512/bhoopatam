@@ -25,7 +25,7 @@ Installed separately by R, along with the packages they need. None is copied int
 
 | What | Where | Licence | Source |
 |---|---|---|---|
-| Map tiles of Kochi's harbour, with only the layers we read | `tests/testthat/data/tiles/` | ODbL 1.0, © OpenStreetMap contributors; layout © OpenMapTiles | https://openfreemap.org |
+| Map tiles of Kochi's harbour, with only the layers we read | `tests/testthat/data/tiles/` | Data: ODbL 1.0, © OpenStreetMap contributors. Layout: CC-BY-4.0, © OpenMapTiles.org | https://openfreemap.org |
 
 ## Names of countries
 
@@ -36,8 +36,8 @@ Installed separately by R, along with the packages they need. None is copied int
 ## Maps that are downloaded
 
 The package downloads other map tiles from OpenFreeMap when it is used. They hold OpenStreetMap data
-under the same licence, in the layout of [OpenMapTiles](https://openmaptiles.org), which asks to be
-credited too. That is why every poster must carry both names.
+under the same licence, in the layout of [OpenMapTiles](https://openmaptiles.org), which is
+under CC-BY-4.0 and asks to be credited too. That is why every poster must carry both names.
 
 ## Themes
 

@@ -4,5 +4,6 @@
 the layers that bhoopatam reads. They were made by `data-raw/kochi_tiles.py` in the project's
 repository.
 
-© OpenMapTiles © OpenStreetMap contributors. The data is available under the Open Database Licence
-(ODbL) 1.0: <https://www.openstreetmap.org/copyright>.
+The data is © OpenStreetMap contributors, and available under the Open Database Licence (ODbL) 1.0:
+<https://www.openstreetmap.org/copyright>. Its layout is © OpenMapTiles.org, under CC-BY-4.0:
+<https://openmaptiles.org>.

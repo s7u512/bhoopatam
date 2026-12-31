@@ -24,6 +24,7 @@
 #' @param theme A theme's name or the path of a JSON file, as in [theme_poster()].
 #' @param fade `FALSE` to leave out the fade around the edges.
 #' @returns A poster. Save it with [save_poster()].
+#' @inheritSection poster Credit
 #' @examplesIf interactive()
 #' make_poster("Kochi, India", sea = TRUE, water = TRUE)
 #' make_poster("Kochi, India", sea = TRUE, water = TRUE, language = "ml")
