@@ -3,32 +3,37 @@
 \name{cache_info}
 \alias{cache_info}
 \alias{cache_clear}
-\title{See or empty the cache}
+\title{Manage the map cache}
 \usage{
 cache_info()
 
 cache_clear(place = NULL)
 }
 \arguments{
-\item{place}{The name of a place to remove, as \code{cache_info()} shows it. Parts of the map that
-other places use are kept. If you leave it out, everything is removed, including fonts from Google Fonts.}
+\item{place}{Name of the place to remove, as listed by \code{cache_info()}. Data shared with other
+places is kept. By default, the whole cache is removed, including fonts.}
 }
 \value{
-\code{cache_info()} returns a data frame with one row for each place. \code{cache_clear()} returns
-the number of places it removed, invisibly.
+\code{cache_info()} returns a data frame with one row per place. \code{cache_clear()} invisibly
+returns the number of places removed.
 }
 \description{
-\code{\link[=fetch_place]{fetch_place()}} keeps what it downloads, so each part of the map is only downloaded once. The
-cache holds up to 200 MB of maps. When it is full, the parts you have gone longest without using
-are removed.
+Map data and fonts are cached when they are downloaded. \code{cache_info()} lists the cached places,
+and \code{cache_clear()} removes them.
 }
 \details{
-Clear the cache only if you need to. The map servers are free and shared, and downloading a lot in
-a short time can make them block you for a while.
+The cache holds up to 200 MB of map data. When the limit is reached, the data that has been
+unused for longest is removed.
 
-The map is kept in tiles, each about 2 km wide. Places that are close together share some of them, so
-their sizes can add up to more than the cache holds.
+Map data is stored in tiles about 2 km wide, which nearby places share. The sizes listed can
+therefore add up to more than the size of the cache.
+
+Avoid clearing the cache without need. The map servers are free and shared, and may block users
+temporarily after many downloads.
 }
 \examples{
 cache_info()
+}
+\seealso{
+\code{\link[=fetch_place]{fetch_place()}}
 }

@@ -3,28 +3,28 @@
 \name{theme_poster}
 \alias{theme_poster}
 \alias{list_themes}
-\title{Choose the colours of a poster}
+\title{Set the colours of a poster}
 \usage{
 theme_poster(theme = "bhoopatam_dark", ...)
 
 list_themes()
 }
 \arguments{
-\item{theme}{The name of a theme, as \code{list_themes()} shows it, or the path of a JSON file.}
+\item{theme}{Name of a theme, as listed by \code{list_themes()}, or path to a JSON file.}
 
-\item{...}{Single colours to change, such as \code{sea = "#081428"}. Any name from the list below.}
+\item{...}{Individual colours to change, such as \code{sea = "#081428"}. The names are those used in
+theme files.}
 }
 \value{
 \code{theme_poster()} returns a part to add to a poster with \code{+}. \code{list_themes()} returns a
 data frame.
 }
 \description{
-\code{theme_poster()} sets a poster's colours. \code{list_themes()} shows the themes that come with the
-package.
+\code{theme_poster()} applies a theme. \code{list_themes()} lists the themes included in the package.
 }
-\section{Your own theme}{
+\section{Custom themes}{
 
-A theme is a small JSON file with a colour for each part of the poster:
+A theme is defined in a JSON file with a colour for each part of the poster:
 
 \if{html}{\out{<div class="sourceCode json">}}\preformatted{\{
   "name": "My Theme",
@@ -43,10 +43,9 @@ A theme is a small JSON file with a colour for each part of the poster:
 \}
 }\if{html}{\out{</div>}}
 
-\code{bg} is the paper. Two extra digits make a colour see-through: \code{80} at the end is about half.
-Only \code{bg}, \code{text}, and the road colours are needed, and \code{road_path} can be left out too. If you
-leave out others, they are worked out from the rest. Themes made for
-\href{https://github.com/originalankur/maptoposter}{maptoposter} also work.
+\code{bg} is the background colour. Colours can include an alpha channel, as in \code{"#2FA34A80"}. \code{bg},
+\code{text}, and the road colours are required, except \code{road_path}. Other colours are derived from
+these if not supplied. Themes created for maptoposter are also supported.
 }
 
 \examples{
@@ -56,4 +55,7 @@ kochi <- fetch_place("Kochi", "India")
 poster(kochi) + layer_sea() + layer_roads() + theme_poster("laterite")
 poster(kochi) + layer_sea() + layer_roads() + theme_poster("blueprint", sea = "#081428")
 \dontshow{\}) # examplesIf}
+}
+\seealso{
+\code{\link[=make_poster]{make_poster()}}, which has a \code{theme} argument.
 }

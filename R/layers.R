@@ -1,21 +1,25 @@
 # SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
 
-#' Add the map to a poster
+#' Add map layers to a poster
 #'
-#' Each function adds one layer to a [poster()]. Colours come from the poster's theme.
+#' Each function adds one layer to a poster created with [poster()]. Colours are set by the theme;
+#' see [theme_poster()].
 #'
-#' Where the sea meets inland water, such as at a harbour mouth, one colour fades into the other.
-#' OpenStreetMap counts harbours and backwaters as inland water, so without `layer_water()` they
-#' look like land.
+#' OpenStreetMap classifies harbours and backwaters as inland water. Without `layer_water()`, they
+#' appear as land. Where the sea meets inland water, the two colours are blended.
 #'
-#' @param roads `"driving"` for roads that cars use, or `"all"` to add lanes and footpaths.
-#' @param width How thick the roads are. `2` is twice as thick as usual, and `0.5` is half. Lines
-#'   already get thinner on maps that cover a larger area, and thicker on close-up ones.
-#' @param blend `FALSE` for a hard edge where the sea meets inland water.
-#' @param reach How far the fade comes in from every edge, as a share of the page's shorter side.
-#' @param strength How strong the fade is at the edges, from 0 to 1. The corners are a little
-#'   stronger.
+#' If a map has no data for a layer, a message is displayed and the layer is left empty.
+#'
+#' @param roads `"driving"` for roads open to cars, or `"all"` to include lanes and footpaths.
+#' @param width Relative width of the roads. The default is 1. Roads are also drawn thinner on maps
+#'   that cover a larger area.
+#' @param blend Logical. Should the sea and inland water be blended where they meet?
+#' @param reach Width of the fade at each edge, as a proportion of the shorter side of the page.
+#'   From 0 to 0.5.
+#' @param strength Opacity of the fade at the edges, from 0 to 1. It is slightly higher in the
+#'   corners.
 #' @returns A layer to add to a poster with `+`.
+#' @seealso [poster_title()] and [theme_poster()] for other parts of a poster.
 #' @examplesIf interactive()
 #' kochi <- fetch_place("Kochi", "India")
 #' poster(kochi) + layer_sea() + layer_water() + layer_roads(width = 1.5)

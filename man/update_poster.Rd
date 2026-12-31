@@ -2,7 +2,7 @@
 % Please edit documentation in R/update-poster.R
 \name{update_poster}
 \alias{update_poster}
-\title{Move a poster, or change its page or its place}
+\title{Change the view, page, or place of a poster}
 \usage{
 update_poster(
   poster,
@@ -20,40 +20,37 @@ update_poster(
 )
 }
 \arguments{
-\item{poster}{A poster from \code{\link[=poster]{poster()}} or \code{\link[=make_poster]{make_poster()}}.}
+\item{poster}{A poster created with \code{\link[=poster]{poster()}} or \code{\link[=make_poster]{make_poster()}}.}
 
-\item{...}{A new centre, as a latitude and a longitude in degrees. You can paste them as a map
-website gives them, with or without quotes.}
+\item{...}{New centre, as a latitude and longitude in degrees, or as a single string.}
 
-\item{north, east}{How far to move the map, in metres. Negative numbers move it south and west.}
+\item{north, east}{Distance to move the map, in metres. Negative values move it south or west.}
 
-\item{zoom}{How much closer to look, compared with now. \code{2} is twice as close, and \code{0.5} shows
-twice as much.}
+\item{zoom}{Zoom factor relative to the current view. 2 halves the distance shown, and 0.5
+doubles it.}
 
-\item{distance}{How far the map reaches, in metres, instead of \code{zoom}. From 500 to 25,000 (25 km).}
+\item{distance}{Distance from the centre to the farther edges of the page, in metres. From 500
+to 25,000. Used instead of \code{zoom}.}
 
-\item{place}{Another place, from \code{\link[=fetch_place]{fetch_place()}}.}
+\item{place}{A place created with \code{\link[=fetch_place]{fetch_place()}}.}
 
-\item{width, height, paper}{A new size for the page. Give \code{width} and \code{height}, or a \code{paper} size from
-\code{"A0"} to \code{"A6"}. If you leave them out, the page stays as it is.}
+\item{width, height, paper}{Page size. By default, the page size is not changed. Supply \code{width}
+and \code{height}, or a \code{paper} size from \code{"A0"} to \code{"A6"}.}
 
-\item{units}{The units of \code{width} and \code{height}: \code{"cm"}, \code{"mm"}, or \code{"in"}.}
+\item{units}{Units of \code{width} and \code{height}: \code{"cm"}, \code{"mm"}, or \code{"in"}.}
 
 \item{orientation}{\code{"portrait"} or \code{"landscape"}. Only used with \code{paper}.}
 }
 \value{
-A poster. The original is not changed, so give the result a name to keep it.
+A poster object. \code{poster} is not modified.
 }
 \description{
-\code{update_poster()} keeps the design of a poster, and changes what it shows and on what page. To
-change the design itself, add parts with \code{+}: a new theme, title, or layer replaces the old one.
+\code{update_poster()} returns a copy of a poster with a different view, page size, or place. The
+design is not changed. To change the design, add parts with \code{+}.
 }
 \details{
-To find the right view by trying, \code{\link[=update_frame]{update_frame()}} is quicker.
-
-With \code{place}, the same design is used for another place. A title such as \code{"name"} or \code{"local"}
-follows the new place, and a title you typed yourself stays. The new place shows
-the same layers.
+If \code{place} is supplied, titles and subtitles such as \code{"name"} and \code{"local"} are updated for the
+new place. Custom text is not changed.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
@@ -64,4 +61,7 @@ p <- update_poster(p, 18.9277, 72.8342)
 large <- update_poster(p, paper = "A3")
 kochi <- update_poster(p, place = fetch_place("Kochi", "India"))
 \dontshow{\}) # examplesIf}
+}
+\seealso{
+\code{\link[=update_frame]{update_frame()}} to adjust the view interactively.
 }

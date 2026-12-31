@@ -2,35 +2,34 @@
 
 # The title and the lines under it.
 
-#' Add a title and a subtitle to a poster
+#' Add a title and subtitle to a poster
 #'
-#' `poster_title()` adds the large name. `poster_subtitle()` adds the smaller line under it, and the
-#' place's coordinates.
+#' `poster_title()` adds a title. `poster_subtitle()` adds a smaller line below it, and the
+#' coordinates of the place.
 #'
-#' English titles are set in spaced capitals. Other scripts are left as they are, because capitals
-#' and spaces would break them. Text that is too long for the page is made smaller.
+#' Text in Latin script is set in capitals, with letter spacing in the title. Other scripts are not
+#' changed. Text that is wider than the page is reduced to fit.
 #'
 #' @section Fonts:
-#' Give a font by its name, such as `"Gayathri"`. It is looked for on your computer first, and then
-#' on [Google Fonts](https://fonts.google.com), from where it is downloaded and kept. If it cannot
-#' be found, you get an error, never a different font. If you choose a font that does not have the
-#' letters you need, the matching Noto font is used, and you are told.
+#' Fonts are specified by name, such as `"Gayathri"`. Installed fonts are used first, then [Google
+#' Fonts](https://fonts.google.com). If a font is not found, an error is raised. If the font does
+#' not support the script of the text, the corresponding Noto font is used.
 #'
-#' Text is drawn as shapes, so SVG and PDF files look right on computers without the font.
+#' Text is converted to outlines, so SVG and PDF files do not require the font.
 #'
-#' @param title `"name"` for the place's English name, `"local"` for its name in the language you choose
-#'   with `language`, or any text of your own.
-#' @param subtitle `"country"` or `"name"` for their English names, `"local"` for the country's name in
-#'   the language you choose, or any text of your own. `NULL` leaves it out.
-#' @param language A language code, such as `"ml"` for Malayalam, `"hi"` for Hindi, or `"kn"` for
-#'   Kannada. If you give only this, you get the local name. Wikipedia has a
-#'   [list of codes](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes).
-#' @param font The name of a font. Noto Sans has matching fonts for most scripts, and the right one is
-#'   found for you.
-#' @param size The size of the text in points. If you leave it out, it follows the size of the page.
-#' @param caps `FALSE` to leave English text as you typed it, without spaced capitals.
-#' @param coordinates `FALSE` to leave out the place's coordinates.
+#' @param title `"name"` for the English name of the place, `"local"` for its name in `language`,
+#'   or any other text.
+#' @param subtitle `"country"` or `"name"` for the English name of the country or place, `"local"`
+#'   for the name of the country in `language`, or any other text. `NULL` for no subtitle.
+#' @param language A [language code](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes),
+#'   such as `"ml"` for Malayalam, `"hi"` for Hindi, or `"kn"` for Kannada. If supplied, the title
+#'   or subtitle defaults to `"local"`.
+#' @param font Name of the font.
+#' @param size Font size in points. By default, it depends on the size of the page.
+#' @param caps Logical. Should text in Latin script be set in capitals?
+#' @param coordinates Logical. Should the coordinates be shown?
 #' @returns A part to add to a poster with `+`.
+#' @seealso [make_poster()], which adds both by default.
 #' @examplesIf interactive()
 #' kochi <- fetch_place("Kochi", "India")
 #' poster(kochi) + layer_roads() + poster_title() + poster_subtitle()

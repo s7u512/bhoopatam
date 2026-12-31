@@ -1,23 +1,21 @@
 # SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
 
-#' Move a poster, or change its page or its place
+#' Change the view, page, or place of a poster
 #'
-#' `update_poster()` keeps the design of a poster, and changes what it shows and on what page. To
-#' change the design itself, add parts with `+`: a new theme, title, or layer replaces the old one.
+#' `update_poster()` returns a copy of a poster with a different view, page size, or place. The
+#' design is not changed. To change the design, add parts with `+`.
 #'
-#' To find the right view by trying, [update_frame()] is quicker.
+#' If `place` is supplied, titles and subtitles such as `"name"` and `"local"` are updated for the
+#' new place. Custom text is not changed.
 #'
-#' With `place`, the same design is used for another place. A title such as `"name"` or `"local"`
-#' follows the new place, and a title you typed yourself stays. The new place shows
-#' the same layers.
-#'
-#' @param poster A poster from [poster()] or [make_poster()].
-#' @param place Another place, from [fetch_place()].
+#' @param poster A poster created with [poster()] or [make_poster()].
+#' @param place A place created with [fetch_place()].
 #' @inheritParams update_frame
-#' @param width,height,paper A new size for the page. Give `width` and `height`, or a `paper` size from
-#'   `"A0"` to `"A6"`. If you leave them out, the page stays as it is.
+#' @param width,height,paper Page size. By default, the page size is not changed. Supply `width`
+#'   and `height`, or a `paper` size from `"A0"` to `"A6"`.
 #' @inheritParams poster
-#' @returns A poster. The original is not changed, so give the result a name to keep it.
+#' @returns A poster object. `poster` is not modified.
+#' @seealso [update_frame()] to adjust the view interactively.
 #' @examplesIf interactive()
 #' mumbai <- fetch_place("Mumbai", "India")
 #' p <- make_poster(mumbai, sea = TRUE, theme = "teal_orange")

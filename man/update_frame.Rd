@@ -4,7 +4,7 @@
 \alias{update_frame}
 \alias{last_poster}
 \alias{poster_frame}
-\title{Find the right view}
+\title{Adjust the view of a poster}
 \usage{
 update_frame(..., north = 0, east = 0, zoom = NULL, distance = NULL)
 
@@ -13,39 +13,36 @@ last_poster()
 poster_frame(..., north = 0, east = 0, zoom = NULL, distance = NULL)
 }
 \arguments{
-\item{...}{A new centre, as a latitude and a longitude in degrees. You can paste them as a map
-website gives them, with or without quotes.}
+\item{...}{New centre, as a latitude and longitude in degrees, or as a single string.}
 
-\item{north, east}{How far to move the map, in metres. Negative numbers move it south and west.}
+\item{north, east}{Distance to move the map, in metres. Negative values move it south or west.}
 
-\item{zoom}{How much closer to look, compared with now. \code{2} is twice as close, and \code{0.5} shows
-twice as much.}
+\item{zoom}{Zoom factor relative to the current view. 2 halves the distance shown, and 0.5
+doubles it.}
 
-\item{distance}{How far the map reaches, in metres, instead of \code{zoom}. From 500 to 25,000 (25 km).}
+\item{distance}{Distance from the centre to the farther edges of the page, in metres. From 500
+to 25,000. Used instead of \code{zoom}.}
 }
 \value{
-\code{update_frame()} and \code{last_poster()} return a poster. \code{poster_frame()} returns a part to add
-to a poster with \code{+}.
+\code{update_frame()} and \code{last_poster()} return a poster object. \code{poster_frame()} returns a
+part to add to a poster with \code{+}.
 }
 \description{
-\code{update_frame()} moves or zooms the last poster you saw, and shows it again. Each call goes on from
-the view before it, so you can run the same line again to go further. When you like what you see,
-keep it with \code{last_poster()}.
+\code{update_frame()} moves or zooms the last poster displayed. Repeated calls are cumulative.
+\code{last_poster()} returns the last poster displayed. \code{poster_frame()} moves or zooms a poster when
+added with \code{+}.
 }
 \details{
-The last poster you saw is the last one that was printed, or that \code{update_frame()} returned. Your
-own variables are not changed: after \code{update_frame()}, a poster you called \code{p} still has its old
-view, until you run \code{p <- last_poster()}.
+\code{update_frame()} is intended for interactive use. It does not modify posters assigned to
+variables. To keep the result, assign it with \code{p <- last_poster()}. In scripts, use
+\code{poster_frame()} or \code{\link[=update_poster]{update_poster()}}.
 
-While you build a poster with \code{+}, use \code{poster_frame()} instead. It moves or zooms that poster, and
-has no effect on the last one you saw. A second title replaces the first, but a second
-\code{poster_frame()} moves the map further.
+The last poster displayed is the last one printed or returned by \code{update_frame()}.
 
-The new centre and reach are shown each time. Give them to \code{\link[=fetch_place]{fetch_place()}} to get the same view in
-a script. To change a poster in a script, or its page or place, use \code{\link[=update_poster]{update_poster()}}.
+\code{update_frame()} displays the new centre and distance, which can be supplied to \code{\link[=fetch_place]{fetch_place()}}
+to reproduce the view.
 
-Only the parts of the map that are not there yet are downloaded, so small changes are quick, and
-zooming in downloads nothing.
+Only map data that is not cached is downloaded.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
@@ -53,10 +50,13 @@ mumbai <- fetch_place("Mumbai", "India")
 p <- make_poster(mumbai, sea = TRUE)
 p
 update_frame(north = -4000)
-update_frame(north = -4000) # 8 km south by now
+update_frame(north = -4000) # 8 km south in total
 update_frame(zoom = 1.5)
 p <- last_poster()
 
 p + theme_poster("blueprint") + poster_frame(east = 500)
 \dontshow{\}) # examplesIf}
+}
+\seealso{
+\code{\link[=update_poster]{update_poster()}} to change the page or place.
 }

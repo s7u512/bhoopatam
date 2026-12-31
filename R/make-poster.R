@@ -1,30 +1,30 @@
 # SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
 
-#' Make a poster in one go
+#' Create a poster
 #'
-#' `make_poster()` is a shortcut for [poster()] with the usual parts added: roads, the fade, a title,
-#' and a subtitle. It returns the same kind of poster, so you can still add to it with `+`.
+#' Creates a complete poster of a place, with roads, a title, and a subtitle. The result can be
+#' modified with `+`, in the same way as a poster created with [poster()].
 #'
-#' @param place What to make a poster of: a place's name, such as `"Mumbai, India"`; coordinates, such as
-#'   `"18.9277, 72.8342"`; or both, such as `"18.9277, 72.8342, Mumbai, India"`. All in one text. The map
-#'   is downloaded if you do not have it, and reaches 10 km from the centre. For anything else, such as
-#'   another distance, get the place with [fetch_place()] first and give that instead.
+#' @param place A place name, coordinates, or both, as a single string: `"Mumbai, India"`,
+#'   `"18.9277, 72.8342"`, or `"18.9277, 72.8342, Mumbai, India"`. The map extends 10 km from the
+#'   centre. For other distances, supply a place created with [fetch_place()].
 #' @inheritParams poster
-#' @param sea,water,parks `TRUE` to show the sea, inland water, or parks.
-#' @param roads `"driving"` for roads that cars use, or `"all"` to add lanes and footpaths.
-#' @param road_width How thick the roads are. `1` is the usual width.
-#' @param title The title: `"name"` for the place's English name, `"local"` for its name in `language`, or
-#'   any text of your own. `NULL` leaves it out.
-#' @param font,subtitle_font The names of the fonts, as in [poster_title()].
-#' @param language A language code, such as `"ml"` for Malayalam. The title and the subtitle are then in
-#'   that language, unless you give your own.
-#' @param subtitle The line under the title: `"country"` or `"name"` for their English names, `"local"`
-#'   for the country's name in `language`, or any text of your own. `NULL` leaves it out.
-#' @param coordinates `FALSE` to leave out the place's coordinates.
-#' @param theme A theme's name or the path of a JSON file, as in [theme_poster()].
-#' @param fade `FALSE` to leave out the fade around the edges.
-#' @returns A poster. Save it with [save_poster()].
-#' @inheritSection poster Credit
+#' @param sea,water,parks Logical. Should the sea, inland water, or parks be shown?
+#' @param roads `"driving"` for roads open to cars, or `"all"` to include lanes and footpaths.
+#' @param road_width Relative width of the roads. The default is 1.
+#' @param title `"name"` for the English name of the place, `"local"` for its name in `language`,
+#'   or any other text. `NULL` for no title.
+#' @param language A language code, such as `"ml"` for Malayalam. If supplied, the title and
+#'   subtitle default to `"local"`.
+#' @param font,subtitle_font Names of the fonts. See [poster_title()].
+#' @param subtitle `"country"` or `"name"` for the English name of the country or place, `"local"`
+#'   for the name of the country in `language`, or any other text. `NULL` for no subtitle.
+#' @param coordinates Logical. Should the coordinates be shown?
+#' @param theme Name of a theme, or path to a JSON file. See [theme_poster()].
+#' @param fade Logical. Should the map fade towards the edges?
+#' @returns A poster object. Print it to display a preview, or use [save_poster()] to save it.
+#' @inheritSection poster Attribution
+#' @seealso [poster()] to build a poster from layers, [update_frame()] to adjust the view.
 #' @examplesIf interactive()
 #' make_poster("Kochi, India", sea = TRUE, water = TRUE)
 #' make_poster("Kochi, India", sea = TRUE, water = TRUE, language = "ml")

@@ -2,24 +2,24 @@
 
 #' Save a poster
 #'
-#' Saves a poster as a PNG, SVG, or PDF file, at the size of the page. The ending of the file's
-#' name decides the format. A file that is already there is replaced.
+#' Saves a poster as a PNG, SVG, or PDF file. The format is determined by the file extension.
+#' Existing files are overwritten.
 #'
-#' The page has the size you give here. If you give none, it has the size you chose in [poster()],
-#' or else 30 by 30 cm.
+#' If no page size is supplied, the page size of the poster is used.
 #'
-#' In SVG and PDF files, text is made of shapes. It looks right on every computer, but cannot be
+#' In SVG and PDF files, text is converted to outlines. It does not require the font, and cannot be
 #' edited as text.
 #'
-#' @param poster A poster from [poster()] or [make_poster()].
-#' @param path Where to save it, such as `"kochi.png"`. Give several to save it in several formats.
-#' @param dpi The sharpness of a PNG file, in dots per inch. 300 is right for most prints. It makes
-#'   no difference to SVG and PDF files.
-#' @param width,height,paper The size of the page, if it should not be the one the poster has. Give
-#'   `width` and `height`, or a `paper` size from `"A0"` to `"A6"`.
+#' @param poster A poster created with [poster()] or [make_poster()].
+#' @param path Path of the file, such as `"kochi.png"`. Multiple paths can be supplied to save
+#'   multiple formats.
+#' @param width,height,paper Page size. By default, the page size of the poster. Supply `width` and
+#'   `height`, or a `paper` size from `"A0"` to `"A6"`.
+#' @param dpi Resolution of PNG files, in dots per inch.
 #' @inheritParams poster
 #' @returns `path`, invisibly.
-#' @inheritSection poster Credit
+#' @inheritSection poster Attribution
+#' @seealso [last_poster()] to save the last poster displayed.
 #' @examplesIf interactive()
 #' kochi <- fetch_place("Kochi", "India")
 #' p <- poster(kochi) + layer_sea() + layer_roads() + poster_title()

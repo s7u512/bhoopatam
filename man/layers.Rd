@@ -7,7 +7,7 @@
 \alias{layer_water}
 \alias{layer_parks}
 \alias{layer_fade}
-\title{Add the map to a poster}
+\title{Add map layers to a poster}
 \usage{
 layer_roads(roads = c("driving", "all"), width = 1)
 
@@ -20,32 +20,38 @@ layer_parks()
 layer_fade(reach = 0.25, strength = 0.7)
 }
 \arguments{
-\item{roads}{\code{"driving"} for roads that cars use, or \code{"all"} to add lanes and footpaths.}
+\item{roads}{\code{"driving"} for roads open to cars, or \code{"all"} to include lanes and footpaths.}
 
-\item{width}{How thick the roads are. \code{2} is twice as thick as usual, and \code{0.5} is half. Lines
-already get thinner on maps that cover a larger area, and thicker on close-up ones.}
+\item{width}{Relative width of the roads. The default is 1. Roads are also drawn thinner on maps
+that cover a larger area.}
 
-\item{blend}{\code{FALSE} for a hard edge where the sea meets inland water.}
+\item{blend}{Logical. Should the sea and inland water be blended where they meet?}
 
-\item{reach}{How far the fade comes in from every edge, as a share of the page's shorter side.}
+\item{reach}{Width of the fade at each edge, as a proportion of the shorter side of the page.
+From 0 to 0.5.}
 
-\item{strength}{How strong the fade is at the edges, from 0 to 1. The corners are a little
-stronger.}
+\item{strength}{Opacity of the fade at the edges, from 0 to 1. It is slightly higher in the
+corners.}
 }
 \value{
 A layer to add to a poster with \code{+}.
 }
 \description{
-Each function adds one layer to a \code{\link[=poster]{poster()}}. Colours come from the poster's theme.
+Each function adds one layer to a poster created with \code{\link[=poster]{poster()}}. Colours are set by the theme;
+see \code{\link[=theme_poster]{theme_poster()}}.
 }
 \details{
-Where the sea meets inland water, such as at a harbour mouth, one colour fades into the other.
-OpenStreetMap counts harbours and backwaters as inland water, so without \code{layer_water()} they
-look like land.
+OpenStreetMap classifies harbours and backwaters as inland water. Without \code{layer_water()}, they
+appear as land. Where the sea meets inland water, the two colours are blended.
+
+If a map has no data for a layer, a message is displayed and the layer is left empty.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 kochi <- fetch_place("Kochi", "India")
 poster(kochi) + layer_sea() + layer_water() + layer_roads(width = 1.5)
 \dontshow{\}) # examplesIf}
+}
+\seealso{
+\code{\link[=poster_title]{poster_title()}} and \code{\link[=theme_poster]{theme_poster()}} for other parts of a poster.
 }

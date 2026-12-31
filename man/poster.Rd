@@ -2,7 +2,7 @@
 % Please edit documentation in R/poster.R
 \name{poster}
 \alias{poster}
-\title{Start a poster}
+\title{Create a poster from layers}
 \usage{
 poster(
   place,
@@ -14,40 +14,37 @@ poster(
 )
 }
 \arguments{
-\item{place}{A place from \code{\link[=fetch_place]{fetch_place()}}.}
+\item{place}{A place created with \code{\link[=fetch_place]{fetch_place()}}.}
 
-\item{width, height}{The size of the page. 30 by 30 cm if you leave them out.}
+\item{width, height}{Page size. The default is 30 × 30 cm.}
 
-\item{units}{The units of \code{width} and \code{height}: \code{"cm"}, \code{"mm"}, or \code{"in"}.}
+\item{units}{Units of \code{width} and \code{height}: \code{"cm"}, \code{"mm"}, or \code{"in"}.}
 
-\item{paper}{A paper size instead of \code{width} and \code{height}, from \code{"A0"} to \code{"A6"}.}
+\item{paper}{Paper size, from \code{"A0"} to \code{"A6"}. Used instead of \code{width} and \code{height}.}
 
 \item{orientation}{\code{"portrait"} or \code{"landscape"}. Only used with \code{paper}.}
 }
 \value{
-A poster.
+A poster object. Print it to display a preview, or use \code{\link[=save_poster]{save_poster()}} to save it.
 }
 \description{
-\code{poster()} makes a blank poster of a place. Add layers to it with \code{+}, such as \code{\link[=layer_roads]{layer_roads()}}
-and \code{\link[=layer_sea]{layer_sea()}}, a title with \code{\link[=poster_title]{poster_title()}}, and
-other colours with \code{\link[=theme_poster]{theme_poster()}}. Move it with \code{\link[=update_frame]{update_frame()}},
-and change its page or its place with \code{\link[=update_poster]{update_poster()}}. Save it with \code{\link[=save_poster]{save_poster()}}. Print it to see a preview.
+\code{poster()} creates an empty poster of a place. Layers, text, and a theme are added with \code{+}, as
+in ggplot2.
 }
 \details{
-Layers are always drawn in the same order, whatever order you add them in: parks, inland water,
-sea, roads, the fade, and then the text. Adding a part again replaces the earlier one.
+Layers are drawn in a fixed order, regardless of the order in which they are added: parks,
+inland water, sea, roads, fade, and text. Adding a part again replaces the earlier one.
 
-The longer side of the page always shows the full distance the place was fetched with. The
-shorter side shows less, so nothing is stretched. Lines grow and shrink with the page.
+The longer side of the page shows the full distance of the place, and the shorter side shows
+less. Lines and text scale with the page.
 
-If you do not choose a size, the preview fills its window, as ggplot2's plots do, and shows more
-or less of the map to fit. The page itself is still 30 by 30 cm. If you choose a size, the preview
-keeps the shape of the page.
+If no page size is supplied, the preview fills the graphics window, and the page is 30 × 30 cm
+when saved. Otherwise, the preview has the proportions of the page.
 }
-\section{Credit}{
+\section{Attribution}{
 
-Every poster credits OpenMapTiles and OpenStreetMap, as their licences require, and carries a tiny
-Bhoopatam logo. OpenStreetMap explains \href{https://osmfoundation.org/wiki/Licence/Attribution_Guidelines}{how its credit works}.
+Every poster includes the attribution required for OpenStreetMap and OpenMapTiles data, and the
+Bhoopatam logo. See the \href{https://osmfoundation.org/wiki/Licence/Attribution_Guidelines}{attribution guidelines} of OpenStreetMap.
 }
 
 \examples{
@@ -57,4 +54,9 @@ poster(kochi) + layer_sea() + layer_water() + layer_roads() + layer_fade() +
   poster_title() + poster_subtitle()
 poster(kochi, paper = "A3", orientation = "landscape") + layer_roads()
 \dontshow{\}) # examplesIf}
+}
+\seealso{
+\link{layers}, \code{\link[=poster_title]{poster_title()}}, and \code{\link[=theme_poster]{theme_poster()}} for the parts of a poster,
+\code{\link[=make_poster]{make_poster()}} to create a complete poster, \code{\link[=update_poster]{update_poster()}} to change the view, page, or
+place.
 }

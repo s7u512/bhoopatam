@@ -3,7 +3,7 @@
 \name{poster_title}
 \alias{poster_title}
 \alias{poster_subtitle}
-\title{Add a title and a subtitle to a poster}
+\title{Add a title and subtitle to a poster}
 \usage{
 poster_title(
   title = "name",
@@ -23,44 +23,41 @@ poster_subtitle(
 )
 }
 \arguments{
-\item{title}{\code{"name"} for the place's English name, \code{"local"} for its name in the language you choose
-with \code{language}, or any text of your own.}
+\item{title}{\code{"name"} for the English name of the place, \code{"local"} for its name in \code{language},
+or any other text.}
 
-\item{language}{A language code, such as \code{"ml"} for Malayalam, \code{"hi"} for Hindi, or \code{"kn"} for
-Kannada. If you give only this, you get the local name. Wikipedia has a
-\href{https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes}{list of codes}.}
+\item{language}{A \href{https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes}{language code},
+such as \code{"ml"} for Malayalam, \code{"hi"} for Hindi, or \code{"kn"} for Kannada. If supplied, the title
+or subtitle defaults to \code{"local"}.}
 
-\item{font}{The name of a font. Noto Sans has matching fonts for most scripts, and the right one is
-found for you.}
+\item{font}{Name of the font.}
 
-\item{size}{The size of the text in points. If you leave it out, it follows the size of the page.}
+\item{size}{Font size in points. By default, it depends on the size of the page.}
 
-\item{caps}{\code{FALSE} to leave English text as you typed it, without spaced capitals.}
+\item{caps}{Logical. Should text in Latin script be set in capitals?}
 
-\item{subtitle}{\code{"country"} or \code{"name"} for their English names, \code{"local"} for the country's name in
-the language you choose, or any text of your own. \code{NULL} leaves it out.}
+\item{subtitle}{\code{"country"} or \code{"name"} for the English name of the country or place, \code{"local"}
+for the name of the country in \code{language}, or any other text. \code{NULL} for no subtitle.}
 
-\item{coordinates}{\code{FALSE} to leave out the place's coordinates.}
+\item{coordinates}{Logical. Should the coordinates be shown?}
 }
 \value{
 A part to add to a poster with \code{+}.
 }
 \description{
-\code{poster_title()} adds the large name. \code{poster_subtitle()} adds the smaller line under it, and the
-place's coordinates.
+\code{poster_title()} adds a title. \code{poster_subtitle()} adds a smaller line below it, and the
+coordinates of the place.
 }
 \details{
-English titles are set in spaced capitals. Other scripts are left as they are, because capitals
-and spaces would break them. Text that is too long for the page is made smaller.
+Text in Latin script is set in capitals, with letter spacing in the title. Other scripts are not
+changed. Text that is wider than the page is reduced to fit.
 }
 \section{Fonts}{
 
-Give a font by its name, such as \code{"Gayathri"}. It is looked for on your computer first, and then
-on \href{https://fonts.google.com}{Google Fonts}, from where it is downloaded and kept. If it cannot
-be found, you get an error, never a different font. If you choose a font that does not have the
-letters you need, the matching Noto font is used, and you are told.
+Fonts are specified by name, such as \code{"Gayathri"}. Installed fonts are used first, then \href{https://fonts.google.com}{Google Fonts}. If a font is not found, an error is raised. If the font does
+not support the script of the text, the corresponding Noto font is used.
 
-Text is drawn as shapes, so SVG and PDF files look right on computers without the font.
+Text is converted to outlines, so SVG and PDF files do not require the font.
 }
 
 \examples{
@@ -71,4 +68,7 @@ poster(kochi) + layer_roads() +
   poster_title(language = "ml", font = "Gayathri") +
   poster_subtitle(language = "ml")
 \dontshow{\}) # examplesIf}
+}
+\seealso{
+\code{\link[=make_poster]{make_poster()}}, which adds both by default.
 }

@@ -2,25 +2,23 @@
 
 #' Bhoopatam: Make Map Posters of Any Place
 #'
-#' Bhoopatam makes print-quality map posters of any place, from OpenStreetMap data.
-#' The name is Malayalam for "map".
+#' Bhoopatam creates print-quality map posters of any place from OpenStreetMap data. The package is
+#' heavily inspired by [maptoposter](https://github.com/originalankur/maptoposter) by Ankur Gupta.
 #'
-#' The quickest way to a poster is one line:
+#' [make_poster()] creates a complete poster from the name of a place:
 #'
 #' ```r
 #' make_poster("Kochi, India", sea = TRUE, water = TRUE)
 #' ```
 #'
-#' From there:
+#' Related functions:
 #'
-#' * Move or zoom the map with [update_frame()], and keep the result with [last_poster()].
-#' * Change the colours with [theme_poster()], and the text with [poster_title()].
-#' * Save it with [save_poster()].
+#' * [update_frame()] moves or zooms the last poster displayed, and [last_poster()] returns it.
+#' * [theme_poster()] sets the colours, and [poster_title()] sets the text.
+#' * [save_poster()] saves a poster as PNG, SVG, or PDF.
+#' * [fetch_place()] and [poster()] build a poster from layers.
 #'
-#' For more control, download a place with [fetch_place()], and build its poster piece by piece with
-#' [poster()].
-#'
-#' **This version has not been released and may still change.** The plan is in the project's
+#' This version is under development and has not been released. See the
 #' [roadmap](https://github.com/s7u512/bhoopatam/blob/main/ROADMAP.md).
 #'
 #' @keywords internal

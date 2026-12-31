@@ -1,39 +1,37 @@
 # SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
 
-#' Find the right view
+#' Adjust the view of a poster
 #'
-#' `update_frame()` moves or zooms the last poster you saw, and shows it again. Each call goes on from
-#' the view before it, so you can run the same line again to go further. When you like what you see,
-#' keep it with `last_poster()`.
+#' `update_frame()` moves or zooms the last poster displayed. Repeated calls are cumulative.
+#' `last_poster()` returns the last poster displayed. `poster_frame()` moves or zooms a poster when
+#' added with `+`.
 #'
-#' The last poster you saw is the last one that was printed, or that `update_frame()` returned. Your
-#' own variables are not changed: after `update_frame()`, a poster you called `p` still has its old
-#' view, until you run `p <- last_poster()`.
+#' `update_frame()` is intended for interactive use. It does not modify posters assigned to
+#' variables. To keep the result, assign it with `p <- last_poster()`. In scripts, use
+#' `poster_frame()` or [update_poster()].
 #'
-#' While you build a poster with `+`, use `poster_frame()` instead. It moves or zooms that poster, and
-#' has no effect on the last one you saw. A second title replaces the first, but a second
-#' `poster_frame()` moves the map further.
+#' The last poster displayed is the last one printed or returned by `update_frame()`.
 #'
-#' The new centre and reach are shown each time. Give them to [fetch_place()] to get the same view in
-#' a script. To change a poster in a script, or its page or place, use [update_poster()].
+#' `update_frame()` displays the new centre and distance, which can be supplied to [fetch_place()]
+#' to reproduce the view.
 #'
-#' Only the parts of the map that are not there yet are downloaded, so small changes are quick, and
-#' zooming in downloads nothing.
+#' Only map data that is not cached is downloaded.
 #'
-#' @param ... A new centre, as a latitude and a longitude in degrees. You can paste them as a map
-#'   website gives them, with or without quotes.
-#' @param north,east How far to move the map, in metres. Negative numbers move it south and west.
-#' @param zoom How much closer to look, compared with now. `2` is twice as close, and `0.5` shows
-#'   twice as much.
-#' @param distance How far the map reaches, in metres, instead of `zoom`. From 500 to 25,000 (25 km).
-#' @returns `update_frame()` and `last_poster()` return a poster. `poster_frame()` returns a part to add
-#'   to a poster with `+`.
+#' @param ... New centre, as a latitude and longitude in degrees, or as a single string.
+#' @param north,east Distance to move the map, in metres. Negative values move it south or west.
+#' @param zoom Zoom factor relative to the current view. 2 halves the distance shown, and 0.5
+#'   doubles it.
+#' @param distance Distance from the centre to the farther edges of the page, in metres. From 500
+#'   to 25,000. Used instead of `zoom`.
+#' @returns `update_frame()` and `last_poster()` return a poster object. `poster_frame()` returns a
+#'   part to add to a poster with `+`.
+#' @seealso [update_poster()] to change the page or place.
 #' @examplesIf interactive()
 #' mumbai <- fetch_place("Mumbai", "India")
 #' p <- make_poster(mumbai, sea = TRUE)
 #' p
 #' update_frame(north = -4000)
-#' update_frame(north = -4000) # 8 km south by now
+#' update_frame(north = -4000) # 8 km south in total
 #' update_frame(zoom = 1.5)
 #' p <- last_poster()
 #'

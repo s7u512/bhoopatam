@@ -7,60 +7,59 @@
 fetch_place(..., distance = 10000, lat = NULL, lon = NULL, refresh = FALSE)
 }
 \arguments{
-\item{...}{The place: its name in one or more parts, such as \verb{"Munnar", "India"}; or a latitude
-and a longitude in degrees, optionally followed by its name.}
+\item{...}{The place: a name in one or more parts, or a latitude and longitude in degrees,
+optionally followed by a name.}
 
-\item{distance}{How far the map reaches, in metres, from the centre to the farther edges of the
-page. From 500 to 25,000 (25 km).}
+\item{distance}{Distance from the centre to the farther edges of the page, in metres. From 500
+to 25,000.}
 
-\item{lat, lon}{The centre of the map, in degrees. The same as giving coordinates first.}
+\item{lat, lon}{Centre of the map in degrees. An alternative to supplying coordinates first.}
 
-\item{refresh}{\code{TRUE} to download everything you ask for again, even if you have it.}
+\item{refresh}{Logical. Should cached data be downloaded again?}
 }
 \value{
-A place, ready to be made into a poster. Print it to see what is on its map.
+A place object. Print it to list the layers available.
 }
 \description{
-Finds a place and downloads its map, made from OpenStreetMap data. It can be a city, a village, a
-neighbourhood, or a landmark. What it downloads is kept (see \code{\link[=cache_info]{cache_info()}}), so asking again is
-quick and works offline.
+Looks up a place and downloads its map. The result is used to create posters with
+\code{\link[=make_poster]{make_poster()}} or \code{\link[=poster]{poster()}}. Map data is cached, so later calls are faster and work offline.
 }
 \details{
-There are three ways to say which place you want:
+A place can be a city, a village, a neighbourhood, or a landmark, and can be specified in three
+ways:
 \itemize{
-\item A name, as in \code{fetch_place("Munnar", "India")}. Add as many parts as you need to find the right
-one, as in \code{fetch_place("Fort Kochi", "Kochi", "India")}. If several places match, the first is
-used. Its full address is shown, so you can check it.
-\item Coordinates and a name, as in \code{fetch_place(18.9277, 72.8342, "Mumbai", "India")}. The map is
-centred on the coordinates, and the name is used for the title. You can paste coordinates as a
-map website gives them: latitude first, then longitude.
-\item Only coordinates, as in \code{fetch_place(18.9277, 72.8342)}. The name of the town or city there is
-looked up.
+\item By name: \code{fetch_place("Munnar", "India")}. More parts make the name more precise, as in
+\code{fetch_place("Fort Kochi", "Kochi", "India")}. The first match is used, and its full address
+is displayed.
+\item By coordinates and name: \code{fetch_place(18.9277, 72.8342, "Mumbai", "India")}. The map is
+centred on the coordinates, and the name is used for the title.
+\item By coordinates: \code{fetch_place(18.9277, 72.8342)}. The name of the town or city is looked up.
 }
 
-Everything after the place must be given by its name, such as \code{distance = 5000}.
+All other arguments must be named.
 
-You choose what to show later, when you make the poster: every download has the roads, the sea, inland
-water, and parks. The first download takes a few seconds for most cities, and can take a few minutes
-for the largest maps.
-
-The map comes from \href{https://openfreemap.org}{OpenFreeMap}, which is free and runs on donations. If
-it is busy, \code{fetch_place()} waits and tries again a few times before it gives up. If it refuses
-the connection, it is left alone for 15 minutes, or until you restart R. To use another server
-with the same kind of map (vector tiles in the OpenMapTiles layout), set its address with
-\code{options(bhoopatam.tiles_url = )}, or as \code{BHOOPATAM_TILES_URL} in your \code{.Renviron} file. It can
-include a key.
-
-Places are found by OpenStreetMap's Nominatim service, at most one a second. Please follow its
-\href{https://operations.osmfoundation.org/policies/nominatim/}{usage policy}: it is not for looking up
-long lists of places. To use another Nominatim server, set its address with
-\code{options(bhoopatam.nominatim_url = )}, or as \code{BHOOPATAM_NOMINATIM_URL} in your \code{.Renviron} file.
+The result includes all map layers: roads, the sea, inland water, and parks. The layers to show
+are selected when creating a poster. The first download takes a few seconds for most cities, and
+up to a few minutes for the largest maps.
 }
+\section{Services}{
+
+Map tiles are provided by \href{https://openfreemap.org}{OpenFreeMap}. If the server is busy, the
+request is repeated a few times. If it refuses the connection, no further requests are sent for
+15 minutes or until R is restarted. To use another server, set its address with
+\code{options(bhoopatam.tiles_url = )} or the environment variable \code{BHOOPATAM_TILES_URL}. The server
+must provide vector tiles in the OpenMapTiles schema. The address can include a key.
+
+Places are looked up with Nominatim, at most once per second. Its \href{https://operations.osmfoundation.org/policies/nominatim/}{usage policy} applies, and does not permit
+looking up long lists of places. To use another Nominatim server, set its address with
+\code{options(bhoopatam.nominatim_url = )} or the environment variable \code{BHOOPATAM_NOMINATIM_URL}.
+}
+
 \section{Data}{
 
-The map data is copyright OpenStreetMap contributors, and is available under the
-\href{https://www.openstreetmap.org/copyright}{Open Database Licence}. It is arranged by
-\href{https://openmaptiles.org}{OpenMapTiles}.
+Map data is copyright OpenStreetMap contributors, and is available under the
+\href{https://www.openstreetmap.org/copyright}{Open Database License}. It uses the
+\href{https://openmaptiles.org}{OpenMapTiles} schema.
 }
 
 \examples{
@@ -69,7 +68,11 @@ kochi <- fetch_place("Kochi", "India")
 kochi
 make_poster(kochi, sea = TRUE, water = TRUE)
 
-# Centred on a point you choose, and closer
+# Centred on coordinates, with a shorter distance
 fetch_place(18.9277, 72.8342, "Mumbai", "India", distance = 5000)
 \dontshow{\}) # examplesIf}
+}
+\seealso{
+\code{\link[=make_poster]{make_poster()}} and \code{\link[=poster]{poster()}} to create a poster, \code{\link[=cache_info]{cache_info()}} to manage cached
+data.
 }

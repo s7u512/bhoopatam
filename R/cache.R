@@ -96,22 +96,25 @@ kept_places <- function() {
   all[order(all$last_used, decreasing = TRUE), ]
 }
 
-#' See or empty the cache
+#' Manage the map cache
 #'
-#' [fetch_place()] keeps what it downloads, so each part of the map is only downloaded once. The
-#' cache holds up to 200 MB of maps. When it is full, the parts you have gone longest without using
-#' are removed.
+#' Map data and fonts are cached when they are downloaded. `cache_info()` lists the cached places,
+#' and `cache_clear()` removes them.
 #'
-#' Clear the cache only if you need to. The map servers are free and shared, and downloading a lot in
-#' a short time can make them block you for a while.
+#' The cache holds up to 200 MB of map data. When the limit is reached, the data that has been
+#' unused for longest is removed.
 #'
-#' The map is kept in tiles, each about 2 km wide. Places that are close together share some of them, so
-#' their sizes can add up to more than the cache holds.
+#' Map data is stored in tiles about 2 km wide, which nearby places share. The sizes listed can
+#' therefore add up to more than the size of the cache.
 #'
-#' @param place The name of a place to remove, as `cache_info()` shows it. Parts of the map that
-#'   other places use are kept. If you leave it out, everything is removed, including fonts from Google Fonts.
-#' @returns `cache_info()` returns a data frame with one row for each place. `cache_clear()` returns
-#'   the number of places it removed, invisibly.
+#' Avoid clearing the cache without need. The map servers are free and shared, and may block users
+#' temporarily after many downloads.
+#'
+#' @param place Name of the place to remove, as listed by `cache_info()`. Data shared with other
+#'   places is kept. By default, the whole cache is removed, including fonts.
+#' @returns `cache_info()` returns a data frame with one row per place. `cache_clear()` invisibly
+#'   returns the number of places removed.
+#' @seealso [fetch_place()]
 #' @examples
 #' cache_info()
 #' @export

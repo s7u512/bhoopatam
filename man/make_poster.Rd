@@ -2,7 +2,7 @@
 % Please edit documentation in R/make-poster.R
 \name{make_poster}
 \alias{make_poster}
-\title{Make a poster in one go}
+\title{Create a poster}
 \usage{
 make_poster(
   place,
@@ -27,53 +27,52 @@ make_poster(
 )
 }
 \arguments{
-\item{place}{What to make a poster of: a place's name, such as \code{"Mumbai, India"}; coordinates, such as
-\code{"18.9277, 72.8342"}; or both, such as \code{"18.9277, 72.8342, Mumbai, India"}. All in one text. The map
-is downloaded if you do not have it, and reaches 10 km from the centre. For anything else, such as
-another distance, get the place with \code{\link[=fetch_place]{fetch_place()}} first and give that instead.}
+\item{place}{A place name, coordinates, or both, as a single string: \code{"Mumbai, India"},
+\code{"18.9277, 72.8342"}, or \code{"18.9277, 72.8342, Mumbai, India"}. The map extends 10 km from the
+centre. For other distances, supply a place created with \code{\link[=fetch_place]{fetch_place()}}.}
 
-\item{sea, water, parks}{\code{TRUE} to show the sea, inland water, or parks.}
+\item{sea, water, parks}{Logical. Should the sea, inland water, or parks be shown?}
 
-\item{roads}{\code{"driving"} for roads that cars use, or \code{"all"} to add lanes and footpaths.}
+\item{roads}{\code{"driving"} for roads open to cars, or \code{"all"} to include lanes and footpaths.}
 
-\item{road_width}{How thick the roads are. \code{1} is the usual width.}
+\item{road_width}{Relative width of the roads. The default is 1.}
 
-\item{title}{The title: \code{"name"} for the place's English name, \code{"local"} for its name in \code{language}, or
-any text of your own. \code{NULL} leaves it out.}
+\item{title}{\code{"name"} for the English name of the place, \code{"local"} for its name in \code{language},
+or any other text. \code{NULL} for no title.}
 
-\item{language}{A language code, such as \code{"ml"} for Malayalam. The title and the subtitle are then in
-that language, unless you give your own.}
+\item{language}{A language code, such as \code{"ml"} for Malayalam. If supplied, the title and
+subtitle default to \code{"local"}.}
 
-\item{font, subtitle_font}{The names of the fonts, as in \code{\link[=poster_title]{poster_title()}}.}
+\item{font, subtitle_font}{Names of the fonts. See \code{\link[=poster_title]{poster_title()}}.}
 
-\item{subtitle}{The line under the title: \code{"country"} or \code{"name"} for their English names, \code{"local"}
-for the country's name in \code{language}, or any text of your own. \code{NULL} leaves it out.}
+\item{subtitle}{\code{"country"} or \code{"name"} for the English name of the country or place, \code{"local"}
+for the name of the country in \code{language}, or any other text. \code{NULL} for no subtitle.}
 
-\item{coordinates}{\code{FALSE} to leave out the place's coordinates.}
+\item{coordinates}{Logical. Should the coordinates be shown?}
 
-\item{theme}{A theme's name or the path of a JSON file, as in \code{\link[=theme_poster]{theme_poster()}}.}
+\item{theme}{Name of a theme, or path to a JSON file. See \code{\link[=theme_poster]{theme_poster()}}.}
 
-\item{fade}{\code{FALSE} to leave out the fade around the edges.}
+\item{fade}{Logical. Should the map fade towards the edges?}
 
-\item{width, height}{The size of the page. 30 by 30 cm if you leave them out.}
+\item{width, height}{Page size. The default is 30 × 30 cm.}
 
-\item{units}{The units of \code{width} and \code{height}: \code{"cm"}, \code{"mm"}, or \code{"in"}.}
+\item{units}{Units of \code{width} and \code{height}: \code{"cm"}, \code{"mm"}, or \code{"in"}.}
 
-\item{paper}{A paper size instead of \code{width} and \code{height}, from \code{"A0"} to \code{"A6"}.}
+\item{paper}{Paper size, from \code{"A0"} to \code{"A6"}. Used instead of \code{width} and \code{height}.}
 
 \item{orientation}{\code{"portrait"} or \code{"landscape"}. Only used with \code{paper}.}
 }
 \value{
-A poster. Save it with \code{\link[=save_poster]{save_poster()}}.
+A poster object. Print it to display a preview, or use \code{\link[=save_poster]{save_poster()}} to save it.
 }
 \description{
-\code{make_poster()} is a shortcut for \code{\link[=poster]{poster()}} with the usual parts added: roads, the fade, a title,
-and a subtitle. It returns the same kind of poster, so you can still add to it with \code{+}.
+Creates a complete poster of a place, with roads, a title, and a subtitle. The result can be
+modified with \code{+}, in the same way as a poster created with \code{\link[=poster]{poster()}}.
 }
-\section{Credit}{
+\section{Attribution}{
 
-Every poster credits OpenMapTiles and OpenStreetMap, as their licences require, and carries a tiny
-Bhoopatam logo. OpenStreetMap explains \href{https://osmfoundation.org/wiki/Licence/Attribution_Guidelines}{how its credit works}.
+Every poster includes the attribution required for OpenStreetMap and OpenMapTiles data, and the
+Bhoopatam logo. See the \href{https://osmfoundation.org/wiki/Licence/Attribution_Guidelines}{attribution guidelines} of OpenStreetMap.
 }
 
 \examples{
@@ -87,4 +86,7 @@ make_poster(kochi,
   font = "Gayathri", theme = "laterite", paper = "A3"
 )
 \dontshow{\}) # examplesIf}
+}
+\seealso{
+\code{\link[=poster]{poster()}} to build a poster from layers, \code{\link[=update_frame]{update_frame()}} to adjust the view.
 }

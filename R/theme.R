@@ -1,12 +1,11 @@
 # SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
 
-#' Choose the colours of a poster
+#' Set the colours of a poster
 #'
-#' `theme_poster()` sets a poster's colours. `list_themes()` shows the themes that come with the
-#' package.
+#' `theme_poster()` applies a theme. `list_themes()` lists the themes included in the package.
 #'
-#' @section Your own theme:
-#' A theme is a small JSON file with a colour for each part of the poster:
+#' @section Custom themes:
+#' A theme is defined in a JSON file with a colour for each part of the poster:
 #'
 #' ```json
 #' {
@@ -26,15 +25,16 @@
 #' }
 #' ```
 #'
-#' `bg` is the paper. Two extra digits make a colour see-through: `80` at the end is about half.
-#' Only `bg`, `text`, and the road colours are needed, and `road_path` can be left out too. If you
-#' leave out others, they are worked out from the rest. Themes made for
-#' [maptoposter](https://github.com/originalankur/maptoposter) also work.
+#' `bg` is the background colour. Colours can include an alpha channel, as in `"#2FA34A80"`. `bg`,
+#' `text`, and the road colours are required, except `road_path`. Other colours are derived from
+#' these if not supplied. Themes created for maptoposter are also supported.
 #'
-#' @param theme The name of a theme, as `list_themes()` shows it, or the path of a JSON file.
-#' @param ... Single colours to change, such as `sea = "#081428"`. Any name from the list below.
+#' @param theme Name of a theme, as listed by `list_themes()`, or path to a JSON file.
+#' @param ... Individual colours to change, such as `sea = "#081428"`. The names are those used in
+#'   theme files.
 #' @returns `theme_poster()` returns a part to add to a poster with `+`. `list_themes()` returns a
 #'   data frame.
+#' @seealso [make_poster()], which has a `theme` argument.
 #' @examples
 #' list_themes()
 #' @examplesIf interactive()

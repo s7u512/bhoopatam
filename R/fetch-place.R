@@ -2,56 +2,57 @@
 
 #' Download the map of a place
 #'
-#' Finds a place and downloads its map, made from OpenStreetMap data. It can be a city, a village, a
-#' neighbourhood, or a landmark. What it downloads is kept (see [cache_info()]), so asking again is
-#' quick and works offline.
+#' Looks up a place and downloads its map. The result is used to create posters with
+#' [make_poster()] or [poster()]. Map data is cached, so later calls are faster and work offline.
 #'
-#' There are three ways to say which place you want:
+#' A place can be a city, a village, a neighbourhood, or a landmark, and can be specified in three
+#' ways:
 #'
-#' * A name, as in `fetch_place("Munnar", "India")`. Add as many parts as you need to find the right
-#'   one, as in `fetch_place("Fort Kochi", "Kochi", "India")`. If several places match, the first is
-#'   used. Its full address is shown, so you can check it.
-#' * Coordinates and a name, as in `fetch_place(18.9277, 72.8342, "Mumbai", "India")`. The map is
-#'   centred on the coordinates, and the name is used for the title. You can paste coordinates as a
-#'   map website gives them: latitude first, then longitude.
-#' * Only coordinates, as in `fetch_place(18.9277, 72.8342)`. The name of the town or city there is
-#'   looked up.
+#' * By name: `fetch_place("Munnar", "India")`. More parts make the name more precise, as in
+#'   `fetch_place("Fort Kochi", "Kochi", "India")`. The first match is used, and its full address
+#'   is displayed.
+#' * By coordinates and name: `fetch_place(18.9277, 72.8342, "Mumbai", "India")`. The map is
+#'   centred on the coordinates, and the name is used for the title.
+#' * By coordinates: `fetch_place(18.9277, 72.8342)`. The name of the town or city is looked up.
 #'
-#' Everything after the place must be given by its name, such as `distance = 5000`.
+#' All other arguments must be named.
 #'
-#' You choose what to show later, when you make the poster: every download has the roads, the sea, inland
-#' water, and parks. The first download takes a few seconds for most cities, and can take a few minutes
-#' for the largest maps.
+#' The result includes all map layers: roads, the sea, inland water, and parks. The layers to show
+#' are selected when creating a poster. The first download takes a few seconds for most cities, and
+#' up to a few minutes for the largest maps.
 #'
-#' The map comes from [OpenFreeMap](https://openfreemap.org), which is free and runs on donations. If
-#' it is busy, `fetch_place()` waits and tries again a few times before it gives up. If it refuses
-#' the connection, it is left alone for 15 minutes, or until you restart R. To use another server
-#' with the same kind of map (vector tiles in the OpenMapTiles layout), set its address with
-#' `options(bhoopatam.tiles_url = )`, or as `BHOOPATAM_TILES_URL` in your `.Renviron` file. It can
-#' include a key.
+#' @section Services:
+#' Map tiles are provided by [OpenFreeMap](https://openfreemap.org). If the server is busy, the
+#' request is repeated a few times. If it refuses the connection, no further requests are sent for
+#' 15 minutes or until R is restarted. To use another server, set its address with
+#' `options(bhoopatam.tiles_url = )` or the environment variable `BHOOPATAM_TILES_URL`. The server
+#' must provide vector tiles in the OpenMapTiles schema. The address can include a key.
 #'
-#' Places are found by OpenStreetMap's Nominatim service, at most one a second. Please follow its
-#' [usage policy](https://operations.osmfoundation.org/policies/nominatim/): it is not for looking up
-#' long lists of places. To use another Nominatim server, set its address with
-#' `options(bhoopatam.nominatim_url = )`, or as `BHOOPATAM_NOMINATIM_URL` in your `.Renviron` file.
+#' Places are looked up with Nominatim, at most once per second. Its [usage
+#' policy](https://operations.osmfoundation.org/policies/nominatim/) applies, and does not permit
+#' looking up long lists of places. To use another Nominatim server, set its address with
+#' `options(bhoopatam.nominatim_url = )` or the environment variable `BHOOPATAM_NOMINATIM_URL`.
 #'
-#' @param ... The place: its name in one or more parts, such as `"Munnar", "India"`; or a latitude
-#'   and a longitude in degrees, optionally followed by its name.
-#' @param distance How far the map reaches, in metres, from the centre to the farther edges of the
-#'   page. From 500 to 25,000 (25 km).
-#' @param lat,lon The centre of the map, in degrees. The same as giving coordinates first.
-#' @param refresh `TRUE` to download everything you ask for again, even if you have it.
-#' @returns A place, ready to be made into a poster. Print it to see what is on its map.
 #' @section Data:
-#' The map data is copyright OpenStreetMap contributors, and is available under the
-#' [Open Database Licence](https://www.openstreetmap.org/copyright). It is arranged by
-#' [OpenMapTiles](https://openmaptiles.org).
+#' Map data is copyright OpenStreetMap contributors, and is available under the
+#' [Open Database License](https://www.openstreetmap.org/copyright). It uses the
+#' [OpenMapTiles](https://openmaptiles.org) schema.
+#'
+#' @param ... The place: a name in one or more parts, or a latitude and longitude in degrees,
+#'   optionally followed by a name.
+#' @param distance Distance from the centre to the farther edges of the page, in metres. From 500
+#'   to 25,000.
+#' @param lat,lon Centre of the map in degrees. An alternative to supplying coordinates first.
+#' @param refresh Logical. Should cached data be downloaded again?
+#' @returns A place object. Print it to list the layers available.
+#' @seealso [make_poster()] and [poster()] to create a poster, [cache_info()] to manage cached
+#'   data.
 #' @examplesIf interactive()
 #' kochi <- fetch_place("Kochi", "India")
 #' kochi
 #' make_poster(kochi, sea = TRUE, water = TRUE)
 #'
-#' # Centred on a point you choose, and closer
+#' # Centred on coordinates, with a shorter distance
 #' fetch_place(18.9277, 72.8342, "Mumbai", "India", distance = 5000)
 #' @export
 fetch_place <- function(..., distance = 10000, lat = NULL, lon = NULL, refresh = FALSE) {

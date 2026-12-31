@@ -6,26 +6,24 @@
 \alias{bhoopatam-package}
 \title{Bhoopatam: Make Map Posters of Any Place}
 \description{
-Bhoopatam makes print-quality map posters of any place, from OpenStreetMap data.
-The name is Malayalam for "map".
+Bhoopatam creates print-quality map posters of any place from OpenStreetMap data. The package is
+heavily inspired by \href{https://github.com/originalankur/maptoposter}{maptoposter} by Ankur Gupta.
 }
 \details{
-The quickest way to a poster is one line:
+\code{\link[=make_poster]{make_poster()}} creates a complete poster from the name of a place:
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{make_poster("Kochi, India", sea = TRUE, water = TRUE)
 }\if{html}{\out{</div>}}
 
-From there:
+Related functions:
 \itemize{
-\item Move or zoom the map with \code{\link[=update_frame]{update_frame()}}, and keep the result with \code{\link[=last_poster]{last_poster()}}.
-\item Change the colours with \code{\link[=theme_poster]{theme_poster()}}, and the text with \code{\link[=poster_title]{poster_title()}}.
-\item Save it with \code{\link[=save_poster]{save_poster()}}.
+\item \code{\link[=update_frame]{update_frame()}} moves or zooms the last poster displayed, and \code{\link[=last_poster]{last_poster()}} returns it.
+\item \code{\link[=theme_poster]{theme_poster()}} sets the colours, and \code{\link[=poster_title]{poster_title()}} sets the text.
+\item \code{\link[=save_poster]{save_poster()}} saves a poster as PNG, SVG, or PDF.
+\item \code{\link[=fetch_place]{fetch_place()}} and \code{\link[=poster]{poster()}} build a poster from layers.
 }
 
-For more control, download a place with \code{\link[=fetch_place]{fetch_place()}}, and build its poster piece by piece with
-\code{\link[=poster]{poster()}}.
-
-\strong{This version has not been released and may still change.} The plan is in the project's
+This version is under development and has not been released. See the
 \href{https://github.com/s7u512/bhoopatam/blob/main/ROADMAP.md}{roadmap}.
 }
 \seealso{

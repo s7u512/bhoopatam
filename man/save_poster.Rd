@@ -16,38 +16,37 @@ save_poster(
 )
 }
 \arguments{
-\item{poster}{A poster from \code{\link[=poster]{poster()}} or \code{\link[=make_poster]{make_poster()}}.}
+\item{poster}{A poster created with \code{\link[=poster]{poster()}} or \code{\link[=make_poster]{make_poster()}}.}
 
-\item{path}{Where to save it, such as \code{"kochi.png"}. Give several to save it in several formats.}
+\item{path}{Path of the file, such as \code{"kochi.png"}. Multiple paths can be supplied to save
+multiple formats.}
 
-\item{width, height, paper}{The size of the page, if it should not be the one the poster has. Give
-\code{width} and \code{height}, or a \code{paper} size from \code{"A0"} to \code{"A6"}.}
+\item{width, height, paper}{Page size. By default, the page size of the poster. Supply \code{width} and
+\code{height}, or a \code{paper} size from \code{"A0"} to \code{"A6"}.}
 
-\item{units}{The units of \code{width} and \code{height}: \code{"cm"}, \code{"mm"}, or \code{"in"}.}
+\item{units}{Units of \code{width} and \code{height}: \code{"cm"}, \code{"mm"}, or \code{"in"}.}
 
 \item{orientation}{\code{"portrait"} or \code{"landscape"}. Only used with \code{paper}.}
 
-\item{dpi}{The sharpness of a PNG file, in dots per inch. 300 is right for most prints. It makes
-no difference to SVG and PDF files.}
+\item{dpi}{Resolution of PNG files, in dots per inch.}
 }
 \value{
 \code{path}, invisibly.
 }
 \description{
-Saves a poster as a PNG, SVG, or PDF file, at the size of the page. The ending of the file's
-name decides the format. A file that is already there is replaced.
+Saves a poster as a PNG, SVG, or PDF file. The format is determined by the file extension.
+Existing files are overwritten.
 }
 \details{
-The page has the size you give here. If you give none, it has the size you chose in \code{\link[=poster]{poster()}},
-or else 30 by 30 cm.
+If no page size is supplied, the page size of the poster is used.
 
-In SVG and PDF files, text is made of shapes. It looks right on every computer, but cannot be
+In SVG and PDF files, text is converted to outlines. It does not require the font, and cannot be
 edited as text.
 }
-\section{Credit}{
+\section{Attribution}{
 
-Every poster credits OpenMapTiles and OpenStreetMap, as their licences require, and carries a tiny
-Bhoopatam logo. OpenStreetMap explains \href{https://osmfoundation.org/wiki/Licence/Attribution_Guidelines}{how its credit works}.
+Every poster includes the attribution required for OpenStreetMap and OpenMapTiles data, and the
+Bhoopatam logo. See the \href{https://osmfoundation.org/wiki/Licence/Attribution_Guidelines}{attribution guidelines} of OpenStreetMap.
 }
 
 \examples{
@@ -57,4 +56,7 @@ p <- poster(kochi) + layer_sea() + layer_roads() + poster_title()
 save_poster(p, "kochi.png")
 save_poster(p, c("kochi.pdf", "kochi.svg"), paper = "A3")
 \dontshow{\}) # examplesIf}
+}
+\seealso{
+\code{\link[=last_poster]{last_poster()}} to save the last poster displayed.
 }
