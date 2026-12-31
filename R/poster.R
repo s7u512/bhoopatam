@@ -11,6 +11,10 @@
 #' The longer side of the page always shows the full distance the city was fetched with. The
 #' shorter side shows less, so nothing is stretched. Lines grow and shrink with the page.
 #'
+#' If you do not choose a size, the preview fills its window, as ggplot2's plots do, and shows more
+#' or less of the map to fit. The page itself is still 30 by 30 cm. If you choose a size, the preview
+#' keeps the shape of the page.
+#'
 #' Every poster credits the OpenStreetMap contributors, as the map data's licence requires, and
 #' carries a tiny bhoopatam logo.
 #'
@@ -43,6 +47,7 @@ poster <- function(city, width = NULL, height = NULL, units = c("cm", "mm", "in"
   structure(
     list(
       city = city, width = size[[1]], height = size[[2]],
+      size_chosen = !is.null(paper) || !is.null(width) || !is.null(height),
       layers = list(), theme = read_theme("bhoopatam_light"), download = download
     ),
     class = "bhoopatam_poster"
@@ -93,13 +98,34 @@ add_part <- function(part, poster) UseMethod("add_part")
 
 #' @export
 print.bhoopatam_poster <- function(x, ...) {
-  # Drawn at its true size first, then shown as a picture, so the preview has the right line widths
-  long <- max(x$width, x$height) / 2.54
-  dpi <- min(150, 1600 / long)
-  picture <- capture_poster(x, dpi)
   grid::grid.newpage()
-  grid::grid.raster(picture, interpolate = TRUE)
+  grid::grid.draw(grid::gTree(poster = x, drawn = new.env(), cl = "bhoopatam_preview"))
   invisible(x)
+}
+
+# grid calls this each time the preview is drawn, including when its window changes size
+#' @importFrom grid makeContent
+#' @export
+makeContent.bhoopatam_preview <- function(x) {
+  window <- c(
+    grid::convertWidth(grid::unit(1, "npc"), "cm", valueOnly = TRUE),
+    grid::convertHeight(grid::unit(1, "npc"), "cm", valueOnly = TRUE)
+  )
+  if (any(window < 1)) return(x) # nothing can be seen in a window this small
+  key <- paste(round(window, 2), collapse = "x")
+  if (is.null(x$drawn[[key]])) x$drawn[[key]] <- preview_picture(x$poster, window)
+  grid::setChildren(x, grid::gList(grid::rasterGrob(x$drawn[[key]], interpolate = TRUE)))
+}
+
+# A page of the default size takes the shape of the window, as ggplot2's plots do. A page whose size
+# was chosen keeps its shape. It is drawn at its true size and then shrunk, so its lines look as
+# they will on paper.
+preview_picture <- function(poster, window) {
+  if (!poster$size_chosen) {
+    poster$width <- window[1]
+    poster$height <- window[2]
+  }
+  capture_poster(poster, dpi = min(200, 1800 / (max(poster$width, poster$height) / 2.54)))
 }
 
 capture_poster <- function(poster, dpi) {

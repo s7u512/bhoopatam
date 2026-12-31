@@ -42,6 +42,10 @@ sea, roads, the fade, and then the text. Adding a part again replaces the earlie
 The longer side of the page always shows the full distance the city was fetched with. The
 shorter side shows less, so nothing is stretched. Lines grow and shrink with the page.
 
+If you do not choose a size, the preview fills its window, as ggplot2's plots do, and shows more
+or less of the map to fit. The page itself is still 30 by 30 cm. If you choose a size, the preview
+keeps the shape of the page.
+
 Every poster credits the OpenStreetMap contributors, as the map data's licence requires, and
 carries a tiny bhoopatam logo.
 }

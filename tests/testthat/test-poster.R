@@ -131,3 +131,42 @@ test_that("page sizes can be given in other units", {
   expect_equal(c(in_mm$width, in_mm$height), c(20, 30))
   expect_equal(poster(city, width = 10, units = "in")$height, 30)
 })
+
+# Prints a poster in a window, and returns the colours in it. If the window is `resized`, the plot is
+# replayed at the new size, as RStudio does.
+preview <- function(poster, size, resized = NULL) {
+  window <- function(size, draw) {
+    capture <- ragg::agg_capture(size[1], size[2], units = "px", background = "transparent")
+    device <- grDevices::dev.cur()
+    on.exit(grDevices::dev.off(device))
+    grDevices::dev.control("enable")
+    recorded <- draw()
+    list(colours = capture(native = FALSE), recorded = recorded)
+  }
+  first <- window(size, function() {
+    suppressMessages(print(poster))
+    grDevices::recordPlot()
+  })
+  if (is.null(resized)) return(first$colours)
+  window(resized, function() grDevices::replayPlot(first$recorded))$colours
+}
+
+painted <- function(colours) grDevices::col2rgb(colours, alpha = TRUE)["alpha", ] > 0
+
+test_that("the preview fills its window, also after the window is resized", {
+  p <- poster(tiny_city()) + layer_sea()
+  for (shape in list(preview(p, c(600, 300)), preview(p, c(600, 300), resized = c(300, 500)))) {
+    expect_true(all(painted(shape[c(1, nrow(shape)), ])))
+    expect_true(all(painted(shape[, c(1, ncol(shape))])))
+    # Still a map of the same place: the sea is on the left, and the land on the right
+    middle <- shape[round(nrow(shape) * 0.4), ]
+    expect_equal(c(grDevices::col2rgb(middle[5])), c(grDevices::col2rgb(theme$sea)))
+    expect_equal(c(grDevices::col2rgb(middle[length(middle) - 5])), c(grDevices::col2rgb(theme$bg)))
+  }
+})
+
+test_that("a page whose size was chosen keeps its shape, with nothing painted around it", {
+  p <- poster(tiny_city(), width = 20, height = 20) + layer_sea()
+  window <- preview(p, c(600, 300))
+  expect_equal(range(which(painted(window[150, ]))), c(151, 450), tolerance = 0.01)
+})

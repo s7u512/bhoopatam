@@ -59,6 +59,8 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 
 - **30 × 30 cm by default.** `paper = "A3"` and `orientation = "landscape"` also work. Units are
   SI by default.
+- **The preview fills its window**, as ggplot2's plots do, and shows more or less of the map to fit. If
+  a page size was chosen, the preview keeps that shape instead.
 - **Lines and text scale with the page's shorter side**, so a small and a large print look alike.
 - **Text is drawn as shapes in every format**, so SVG and PDF files look right without the fonts.
 
