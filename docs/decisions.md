@@ -141,7 +141,7 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 - **The credit and the logo stamp are always there.** The credit is required by the licences of the
   data and its layout. For print, the
   [OpenStreetMap Foundation](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines) asks for
-  the address openstreetmap.org/copyright in full. Neither can be turned off.
+  the address openstreetmap.org/copyright in full. It is on two lines, beside the stamp. Neither can be turned off.
 
 ## Saving
 

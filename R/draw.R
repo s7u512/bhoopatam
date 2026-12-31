@@ -162,21 +162,27 @@ corner_gap <- 0.02
 stamp_size <- 0.024
 stamp_gap <- 0.008 # between the two
 
+# Two lines, which together are as high as the stamp
 draw_credit <- function(poster) {
   side <- short_side(poster)
   # For print, OpenStreetMap asks for this address in full, and OpenMapTiles for its own
-  words <- paste(
-    "\u00a9 OpenMapTiles.org \u00a9 OpenStreetMap contributors,", "openstreetmap.org/copyright"
+  words <- c(
+    "\u00a9 OpenMapTiles.org \u00a9 OpenStreetMap contributors", "openstreetmap.org/copyright"
   )
-  credit <- text_outline(words, small_text_font(), 8 * side / 30)
-  middle <- (corner_gap + stamp_size / 2) * side
-  draw_outline(
-    credit,
-    x = poster$width - (corner_gap + stamp_size + stamp_gap) * side,
-    y = middle - max(credit$y) * cm_per_point / 2,
-    readable_ink(poster$theme),
-    alpha = small_text_strength, at = 1, halo = text_halo(poster)
+  lines <- lapply(words, text_outline, font = small_text_font(), size = 8 * side / 30)
+  bottom <- corner_gap * side
+  heights <- c(
+    # The top of the letters is just under the top of the stamp, and their tails end at its bottom
+    bottom + stamp_size * side - max(lines[[1]]$y) * cm_per_point,
+    bottom - min(lines[[2]]$y) * cm_per_point
   )
+  for (i in 1:2) {
+    draw_outline(
+      lines[[i]],
+      x = poster$width - (corner_gap + stamp_size + stamp_gap) * side, y = heights[i],
+      readable_ink(poster$theme), alpha = small_text_strength, at = 1, halo = text_halo(poster)
+    )
+  }
 }
 
 # The logo in one colour: a solid square, with a pin cut out of it, and a solid sickle in the pin
