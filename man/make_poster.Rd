@@ -39,12 +39,18 @@ another distance, get the place with \code{\link[=fetch_place]{fetch_place()}} f
 
 \item{road_width}{How thick the roads are. \code{1} is the usual width.}
 
-\item{title, font}{The title, as in \code{\link[=poster_title]{poster_title()}}. \code{NULL} leaves it out.}
+\item{title}{The title: \code{"name"} for the place's English name, \code{"local"} for its name in \code{language}, or
+any text of your own. \code{NULL} leaves it out.}
 
 \item{language}{A language code, such as \code{"ml"} for Malayalam. The title and the subtitle are then in
 that language, unless you give your own.}
 
-\item{subtitle, subtitle_font, coordinates}{The lines under it, as in \code{\link[=poster_subtitle]{poster_subtitle()}}.}
+\item{font, subtitle_font}{The names of the fonts, as in \code{\link[=poster_title]{poster_title()}}.}
+
+\item{subtitle}{The line under the title: \code{"country"} or \code{"name"} for their English names, \code{"local"}
+for the country's name in \code{language}, or any text of your own. \code{NULL} leaves it out.}
+
+\item{coordinates}{\code{FALSE} to leave out the place's coordinates.}
 
 \item{theme}{A theme's name or the path of a JSON file, as in \code{\link[=theme_poster]{theme_poster()}}.}
 
@@ -58,8 +64,8 @@ that language, unless you give your own.}
 
 \item{orientation}{\code{"portrait"} or \code{"landscape"}. Only used with \code{paper}.}
 
-\item{download}{\code{TRUE} to download a layer without asking, if you add one that the place does
-not have yet.}
+\item{download}{\code{TRUE} to download without asking, if you add a layer and the place's map is no longer
+kept. You will rarely need it, because a place comes with all its layers.}
 }
 \value{
 A poster. Save it with \code{\link[=save_poster]{save_poster()}}.

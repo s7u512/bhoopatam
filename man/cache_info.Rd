@@ -10,8 +10,8 @@ cache_info()
 cache_clear(place = NULL)
 }
 \arguments{
-\item{place}{The name of a place to remove, as \code{cache_info()} shows it. Tiles that other places
-use are kept. If you leave it out, everything is removed, including fonts from Google Fonts.}
+\item{place}{The name of a place to remove, as \code{cache_info()} shows it. Parts of the map that
+other places use are kept. If you leave it out, everything is removed, including fonts from Google Fonts.}
 }
 \value{
 \code{cache_info()} returns a data frame with one row for each place. \code{cache_clear()} returns

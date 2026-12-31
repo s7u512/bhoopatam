@@ -15,6 +15,8 @@
 #' @param path Where to save it, such as `"kochi.png"`. Give several to save it in several formats.
 #' @param dpi The sharpness of a PNG file, in dots per inch. 300 is right for most prints. It makes
 #'   no difference to SVG and PDF files.
+#' @param width,height,paper The size of the page, if it should not be the one the poster has. Give
+#'   `width` and `height`, or a `paper` size from `"A0"` to `"A6"`.
 #' @inheritParams poster
 #' @returns `path`, invisibly.
 #' @examplesIf interactive()

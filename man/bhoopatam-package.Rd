@@ -10,8 +10,20 @@ bhoopatam makes print-quality map posters of any place, from OpenStreetMap data.
 The name is Malayalam for "map".
 }
 \details{
-Start with \code{\link[=fetch_place]{fetch_place()}}, which downloads the map of a place. Then make a poster of it in one go
-with \code{\link[=make_poster]{make_poster()}}, or piece by piece with \code{\link[=poster]{poster()}}, and save it with \code{\link[=save_poster]{save_poster()}}.
+The quickest way to a poster is one line:
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{make_poster("Kochi, India", sea = TRUE, water = TRUE)
+}\if{html}{\out{</div>}}
+
+From there:
+\itemize{
+\item Move or zoom the map with \code{\link[=update_frame]{update_frame()}}, and keep the result with \code{\link[=last_poster]{last_poster()}}.
+\item Change the colours with \code{\link[=theme_poster]{theme_poster()}}, and the text with \code{\link[=poster_title]{poster_title()}}.
+\item Save it with \code{\link[=save_poster]{save_poster()}}.
+}
+
+For more control, download a place with \code{\link[=fetch_place]{fetch_place()}}, and build its poster piece by piece with
+\code{\link[=poster]{poster()}}.
 
 \strong{This version has not been released and may still change.} The plan is in the project's
 \href{https://github.com/s7u512/bhoopatam/blob/main/ROADMAP.md}{roadmap}.

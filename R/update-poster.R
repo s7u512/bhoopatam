@@ -8,12 +8,14 @@
 #' To find the right view by trying, [update_frame()] is quicker.
 #'
 #' With `place`, the same design is used for another place. A title such as `"name"` or `"local"`
-#' follows the new place, and a title you typed yourself stays. If the new place does not have a
-#' layer that the poster shows, you are asked whether to download it, as in [layers].
+#' follows the new place, and a title you typed yourself stays. The new place gets the
+#' same layers.
 #'
 #' @param poster A poster from [poster()] or [make_poster()].
 #' @param place Another place, from [fetch_place()].
 #' @inheritParams update_frame
+#' @param width,height,paper A new size for the page. Give `width` and `height`, or a `paper` size from
+#'   `"A0"` to `"A6"`. If you leave them out, the page stays as it is.
 #' @inheritParams poster
 #' @returns A poster. The original is not changed, so give the result a name to keep it.
 #' @examplesIf interactive()

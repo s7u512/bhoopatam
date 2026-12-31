@@ -43,8 +43,9 @@ Where the sea meets inland water, such as at a harbour mouth, one colour fades i
 OpenStreetMap counts harbours and backwaters as inland water, so without \code{layer_water()} they
 look like land.
 
-If the place does not have a layer yet, you are asked whether to download it. In a script, it
-stops and shows what to change.
+A place comes with all its layers, so you can add any of them. Only if its map is no longer kept,
+such as after \code{\link[=cache_clear]{cache_clear()}}, are you asked whether to download it again. In a script, it stops and
+shows what to change.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}

@@ -107,8 +107,8 @@ kept_places <- function() {
 #' The map is kept in tiles, each about 2 km wide. Places that are close together share some of them, so
 #' their sizes can add up to more than the cache holds.
 #'
-#' @param place The name of a place to remove, as `cache_info()` shows it. Tiles that other places
-#'   use are kept. If you leave it out, everything is removed, including fonts from Google Fonts.
+#' @param place The name of a place to remove, as `cache_info()` shows it. Parts of the map that
+#'   other places use are kept. If you leave it out, everything is removed, including fonts from Google Fonts.
 #' @returns `cache_info()` returns a data frame with one row for each place. `cache_clear()` returns
 #'   the number of places it removed, invisibly.
 #' @examples

@@ -27,9 +27,11 @@ poster_subtitle(
 with \code{language}, or any text of your own.}
 
 \item{language}{A language code, such as \code{"ml"} for Malayalam, \code{"hi"} for Hindi, or \code{"kn"} for
-Kannada. If you give only this, you get the local name.}
+Kannada. If you give only this, you get the local name. Wikipedia has a
+\href{https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes}{list of codes}.}
 
-\item{font}{The name of a font.}
+\item{font}{The name of a font. Noto Sans has matching fonts for most scripts, and the right one is
+found for you.}
 
 \item{size}{The size of the text in points. If you leave it out, it follows the size of the page.}
 

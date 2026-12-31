@@ -13,10 +13,14 @@
 #' @param sea,water,parks `TRUE` to show the sea, inland water, or parks.
 #' @param roads `"driving"` or `"all"`. If you leave it out, every road that was fetched is drawn.
 #' @param road_width How thick the roads are. `1` is the usual width.
-#' @param title,font The title, as in [poster_title()]. `NULL` leaves it out.
+#' @param title The title: `"name"` for the place's English name, `"local"` for its name in `language`, or
+#'   any text of your own. `NULL` leaves it out.
+#' @param font,subtitle_font The names of the fonts, as in [poster_title()].
 #' @param language A language code, such as `"ml"` for Malayalam. The title and the subtitle are then in
 #'   that language, unless you give your own.
-#' @param subtitle,subtitle_font,coordinates The lines under it, as in [poster_subtitle()].
+#' @param subtitle The line under the title: `"country"` or `"name"` for their English names, `"local"`
+#'   for the country's name in `language`, or any text of your own. `NULL` leaves it out.
+#' @param coordinates `FALSE` to leave out the place's coordinates.
 #' @param theme A theme's name or the path of a JSON file, as in [theme_poster()].
 #' @param fade `FALSE` to leave out the fade around the edges.
 #' @returns A poster. Save it with [save_poster()].

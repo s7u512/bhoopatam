@@ -8,8 +8,9 @@
 #' OpenStreetMap counts harbours and backwaters as inland water, so without `layer_water()` they
 #' look like land.
 #'
-#' If the place does not have a layer yet, you are asked whether to download it. In a script, it
-#' stops and shows what to change.
+#' A place comes with all its layers, so you can add any of them. Only if its map is no longer kept,
+#' such as after [cache_clear()], are you asked whether to download it again. In a script, it stops and
+#' shows what to change.
 #'
 #' @param roads `"driving"` or `"all"`. If you leave it out, every road that was fetched is drawn.
 #' @param width How thick the roads are. `2` is twice as thick as usual, and `0.5` is half. Lines

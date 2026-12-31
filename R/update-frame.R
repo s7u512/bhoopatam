@@ -25,7 +25,7 @@
 #' @param north,east How far to move the map, in metres. Negative numbers move it south and west.
 #' @param zoom How much closer to look, compared with now. `2` is twice as close, and `0.5` shows
 #'   twice as much.
-#' @param distance How far the map reaches, in metres, instead of `zoom`.
+#' @param distance How far the map reaches, in metres, instead of `zoom`. From 500 to 25,000 (25 km).
 #' @returns `update_frame()` and `last_poster()` return a poster. `poster_frame()` returns a part to add
 #'   to a poster with `+`.
 #' @examplesIf interactive()

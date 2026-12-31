@@ -30,15 +30,14 @@ website gives them, with or without quotes.}
 \item{zoom}{How much closer to look, compared with now. \code{2} is twice as close, and \code{0.5} shows
 twice as much.}
 
-\item{distance}{How far the map reaches, in metres, instead of \code{zoom}.}
+\item{distance}{How far the map reaches, in metres, instead of \code{zoom}. From 500 to 25,000 (25 km).}
 
 \item{place}{Another place, from \code{\link[=fetch_place]{fetch_place()}}.}
 
-\item{width, height}{The size of the page. 30 by 30 cm if you leave them out.}
+\item{width, height, paper}{A new size for the page. Give \code{width} and \code{height}, or a \code{paper} size from
+\code{"A0"} to \code{"A6"}. If you leave them out, the page stays as it is.}
 
 \item{units}{The units of \code{width} and \code{height}: \code{"cm"}, \code{"mm"}, or \code{"in"}.}
-
-\item{paper}{A paper size instead of \code{width} and \code{height}, from \code{"A0"} to \code{"A6"}.}
 
 \item{orientation}{\code{"portrait"} or \code{"landscape"}. Only used with \code{paper}.}
 }
@@ -53,8 +52,8 @@ change the design itself, add parts with \code{+}: a new theme, title, or layer 
 To find the right view by trying, \code{\link[=update_frame]{update_frame()}} is quicker.
 
 With \code{place}, the same design is used for another place. A title such as \code{"name"} or \code{"local"}
-follows the new place, and a title you typed yourself stays. If the new place does not have a
-layer that the poster shows, you are asked whether to download it, as in \link{layers}.
+follows the new place, and a title you typed yourself stays. The new place gets the
+same layers.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}

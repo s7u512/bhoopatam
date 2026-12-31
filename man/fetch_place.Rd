@@ -21,7 +21,7 @@ fetch_place(
 and a longitude in degrees, optionally followed by its name.}
 
 \item{distance}{How far the map reaches, in metres, from the centre to the farther edges of the
-page. At most 25,000 (25 km).}
+page. From 500 to 25,000 (25 km).}
 
 \item{roads}{\code{"driving"} for roads that cars use, or \code{"all"} to add lanes and footpaths.}
 
@@ -55,6 +55,10 @@ looked up.
 
 Everything after the place must be given by its name, such as \code{distance = 5000}.
 
+One download brings every layer, so you can also leave out the sea, inland water, and parks here,
+and add them to the poster later. The first download takes a few seconds for most cities, and can
+take a few minutes for the largest maps.
+
 The map comes from \href{https://openfreemap.org}{OpenFreeMap}, which is free and runs on donations. If
 it is busy, \code{fetch_place()} waits and tries again a few times before it gives up. If it refuses
 the connection, it is left alone for 15 minutes, or until you restart R. To use another server
@@ -78,6 +82,9 @@ The map data is copyright OpenStreetMap contributors, and is available under the
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)
 kochi
+make_poster(kochi, sea = TRUE, water = TRUE)
+
+# Centred on a point you choose, and closer
 fetch_place(18.9277, 72.8342, "Mumbai", "India", distance = 5000)
 \dontshow{\}) # examplesIf}
 }

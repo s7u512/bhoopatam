@@ -21,7 +21,7 @@ website gives them, with or without quotes.}
 \item{zoom}{How much closer to look, compared with now. \code{2} is twice as close, and \code{0.5} shows
 twice as much.}
 
-\item{distance}{How far the map reaches, in metres, instead of \code{zoom}.}
+\item{distance}{How far the map reaches, in metres, instead of \code{zoom}. From 500 to 25,000 (25 km).}
 }
 \value{
 \code{update_frame()} and \code{last_poster()} return a poster. \code{poster_frame()} returns a part to add

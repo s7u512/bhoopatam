@@ -4,8 +4,8 @@
 #'
 #' `poster()` makes a blank poster of a place. Add layers to it with `+`, such as [layer_roads()]
 #' and [layer_sea()], a title with [poster_title()], and
-#' other colours with [theme_poster()]. Move it, or change its page, with
-#' [update_poster()]. Save it with [save_poster()]. Print it to see a preview.
+#' other colours with [theme_poster()]. Move it with [update_frame()],
+#' and change its page or its place with [update_poster()]. Save it with [save_poster()]. Print it to see a preview.
 #'
 #' Layers are always drawn in the same order, whatever order you add them in: parks, inland water,
 #' sea, roads, the fade, and then the text. Adding a part again replaces the earlier one.
@@ -25,8 +25,8 @@
 #' @param units The units of `width` and `height`: `"cm"`, `"mm"`, or `"in"`.
 #' @param paper A paper size instead of `width` and `height`, from `"A0"` to `"A6"`.
 #' @param orientation `"portrait"` or `"landscape"`. Only used with `paper`.
-#' @param download `TRUE` to download a layer without asking, if you add one that the place does
-#'   not have yet.
+#' @param download `TRUE` to download without asking, if you add a layer and the place's map is no longer
+#'   kept. You will rarely need it, because a place comes with all its layers.
 #' @returns A poster.
 #' @examplesIf interactive()
 #' kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)

@@ -23,8 +23,10 @@
 #' @param subtitle `"country"` or `"name"` for their English names, `"local"` for the country's name in
 #'   the language you choose, or any text of your own. `NULL` leaves it out.
 #' @param language A language code, such as `"ml"` for Malayalam, `"hi"` for Hindi, or `"kn"` for
-#'   Kannada. If you give only this, you get the local name.
-#' @param font The name of a font.
+#'   Kannada. If you give only this, you get the local name. Wikipedia has a
+#'   [list of codes](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes).
+#' @param font The name of a font. Noto Sans has matching fonts for most scripts, and the right one is
+#'   found for you.
 #' @param size The size of the text in points. If you leave it out, it follows the size of the page.
 #' @param caps `FALSE` to leave English text as you typed it, without spaced capitals.
 #' @param coordinates `FALSE` to leave out the place's coordinates.

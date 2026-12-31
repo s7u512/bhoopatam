@@ -20,11 +20,10 @@ save_poster(
 
 \item{path}{Where to save it, such as \code{"kochi.png"}. Give several to save it in several formats.}
 
-\item{width, height}{The size of the page. 30 by 30 cm if you leave them out.}
+\item{width, height, paper}{The size of the page, if it should not be the one the poster has. Give
+\code{width} and \code{height}, or a \code{paper} size from \code{"A0"} to \code{"A6"}.}
 
 \item{units}{The units of \code{width} and \code{height}: \code{"cm"}, \code{"mm"}, or \code{"in"}.}
-
-\item{paper}{A paper size instead of \code{width} and \code{height}, from \code{"A0"} to \code{"A6"}.}
 
 \item{orientation}{\code{"portrait"} or \code{"landscape"}. Only used with \code{paper}.}
 
