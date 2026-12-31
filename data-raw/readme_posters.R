@@ -27,6 +27,8 @@ cities <- list(
 
 figure <- function(name) file.path("man", "figures", name)
 magick <- function(...) system2("magick", c(...))
+# The white lines are only wanted between the posters, and not around them
+trim_edge <- c("-shave", "4x4", "+repage")
 
 draw_city <- function(place, language, theme) {
   poster <- suppressWarnings(make_poster(
@@ -55,7 +57,7 @@ if ("cities" %in% wanted) {
   # system2() uses a shell, so brackets need a backslash
   magick(
     "\\(", files[1], "-resize", "808x808", "-bordercolor", "white", "-border", "4", "\\)",
-    "\\(", grid, "\\)", "+append", "-quality", "88", "-strip", figure("cities.jpg")
+    "\\(", grid, "\\)", "+append", trim_edge, "-quality", "88", "-strip", figure("cities.jpg")
   )
 }
 
@@ -78,8 +80,7 @@ if ("themes" %in% wanted) {
     save_poster(poster, file, dpi = 100)
     file
   }, "")
-  magick(
-    "montage", sheets, "-tile", "4x3", "-geometry", "300x300+4+4", "-background", "white",
-    "-quality", "88", "-strip", figure("themes.jpg")
-  )
+  grid <- tempfile(fileext = ".png")
+  magick("montage", sheets, "-tile", "4x3", "-geometry", "300x300+4+4", "-background", "white", grid)
+  magick(grid, trim_edge, "-quality", "88", "-strip", figure("themes.jpg"))
 }
