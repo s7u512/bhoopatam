@@ -43,7 +43,7 @@ shrink <- function(element) {
 }
 
 for (layer in c("roads_driving", "sea", "water")) {
-  elements <- fetch_overpass(layer, box)
+  elements <- fetch_overpass(layer, list(box))
   if (layer == "roads_driving") {
     main <- vapply(elements, function(e) road_class(e$tags$highway) != "residential", NA)
     elements <- elements[main]

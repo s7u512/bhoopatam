@@ -38,12 +38,16 @@ layer_labels <- c(
   sea = "coastline", water = "inland water", parks = "parks"
 )
 
-# `box` is a bounding box in degrees. Returns the answer's list of map elements.
-fetch_overpass <- function(layer, box) {
-  area <- sprintf("(%f,%f,%f,%f);", box[["ymin"]], box[["xmin"]], box[["ymax"]], box[["xmax"]])
+# `boxes` is a list of bounding boxes in degrees. Returns the answer's list of map elements. An
+# element that is in several boxes comes only once.
+fetch_overpass <- function(layer, boxes) {
+  areas <- vapply(boxes, function(box) {
+    sprintf("(%f,%f,%f,%f);", box[["ymin"]], box[["xmin"]], box[["ymax"]], box[["xmax"]])
+  }, "")
+  wanted <- outer(overpass_filters(layer), areas, paste0)
   query <- paste0(
     "[out:json][timeout:120];(",
-    paste0(overpass_filters(layer), area, collapse = ""),
+    paste0(wanted, collapse = ""),
     ");out geom qt;"
   )
   text <- request_politely(

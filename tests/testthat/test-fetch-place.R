@@ -71,8 +71,18 @@ test_that("a server that goes silent is asked once more, and is not blamed on th
   expect_snapshot(error = TRUE, suppressMessages(fetch_kochi(sea = TRUE)))
   expect_equal(sum(servers$asked == "sea"), 2)
 
-  expect_true(went_silent(simpleError("Operation timed out after 130000 milliseconds")))
-  expect_false(went_silent(simpleError("Connection timed out after 15000 milliseconds")))
+  expect_equal(server_trouble(simpleError("Operation timed out after 130000 ms")), "silent")
+  expect_null(server_trouble(simpleError("Connection timed out after 15000 ms")))
+})
+
+test_that("a server that refuses the connection is asked again, and not blamed on the connection", {
+  local_test_cache()
+  servers <- fake_servers(list(sea = function() list(status = "refused", text = "")))
+  expect_error(fetch_kochi(sea = TRUE), class = "bhoopatam_error_incomplete")
+  expect_equal(sum(servers$asked == "sea"), 3)
+
+  expect_equal(server_trouble(simpleError("Failed to connect to example.org:443")), "refused")
+  expect_null(server_trouble(simpleError("Could not resolve host: example.org")))
 })
 
 test_that("a mistake in the request is not repeated", {

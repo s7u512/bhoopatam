@@ -10,16 +10,21 @@ cache_info()
 cache_clear(place = NULL)
 }
 \arguments{
-\item{place}{The name of a place to remove, as \code{cache_info()} shows it. If you leave it out,
-everything is removed, including fonts from Google Fonts.}
+\item{place}{The name of a place to remove, as \code{cache_info()} shows it. Squares that other places
+use are kept. If you leave it out, everything is removed, including fonts from Google Fonts.}
 }
 \value{
-\code{cache_info()} returns a data frame with one row for each downloaded map.
-\code{cache_clear()} returns the number of maps it removed, invisibly.
+\code{cache_info()} returns a data frame with one row for each place. \code{cache_clear()} returns
+the number of places it removed, invisibly.
 }
 \description{
-\code{\link[=fetch_place]{fetch_place()}} keeps what it downloads, so each place is only downloaded once. The cache holds
-up to 200 MB. When it is full, the places you have gone longest without using are removed.
+\code{\link[=fetch_place]{fetch_place()}} keeps what it downloads, so each part of the map is only downloaded once. The
+cache holds up to 200 MB of maps. When it is full, the parts you have gone longest without using
+are removed.
+}
+\details{
+The map is kept in squares of about 5 km. Places that are close together share some of them, so
+their sizes can add up to more than the cache holds.
 }
 \examples{
 cache_info()

@@ -96,7 +96,7 @@ locate <- function(where, distance, refresh = FALSE) {
   own_centre <- !is.null(where$lat)
   by_name <- !is.null(where$parts)
   question <- if (by_name) tolower(where$parts) else sprintf("%.5f", c(where$lat, where$lon))
-  path <- cache_dir("places", paste0(rlang::hash(question), ".rds"))
+  path <- cache_dir("names", paste0(rlang::hash(question), ".rds"))
   place <- if (!refresh) cache_read(path)$value
   if (is.null(place)) {
     place <- if (by_name) find_place(where$parts) else find_place_at(where$lat, where$lon)
@@ -109,7 +109,8 @@ locate <- function(where, distance, refresh = FALSE) {
     place <- place_by_hand(where$parts)
   } else {
     cli::cli_inform("Found {place$address}.")
-    if (own_centre && by_name) warn_if_far(place, where)
+    place$home <- c(place$lat, place$lon)
+    if (own_centre && by_name) warn_if_far(place, where$lat, where$lon)
     if (!own_centre) mention_size(place, distance)
   }
   if (own_centre) {
@@ -141,8 +142,10 @@ mention_size <- function(place, distance) {
 
 far_away <- 50 # km
 
-warn_if_far <- function(place, where) {
-  km <- km_between(where$lat, where$lon, place$lat, place$lon)
+# `home` is where OpenStreetMap puts the place
+warn_if_far <- function(place, lat, lon) {
+  if (is.null(place$home)) return(invisible())
+  km <- km_between(lat, lon, place$home[1], place$home[2])
   if (km <= far_away) return(invisible())
   away <- format(signif(km, 3), big.mark = ",")
   cli::cli_warn(
@@ -178,59 +181,32 @@ abort_not_found <- function(parts) {
   )
 }
 
-# Gathers the layers, downloading only what is missing. Each is saved as soon as it arrives, so
-# if one fails, the ones before it are not lost.
+# Gathers the layers, downloading only what is missing. Each is kept as soon as it arrives, so if
+# one fails, the ones before it are not lost.
 fetch_layers <- function(place, distance, wanted, refresh = FALSE) {
-  dir <- place_dir(place$lat, place$lon, distance)
   square <- place_square(place$lat, place$lon, distance)
+  squares <- squares_for(place$lat, place$lon, distance)
   layers <- list()
   for (layer in wanted) {
-    kept <- if (!refresh) read_kept_layer(dir, layer)
-    if (is.null(kept)) {
-      shape <- rlang::try_fetch(
-        download_layer(layer, place, distance, square),
-        bhoopatam_error = function(cnd) abort_incomplete(layer, wanted, cnd)
-      )
-      cache_write(shape, file.path(dir, paste0(layer, ".rds")))
-      kept <- list(value = shape)
-    }
-    layers[layer] <- kept["value"]
+    got <- rlang::try_fetch(
+      gather_layer(layer, squares, refresh),
+      bhoopatam_error = function(cnd) abort_incomplete(layer, wanted, cnd)
+    )
+    shape <- onto_map(layer, got$shapes, square)
+    if (got$downloaded && is.null(shape)) mention_nothing(layer)
+    layers[layer] <- list(shape)
   }
-  details <- c(place, distance = distance)
-  cache_write(details, file.path(dir, "place.rds"))
-  mark_used(dir)
-  trim_cache(keep = dir)
-  new_place(details, layers)
+  # Driving roads can come from squares that have all roads
+  used <- unlist(lapply(union(wanted, "roads_all"), square_path, squares = squares))
+  remember_use(place, used)
+  new_place(c(place, distance = distance), layers)
 }
 
-# "All roads" already includes the driving ones, so it can stand in for them
-read_kept_layer <- function(dir, layer) {
-  kept <- cache_read(file.path(dir, paste0(layer, ".rds")))
-  if (is.null(kept) && layer == "roads_driving") {
-    all <- cache_read(file.path(dir, "roads_all.rds"))
-    if (!is.null(all)) kept <- list(value = only_driving(all$value))
-  }
-  kept
-}
-
-only_driving <- function(roads) {
-  if (!is.null(roads)) roads[roads$class != "path", ]
-}
-
-download_layer <- function(layer, place, distance, square) {
-  label <- layer_labels[[layer]]
-  cli::cli_inform("Downloading the {label}. This can take a minute or two.")
-  # A little more than the page, so nothing stops short of its edge
-  wide <- place_square(place$lat, place$lon, distance, grow = 1.05)
-  elements <- fetch_overpass(layer, sf::st_bbox(sf::st_transform(wide, 4326)))
-  shape <- read_layer(layer, elements, square)
-  if (is.null(shape)) {
-    cli::cli_inform(switch(layer,
-      sea = "There is no coastline here, so this map has no sea.",
-      "OpenStreetMap has no {label} here."
-    ))
-  }
-  shape
+mention_nothing <- function(layer) {
+  cli::cli_inform(switch(layer,
+    sea = "There is no coastline here, so this map has no sea.",
+    "OpenStreetMap has no {layer_labels[[layer]]} here."
+  ))
 }
 
 abort_incomplete <- function(layer, wanted, cnd) {
@@ -252,7 +228,7 @@ abort_incomplete <- function(layer, wanted, cnd) {
 
 # What is known about a place, apart from its map
 place_details <- function(place) {
-  place[c("name", "country", "local_names", "address", "size_km", "lat", "lon")]
+  place[c("name", "country", "local_names", "address", "size_km", "home", "lat", "lon")]
 }
 
 # The layers a place has, by the names they are fetched with

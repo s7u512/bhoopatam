@@ -2,6 +2,8 @@
 
 square <- place_square(0, 0, 1000)
 
+on_map <- function(layer, elements) onto_map(layer, from_overpass(layer, elements), square)
+
 test_that("Kochi's islands are dry, and its harbour is inland water, not sea", {
   local_test_cache()
   fake_servers()
@@ -30,7 +32,7 @@ test_that("a lake with two outer shorelines keeps its island, whatever the order
     way(c(0, 500), c(400, 400), role = "outer"),
     way(c(-400, -200, -200, -400, -400), c(-100, -100, 100, 100, -100), role = "inner")
   ))
-  water <- read_areas(list(lake), square)
+  water <- on_map("water", list(lake))
 
   expect_true(covers(water, -500, 0))
   expect_true(covers(water, 250, 0))
@@ -38,11 +40,11 @@ test_that("a lake with two outer shorelines keeps its island, whatever the order
 })
 
 test_that("the sea is on the right-hand side of the coastline", {
-  northward <- read_sea(list(way(c(0, 0), c(-1100, 1100))), square)
+  northward <- on_map("sea", list(way(c(0, 0), c(-1100, 1100))))
   expect_true(covers(northward, 500, 0))
   expect_false(covers(northward, -500, 0))
 
-  southward <- read_sea(list(way(c(0, 0), c(1100, -1100))), square)
+  southward <- on_map("sea", list(way(c(0, 0), c(1100, -1100))))
   expect_true(covers(southward, -500, 0))
   expect_false(covers(southward, 500, 0))
 })
@@ -51,15 +53,15 @@ test_that("islands in the sea stay dry", {
   coast <- way(c(-500, -500), c(-1100, 1100))
   # Drawn anticlockwise, so its land is on the left
   island <- way(c(200, 400, 400, 200, 200), c(-100, -100, 100, 100, -100))
-  sea <- read_sea(list(coast, island), square)
+  sea <- on_map("sea", list(coast, island))
   expect_true(covers(sea, 0, 0))
   expect_false(covers(sea, 300, 0))
   expect_false(covers(sea, -800, 0))
 })
 
 test_that("a coastline just off the page still says which side the page is on", {
-  expect_null(read_sea(list(way(c(1040, 1040), c(-1100, 1100))), square))
-  all_sea <- read_sea(list(way(c(-1040, -1040), c(-1100, 1100))), square)
+  expect_null(on_map("sea", list(way(c(1040, 1040), c(-1100, 1100)))))
+  all_sea <- on_map("sea", list(way(c(-1040, -1040), c(-1100, 1100))))
   expect_true(covers(all_sea, 0, 0))
 })
 
