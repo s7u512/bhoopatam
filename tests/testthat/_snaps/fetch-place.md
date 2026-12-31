@@ -26,80 +26,83 @@
       x It did not answer in time.
       i It is a free, shared service. Please try again in a few minutes.
 
-# a downloaded city works offline, and a new one says why it cannot
+# a downloaded place works offline, and a new one says why it cannot
 
     Code
-      fetch_city("Chennai", "India")
+      fetch_place("Chennai", "India")
     Condition
       Error:
       ! Could not reach "nominatim.openstreetmap.org".
       x Could not resolve host
       i Check your internet connection, then run the same command again.
 
-# coordinates where there is no city need a name
+# coordinates where there is no place need a name
 
     Code
-      fetch_city(15, 65)
+      fetch_place(15, 65)
     Condition
       Error:
-      ! OpenStreetMap knows no city at these coordinates.
-      i Add a name for the title: `fetch_city(lat, lon, "Name")`.
+      ! OpenStreetMap knows no town or city at these coordinates.
+      i Add a name for the title: `fetch_place(lat, lon, "Name")`.
       i Or check that the numbers are not swapped. Latitude comes first.
 
 # a place that makes no sense is explained
 
     Code
-      fetch_city("Kochi", "India", 5000)
+      fetch_place("Kochi", "India", 5000)
     Condition
       Error:
       ! Could not make out which place you want.
-      i Give a name: `fetch_city("Mumbai", "India")`
-      i or coordinates: `fetch_city(18.9277, 72.8342, "Mumbai", "India")`
+      i Give a name: `fetch_place("Mumbai", "India")`
+      i or coordinates: `fetch_place(18.9277, 72.8342, "Mumbai", "India")`
       i Everything after the place needs its name, such as `distance = 5000`.
     Code
-      fetch_city(9.95)
+      fetch_place(9.95)
     Condition
       Error:
       ! Could not make out which place you want.
-      i Give a name: `fetch_city("Mumbai", "India")`
-      i or coordinates: `fetch_city(18.9277, 72.8342, "Mumbai", "India")`
+      i Give a name: `fetch_place("Mumbai", "India")`
+      i or coordinates: `fetch_place(18.9277, 72.8342, "Mumbai", "India")`
       i Everything after the place needs its name, such as `distance = 5000`.
     Code
-      fetch_city()
+      fetch_place()
     Condition
       Error:
-      ! `city` must be some text, such as "Kochi".
+      ! Could not make out which place you want.
+      i Give a name: `fetch_place("Mumbai", "India")`
+      i or coordinates: `fetch_place(18.9277, 72.8342, "Mumbai", "India")`
+      i Everything after the place needs its name, such as `distance = 5000`.
     Code
-      fetch_city("Kochi", dist = 5000)
+      fetch_place("Kochi", dist = 5000)
     Condition
       Error:
-      ! `fetch_city()` has no argument called `dist`.
+      ! `fetch_place()` has no argument called `dist`.
 
 # mistakes in the arguments are explained
 
     Code
-      fetch_city("Kochi", distance = 25000)
+      fetch_place("Kochi", distance = 25000)
     Condition
       Error:
       ! `distance` must be between 500 and 20,000 metres.
       i It is measured from the centre to the farther edges of the page.
     Code
-      fetch_city("Kochi", lat = 9.95)
+      fetch_place("Kochi", lat = 9.95)
     Condition
       Error:
       ! Give both `lat` and `lon`, or neither.
     Code
-      fetch_city("Kochi", sea = "yes")
+      fetch_place("Kochi", sea = "yes")
     Condition
       Error:
       ! `sea` must be `TRUE` or `FALSE`.
     Code
-      fetch_city("Kochi", roads = "walking")
+      fetch_place("Kochi", roads = "walking")
     Condition
-      Error in `fetch_city()`:
+      Error in `fetch_place()`:
       ! `roads` must be one of "driving" or "all", not "walking".
 
-# printing a city shows which layers it has
+# printing a place shows which layers it has
 
     Code
       print(fetch_kochi(water = TRUE))

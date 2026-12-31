@@ -21,7 +21,7 @@ draw_poster <- function(poster) {
 # From the centre to the edges of the page, in metres on the ground: sideways, then upwards. The
 # longer side shows the full distance.
 half_page <- function(poster) {
-  poster$city$distance * c(poster$width, poster$height) / max(poster$width, poster$height)
+  poster$place$distance * c(poster$width, poster$height) / max(poster$width, poster$height)
 }
 
 map_viewport <- function(poster) {
@@ -33,14 +33,14 @@ short_side <- function(poster) min(poster$width, poster$height)
 
 draw_layer <- function(layer, poster) {
   theme <- poster$theme
-  shapes <- poster$city$layers
+  shapes <- poster$place$layers
   switch(layer$kind,
     parks = draw_shape(shapes$parks, theme$parks),
     water = draw_shape(shapes$water, theme$water),
     sea = {
       draw_shape(shapes$sea, theme$sea)
       with_water <- "water" %in% names(poster$layers)
-      if (!with_water && !is.null(shapes$sea)) mention_harbours(poster$city$name)
+      if (!with_water && !is.null(shapes$sea)) mention_harbours(poster$place$name)
       if (with_water && layer$blend && !is.null(shapes$sea) && !is.null(shapes$water)) {
         for (s in blend_shapes(shapes$sea, shapes$water, theme$sea, theme$water)) {
           draw_shape(s$shape, s$colour)
@@ -96,7 +96,7 @@ distance_factor <- function(distance) min(sqrt(10000 / distance), 2)
 draw_roads <- function(roads, layer, poster) {
   if (is.null(roads)) return(invisible())
   if (identical(layer$roads, "driving")) roads <- only_driving(roads)
-  factor <- layer$width * distance_factor(poster$city$distance) * short_side(poster) / 30
+  factor <- layer$width * distance_factor(poster$place$distance) * short_side(poster) / 30
   # Small roads first, so big ones run over them
   for (class in names(road_widths)) {
     draw_lines(

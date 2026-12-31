@@ -70,7 +70,7 @@ used as in RFC 2119 and RFC 8174. When you depart from a SHOULD, say so and why.
 
 ## This repository
 
-bhoopatam is an R package that makes print-quality city map posters from OpenStreetMap data.
+bhoopatam is an R package that makes print-quality map posters of any place, from OpenStreetMap data.
 Indian scripts and coastal cities are first-class.
 
 ### Layout

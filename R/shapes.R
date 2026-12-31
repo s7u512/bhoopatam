@@ -1,16 +1,16 @@
 # SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
 
-# Turning Overpass answers into shapes. All shapes are in metres, centred on the city.
+# Turning Overpass answers into shapes. All shapes are in metres, centred on the place.
 
-city_crs <- function(lat, lon) {
+place_crs <- function(lat, lon) {
   sf::st_crs(sprintf("+proj=laea +lat_0=%.7f +lon_0=%.7f +units=m +datum=WGS84", lat, lon))
 }
 
 # The square around the centre. `grow` makes it a little larger.
-city_square <- function(lat, lon, distance, grow = 1) {
+place_square <- function(lat, lon, distance, grow = 1) {
   r <- distance * grow
   corners <- c(xmin = -r, ymin = -r, xmax = r, ymax = r)
-  sf::st_as_sfc(sf::st_bbox(corners, crs = city_crs(lat, lon)))
+  sf::st_as_sfc(sf::st_bbox(corners, crs = place_crs(lat, lon)))
 }
 
 # Overpass elements to the layer's shape, or NULL if there is nothing of that kind here.

@@ -6,7 +6,7 @@ and a final check are left.
 ## 0.1.0
 
 - [x] Package skeleton and project files
-- [x] `fetch_city()` and the cache
+- [x] `fetch_place()` and the cache
 - [x] `poster()` and the map layers
 - [x] Text and fonts
 - [x] Themes, `make_poster()`, and `save_poster()`
@@ -22,5 +22,5 @@ In no particular order, and none promised:
 - Apply a colour look to a theme, including standard `.cube` files
 - Add your own ggplot2 layers, such as a dot marking your home
 - Railways and buildings
-- Several cities at once
+- Several places at once
 - A terminal command

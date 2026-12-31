@@ -1,7 +1,7 @@
 # bhoopatam <img src="man/figures/logo.svg" align="right" height="138" alt="bhoopatam logo: a yellow map pin on a red tile, with a sickle cut out of it">
 
-bhoopatam (ഭൂപടം, Malayalam for "map") is an R package for making print-quality posters of
-city maps from [OpenStreetMap](https://www.openstreetmap.org) data. Titles can be set in any
+bhoopatam (ഭൂപടം, Malayalam for "map") is an R package for making print-quality map
+posters of any place, from [OpenStreetMap](https://www.openstreetmap.org) data. Titles can be set in any
 script, and coastal cities are drawn with their sea, harbours, and backwaters.
 
 > **Not ready yet.** bhoopatam can make and save posters, but it has not been released and may still

@@ -2,10 +2,10 @@
 
 How bhoopatam fits together.
 
-## The path from city to file
+## The path from place to file
 
 ```text
-fetch_city()  ->  poster()  ->  + layers, text, theme  ->  save_poster()
+fetch_place()  ->  poster()  ->  + layers, text, theme  ->  save_poster()
      |                |                                         |
  finds the place   holds a description of              draws everything once,
  and downloads     the poster; nothing is              in a fixed order, at the
@@ -27,7 +27,7 @@ fetch_city()  ->  poster()  ->  + layers, text, theme  ->  save_poster()
 
 | File | Job |
 |---|---|
-| `R/fetch-city.R` | `fetch_city()`, and what a fetched city is |
+| `R/fetch-place.R` | `fetch_place()`, and what a fetched place is |
 | `R/places.R` | Finding a place by name, with its names in other languages |
 | `R/http.R` | Every request to a map server, with polite retries and clear errors |
 | `R/overpass.R` | What to ask OpenStreetMap's Overpass server for, for each layer |
@@ -56,4 +56,4 @@ fetch_city()  ->  poster()  ->  + layers, text, theme  ->  save_poster()
   as a failure.
 - A busy server can accept a request and then say nothing for minutes. That is not a problem with
   the user's connection.
-- An inland city has no coastline. That is normal, not an error.
+- An inland place has no coastline. That is normal, not an error.

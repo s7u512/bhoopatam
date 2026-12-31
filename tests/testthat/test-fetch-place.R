@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
 
-test_that("a city is only downloaded once, and more layers can be added later", {
+test_that("a place is only downloaded once, and more layers can be added later", {
   local_test_cache()
   servers <- fake_servers()
 
@@ -82,7 +82,7 @@ test_that("a mistake in the request is not repeated", {
   expect_equal(sum(servers$asked == "roads_driving"), 1)
 })
 
-test_that("a downloaded city works offline, and a new one says why it cannot", {
+test_that("a downloaded place works offline, and a new one says why it cannot", {
   local_test_cache()
   fake_servers()
   fetch_kochi()
@@ -91,10 +91,10 @@ test_that("a downloaded city works offline, and a new one says why it cannot", {
     abort_unreachable(url, "Could not resolve host")
   })
   expect_named(fetch_kochi()$layers, "roads")
-  expect_snapshot(error = TRUE, fetch_city("Chennai", "India"))
+  expect_snapshot(error = TRUE, fetch_place("Chennai", "India"))
 })
 
-test_that("a city without a coast has no sea", {
+test_that("a place without a coast has no sea", {
   local_test_cache()
   fake_servers(list(sea = empty_answer))
   kochi <- fetch_kochi(sea = TRUE)
@@ -123,7 +123,7 @@ test_that("an unknown place stops, unless a centre is given", {
 test_that("coordinates can come first, with a name or without", {
   local_test_cache()
   servers <- fake_servers()
-  get <- function(...) suppressMessages(fetch_city(..., distance = 2500))
+  get <- function(...) suppressMessages(fetch_place(..., distance = 2500))
 
   named <- get(9.95, 76.25, "Kochi", "India")
   expect_equal(c(named$lat, named$lon), c(9.95, 76.25))
@@ -140,42 +140,66 @@ test_that("coordinates can come first, with a name or without", {
   expect_equal(c(alone$lat, alone$lon), c(9.95, 76.25))
 })
 
-test_that("coordinates far from the named city are pointed out, and nearby ones are not", {
+test_that("a name can have several parts", {
+  local_test_cache()
+  asked <- NULL
+  fake_servers()
+  local_mocked_bindings(find_place = function(parts) {
+    asked <<- parts
+    NULL
+  })
+  fort <- suppressMessages(
+    fetch_place(9.965, 76.242, "Fort Kochi", "Kochi", "India", distance = 2500)
+  )
+  expect_equal(asked, c("Fort Kochi", "Kochi", "India"))
+  expect_equal(c(fort$name, fort$country), c("Fort Kochi", "India"))
+})
+
+test_that("a place much larger than the map is pointed out", {
+  local_test_cache()
+  kerala <- sub("\"lat\"", "\"boundingbox\": [\"8.29\", \"12.80\", \"74.86\", \"77.41\"], \"lat\"", kochi_place)
+  fake_servers(list(place = kerala))
+  expect_message(locate(read_where(list("Kerala")), 10000), "about 500 km across")
+  # Not if the centre was chosen
+  expect_no_message(locate(read_where(list(10, 76.3, "Kerala")), 10000), message = "across")
+})
+
+test_that("coordinates far from the named place are pointed out, and nearby ones are not", {
   local_test_cache()
   fake_servers()
-  get <- function(...) suppressMessages(fetch_city(..., "Kochi", distance = 2500))
+  get <- function(...) suppressMessages(fetch_place(..., "Kochi", distance = 2500))
   # Swapped
   expect_warning(get(76.25, 9.95), class = "bhoopatam_warning_far")
   expect_no_warning(get(9.95, 76.25))
   expect_equal(km_between(9.97, 76.24, 18.93, 72.83), 1063, tolerance = 0.01)
 })
 
-test_that("coordinates where there is no city need a name", {
+test_that("coordinates where there is no place need a name", {
   local_test_cache()
   fake_servers(list(reverse = "{\"error\": \"Unable to geocode\"}"))
-  expect_snapshot(error = TRUE, fetch_city(15, 65))
+  expect_snapshot(error = TRUE, fetch_place(15, 65))
 })
 
 test_that("a place that makes no sense is explained", {
   expect_snapshot(error = TRUE, {
-    fetch_city("Kochi", "India", 5000)
-    fetch_city(9.95)
-    fetch_city()
-    fetch_city("Kochi", dist = 5000)
+    fetch_place("Kochi", "India", 5000)
+    fetch_place(9.95)
+    fetch_place()
+    fetch_place("Kochi", dist = 5000)
   })
-  expect_error(fetch_city(9.95, 76.25, lat = 9.95, lon = 76.25), "which place")
+  expect_error(fetch_place(9.95, 76.25, lat = 9.95, lon = 76.25), "which place")
 })
 
 test_that("mistakes in the arguments are explained", {
   expect_snapshot(error = TRUE, {
-    fetch_city("Kochi", distance = 25000)
-    fetch_city("Kochi", lat = 9.95)
-    fetch_city("Kochi", sea = "yes")
-    fetch_city("Kochi", roads = "walking")
+    fetch_place("Kochi", distance = 25000)
+    fetch_place("Kochi", lat = 9.95)
+    fetch_place("Kochi", sea = "yes")
+    fetch_place("Kochi", roads = "walking")
   })
 })
 
-test_that("printing a city shows which layers it has", {
+test_that("printing a place shows which layers it has", {
   local_test_cache()
   local_reproducible_output(unicode = TRUE)
   fake_servers()

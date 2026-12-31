@@ -1,27 +1,30 @@
 # SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
 
-#' Download the map of a city
+#' Download the map of a place
 #'
-#' Finds a city by name and downloads its map from OpenStreetMap. What it downloads is kept (see
-#' [cache_info()]), so asking again is quick and works offline. If you ask for a layer you do not
-#' have yet, only that layer is downloaded.
+#' Finds a place and downloads its map from OpenStreetMap. It can be a city, a village, a
+#' neighbourhood, or a landmark. What it downloads is kept (see [cache_info()]), so asking again is
+#' quick and works offline. If you ask for a layer you do not have yet, only that layer is
+#' downloaded.
 #'
 #' There are three ways to say which place you want:
 #'
-#' * A name, as in `fetch_city("Mumbai", "India")`. If several places share it, the first match is
+#' * A name, as in `fetch_place("Munnar", "India")`. Add as many parts as you need to find the right
+#'   one, as in `fetch_place("Fort Kochi", "Kochi", "India")`. If several places match, the first is
 #'   used. Its full address is shown, so you can check it.
-#' * Coordinates and a name, as in `fetch_city(18.9277, 72.8342, "Mumbai", "India")`. The map is
+#' * Coordinates and a name, as in `fetch_place(18.9277, 72.8342, "Mumbai", "India")`. The map is
 #'   centred on the coordinates, and the name is used for the title. You can paste coordinates as a
 #'   map website gives them: latitude first, then longitude.
-#' * Only coordinates, as in `fetch_city(18.9277, 72.8342)`. The name of the city there is looked up.
+#' * Only coordinates, as in `fetch_place(18.9277, 72.8342)`. The name of the town or city there is
+#'   looked up.
 #'
 #' Everything after the place must be given by its name, such as `distance = 5000`.
 #'
 #' OpenStreetMap's servers are free and shared, and a big city can take a minute or two. When a
-#' server is busy, `fetch_city()` waits and tries again a few times before it gives up.
+#' server is busy, `fetch_place()` waits and tries again a few times before it gives up.
 #'
-#' @param ... The place: a city and, optionally, its country; or a latitude and a longitude in
-#'   degrees, optionally followed by a city and its country.
+#' @param ... The place: its name in one or more parts, such as `"Munnar", "India"`; or a latitude
+#'   and a longitude in degrees, optionally followed by its name.
 #' @param distance How far the map reaches, in metres, from the centre to the farther edges of the
 #'   page. At most 20,000 (20 km).
 #' @param roads `"driving"` for roads that cars use, or `"all"` to add lanes and footpaths.
@@ -29,16 +32,16 @@
 #'   or parks (with gardens, grass, woods, and golf courses).
 #' @param lat,lon The centre of the map, in degrees. The same as giving coordinates first.
 #' @param refresh `TRUE` to download everything you ask for again, even if you have it.
-#' @returns A city, ready to be made into a poster. Print it to see which layers it has.
+#' @returns A place, ready to be made into a poster. Print it to see which layers it has.
 #' @section Data:
 #' The map data is copyright OpenStreetMap contributors, and is available under the
 #' [Open Database Licence](https://www.openstreetmap.org/copyright).
 #' @examplesIf interactive()
-#' kochi <- fetch_city("Kochi", "India", sea = TRUE, water = TRUE)
+#' kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)
 #' kochi
-#' fetch_city(18.9277, 72.8342, "Mumbai", "India", distance = 5000)
+#' fetch_place(18.9277, 72.8342, "Mumbai", "India", distance = 5000)
 #' @export
-fetch_city <- function(..., distance = 10000, roads = c("driving", "all"),
+fetch_place <- function(..., distance = 10000, roads = c("driving", "all"),
                        sea = FALSE, water = FALSE, parks = FALSE,
                        lat = NULL, lon = NULL, refresh = FALSE) {
   where <- read_where(list(...), lat, lon)
@@ -49,92 +52,91 @@ fetch_city <- function(..., distance = 10000, roads = c("driving", "all"),
   check_flag(parks, "parks")
   check_flag(refresh, "refresh")
 
-  place <- locate(where, refresh)
+  place <- locate(where, distance, refresh)
   wanted <- c(paste0("roads_", roads), c("sea", "water", "parks")[c(sea, water, parks)])
   fetch_layers(place, distance, wanted, refresh)
 }
 
 # Sorts out the place: some text, two numbers, or two numbers and then some text. Returns a list
-# with city, country, lat, and lon, of which some may be NULL.
+# with the parts of its name, lat, and lon. Any of them may be NULL.
 read_where <- function(given, lat = NULL, lon = NULL) {
-  names <- names(given) %||% rep("", length(given))
-  unknown <- setdiff(names, c("", "city", "country"))
+  unknown <- setdiff(names(given), "")
   if (length(unknown) > 0) {
-    cli::cli_abort("{.fn fetch_city} has no argument called {.arg {unknown}}.", call = NULL)
+    cli::cli_abort("{.fn fetch_place} has no argument called {.arg {unknown}}.", call = NULL)
   }
-  where <- list(city = given$city, country = given$country, lat = lat, lon = lon)
-  rest <- given[names == ""]
-
-  numbers <- vapply(rest, is.numeric, NA)
+  numbers <- vapply(given, is.numeric, NA)
   if (any(numbers)) {
     if (!identical(which(numbers), 1:2) || !is.null(lat) || !is.null(lon)) abort_unclear_place()
-    where$lat <- rest[[1]]
-    where$lon <- rest[[2]]
-    rest <- rest[-(1:2)]
+    lat <- given[[1]]
+    lon <- given[[2]]
+    given <- given[-(1:2)]
   }
-  for (part in c("city", "country")) {
-    if (is.null(where[[part]]) && length(rest) > 0) {
-      where[[part]] <- rest[[1]]
-      rest <- rest[-1]
-    }
-  }
-  if (length(rest) > 0) abort_unclear_place()
-
-  check_centre(where$lat, where$lon)
-  check_text(where$city, "city", optional = !is.null(where$lat))
-  check_text(where$country, "country", optional = TRUE)
-  where
+  check_centre(lat, lon)
+  is_text <- vapply(given, function(x) {
+    is.character(x) && length(x) == 1 && !is.na(x) && nzchar(trimws(x))
+  }, NA)
+  if (!all(is_text) || (length(given) == 0 && is.null(lat))) abort_unclear_place()
+  list(parts = if (length(given) > 0) trimws(unlist(given)), lat = lat, lon = lon)
 }
 
 abort_unclear_place <- function() {
   cli::cli_abort(
     c(
       "Could not make out which place you want.",
-      "i" = "Give a name: {.code fetch_city(\"Mumbai\", \"India\")}",
-      "i" = "or coordinates: {.code fetch_city(18.9277, 72.8342, \"Mumbai\", \"India\")}",
+      "i" = "Give a name: {.code fetch_place(\"Mumbai\", \"India\")}",
+      "i" = "or coordinates: {.code fetch_place(18.9277, 72.8342, \"Mumbai\", \"India\")}",
       "i" = "Everything after the place needs its name, such as {.code distance = 5000}."
     ),
     call = NULL
   )
 }
 
-# Where the city is and what it is called, from the cache if it was asked for before
-locate <- function(where, refresh = FALSE) {
+# Where the place is and what it is called, from the cache if it was asked for before
+locate <- function(where, distance, refresh = FALSE) {
   own_centre <- !is.null(where$lat)
-  by_name <- !is.null(where$city)
-  question <- if (by_name) {
-    tolower(trimws(c(where$city, where$country)))
-  } else {
-    sprintf("%.5f", c(where$lat, where$lon))
-  }
+  by_name <- !is.null(where$parts)
+  question <- if (by_name) tolower(where$parts) else sprintf("%.5f", c(where$lat, where$lon))
   path <- cache_dir("places", paste0(rlang::hash(question), ".rds"))
   place <- if (!refresh) cache_read(path)$value
   if (is.null(place)) {
-    place <- if (by_name) {
-      find_place(where$city, where$country)
-    } else {
-      find_city_at(where$lat, where$lon)
-    }
+    place <- if (by_name) find_place(where$parts) else find_place_at(where$lat, where$lon)
     if (!is.null(place)) cache_write(place, path)
   }
 
   if (is.null(place)) {
     if (!by_name) abort_nowhere()
-    if (!own_centre) abort_not_found(where$city, where$country)
-    cli::cli_inform("OpenStreetMap does not know {.val {where$city}}, so it has no local names.")
-    place <- list(
-      name = where$city, country = where$country %||% NA_character_, local_names = NULL,
-      address = where$city
-    )
+    if (!own_centre) abort_not_found(where$parts)
+    place <- place_by_hand(where$parts)
   } else {
     cli::cli_inform("Found {place$address}.")
     if (own_centre && by_name) warn_if_far(place, where)
+    if (!own_centre) mention_size(place, distance)
   }
   if (own_centre) {
     place$lat <- where$lat
     place$lon <- where$lon
   }
   place
+}
+
+# For a place that OpenStreetMap does not know, the last part of its name is taken for the country
+place_by_hand <- function(parts) {
+  cli::cli_inform("OpenStreetMap does not know {.val {parts[1]}}, so it has no local names.")
+  list(
+    name = parts[1], country = if (length(parts) > 1) parts[length(parts)] else NA_character_,
+    local_names = NULL, address = paste(parts, collapse = ", "), size_km = NA_real_
+  )
+}
+
+much_larger <- 100 # km across
+
+# A state or a country does not fit on a map
+mention_size <- function(place, distance) {
+  if (is.na(place$size_km) || place$size_km < much_larger) return(invisible())
+  cli::cli_inform(c(
+    "i" = "{place$name} is about {signif(place$size_km, 2)} km across.",
+    " " = "This map only shows what is within {distance / 1000} km of its centre."
+  ))
 }
 
 far_away <- 50 # km
@@ -155,8 +157,8 @@ warn_if_far <- function(place, where) {
 abort_nowhere <- function() {
   cli::cli_abort(
     c(
-      "OpenStreetMap knows no city at these coordinates.",
-      "i" = "Add a name for the title: {.code fetch_city(lat, lon, \"Name\")}.",
+      "OpenStreetMap knows no town or city at these coordinates.",
+      "i" = "Add a name for the title: {.code fetch_place(lat, lon, \"Name\")}.",
       "i" = "Or check that the numbers are not swapped. Latitude comes first."
     ),
     class = c("bhoopatam_error_not_found", "bhoopatam_error"),
@@ -164,8 +166,8 @@ abort_nowhere <- function() {
   )
 }
 
-abort_not_found <- function(city, country) {
-  query <- paste(c(city, country), collapse = ", ")
+abort_not_found <- function(parts) {
+  query <- paste(parts, collapse = ", ")
   cli::cli_abort(
     c(
       "Could not find {.val {query}}.",
@@ -179,8 +181,8 @@ abort_not_found <- function(city, country) {
 # Gathers the layers, downloading only what is missing. Each is saved as soon as it arrives, so
 # if one fails, the ones before it are not lost.
 fetch_layers <- function(place, distance, wanted, refresh = FALSE) {
-  dir <- city_dir(place$lat, place$lon, distance)
-  square <- city_square(place$lat, place$lon, distance)
+  dir <- place_dir(place$lat, place$lon, distance)
+  square <- place_square(place$lat, place$lon, distance)
   layers <- list()
   for (layer in wanted) {
     kept <- if (!refresh) read_kept_layer(dir, layer)
@@ -195,10 +197,10 @@ fetch_layers <- function(place, distance, wanted, refresh = FALSE) {
     layers[layer] <- kept["value"]
   }
   details <- c(place, distance = distance)
-  cache_write(details, file.path(dir, "city.rds"))
+  cache_write(details, file.path(dir, "place.rds"))
   mark_used(dir)
   trim_cache(keep = dir)
-  new_city(details, layers)
+  new_place(details, layers)
 }
 
 # "All roads" already includes the driving ones, so it can stand in for them
@@ -219,7 +221,7 @@ download_layer <- function(layer, place, distance, square) {
   label <- layer_labels[[layer]]
   cli::cli_inform("Downloading the {label}. This can take a minute or two.")
   # A little more than the page, so nothing stops short of its edge
-  wide <- city_square(place$lat, place$lon, distance, grow = 1.05)
+  wide <- place_square(place$lat, place$lon, distance, grow = 1.05)
   elements <- fetch_overpass(layer, sf::st_bbox(sf::st_transform(wide, 4326)))
   shape <- read_layer(layer, elements, square)
   if (is.null(shape)) {
@@ -246,19 +248,29 @@ abort_incomplete <- function(layer, wanted, cnd) {
   )
 }
 
-# The city object ----------------------------------------------------------------------------
+# The place object ----------------------------------------------------------------------------
 
-new_city <- function(details, layers) {
+# What is known about a place, apart from its map
+place_details <- function(place) {
+  place[c("name", "country", "local_names", "address", "size_km", "lat", "lon")]
+}
+
+# The layers a place has, by the names they are fetched with
+layer_keys <- function(place) {
+  sub("^roads$", paste0("roads_", place$road_type), names(place$layers))
+}
+
+new_place <- function(details, layers) {
   roads <- grep("^roads_", names(layers), value = TRUE)
   names(layers)[names(layers) == roads] <- "roads"
   structure(
     c(details, list(road_type = sub("^roads_", "", roads), layers = layers)),
-    class = "bhoopatam_city"
+    class = "bhoopatam_place"
   )
 }
 
 #' @export
-format.bhoopatam_city <- function(x, ...) {
+format.bhoopatam_place <- function(x, ...) {
   place <- paste(c(x$name, if (!is.na(x$country)) x$country), collapse = ", ")
   marks <- vapply(c("roads", "sea", "water", "parks"), function(layer) {
     label <- if (layer == "roads") sprintf("roads (%s)", x$road_type) else layer
@@ -273,7 +285,7 @@ format.bhoopatam_city <- function(x, ...) {
 }
 
 #' @export
-print.bhoopatam_city <- function(x, ...) {
+print.bhoopatam_place <- function(x, ...) {
   cat(format(x), sep = "\n")
   invisible(x)
 }

@@ -4,13 +4,13 @@
 \name{bhoopatam-package}
 \alias{bhoopatam}
 \alias{bhoopatam-package}
-\title{bhoopatam: Make City Map Posters}
+\title{bhoopatam: Make Map Posters of Any Place}
 \description{
-bhoopatam makes print-quality posters of city maps from OpenStreetMap data.
+bhoopatam makes print-quality map posters of any place, from OpenStreetMap data.
 The name is Malayalam for "map".
 }
 \details{
-Start with \code{\link[=fetch_city]{fetch_city()}}, which downloads the map of a city. Then make a poster of it in one go
+Start with \code{\link[=fetch_place]{fetch_place()}}, which downloads the map of a place. Then make a poster of it in one go
 with \code{\link[=make_poster]{make_poster()}}, or piece by piece with \code{\link[=poster]{poster()}}, and save it with \code{\link[=save_poster]{save_poster()}}.
 
 \strong{This version has not been released and may still change.} The plan is in the project's

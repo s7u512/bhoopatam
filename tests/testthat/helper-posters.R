@@ -24,10 +24,10 @@ colour_at <- function(picture, poster, x, y) {
   grDevices::rgb(t(grDevices::col2rgb(picture[row, column])), maxColorValue = 255)
 }
 
-# A made-up city, 1 km from the centre to the edge, facing the sea to the west. A river 200 m wide
+# A made-up place, 1 km from the centre to the edge, facing the sea to the west. A river 200 m wide
 # runs into it along y = 0, and a road crosses the river at x = 500.
-tiny_city <- function(layers = c("roads", "sea", "water")) {
-  square <- city_square(0, 0, 1000)
+tiny_place <- function(layers = c("roads", "sea", "water")) {
+  square <- place_square(0, 0, 1000)
   box <- function(x1, x2, y1, y2) {
     corners <- cbind(c(x1, x2, x2, x1, x1), c(y1, y1, y2, y2, y1))
     sf::st_sfc(sf::st_polygon(list(corners)), crs = sf::st_crs(square))
@@ -43,7 +43,7 @@ tiny_city <- function(layers = c("roads", "sea", "water")) {
   )
   chosen <- shapes[layers]
   names(chosen) <- sub("^roads$", "roads_driving", layers)
-  new_city(c(place, distance = 1000), chosen)
+  new_place(c(place, distance = 1000), chosen)
 }
 
 draw_on_nothing <- function(poster) {

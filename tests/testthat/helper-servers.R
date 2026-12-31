@@ -59,7 +59,7 @@ local_test_cache <- function(env = parent.frame()) {
   dir
 }
 
-fetch_kochi <- function(...) suppressMessages(fetch_city("Kochi", "India", distance = 2500, ...))
+fetch_kochi <- function(...) suppressMessages(fetch_place("Kochi", "India", distance = 2500, ...))
 
 is_wet <- function(shape, lon, lat) {
   point <- sf::st_transform(sf::st_sfc(sf::st_point(c(lon, lat)), crs = 4326), sf::st_crs(shape))
@@ -68,7 +68,7 @@ is_wet <- function(shape, lon, lat) {
 
 # Shapes made up in metres around a centre on the equator, given as Overpass would give them
 nodes_at <- function(x, y) {
-  at <- sf::st_as_sf(data.frame(x = x, y = y), coords = c("x", "y"), crs = city_crs(0, 0))
+  at <- sf::st_as_sf(data.frame(x = x, y = y), coords = c("x", "y"), crs = place_crs(0, 0))
   deg <- sf::st_coordinates(sf::st_transform(at, 4326))
   lapply(seq_len(nrow(deg)), function(i) list(lat = deg[i, 2], lon = deg[i, 1]))
 }

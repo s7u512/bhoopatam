@@ -7,7 +7,7 @@
       ! `text = "local"` needs a `language`, such as "ml" for Malayalam.
       i OpenStreetMap's main name for a place is often the English one.
     Code
-      poster(city) + poster_title("local", language = "ta")
+      poster(place) + poster_title("local", language = "ta")
     Condition
       Error:
       ! OpenStreetMap has no name for Tiny in the language "ta".

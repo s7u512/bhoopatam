@@ -43,12 +43,12 @@ Where the sea meets inland water, such as at a harbour mouth, one colour fades i
 OpenStreetMap counts harbours and backwaters as inland water, so without \code{layer_water()} they
 look like land.
 
-If the city does not have a layer yet, you are asked whether to download it. In a script, it
+If the place does not have a layer yet, you are asked whether to download it. In a script, it
 stops and shows what to change.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-kochi <- fetch_city("Kochi", "India", sea = TRUE, water = TRUE)
+kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)
 poster(kochi) + layer_sea() + layer_water() + layer_roads(width = 1.5)
 \dontshow{\}) # examplesIf}
 }

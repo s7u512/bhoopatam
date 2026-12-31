@@ -6,8 +6,8 @@ nominatim_url <- "https://nominatim.openstreetmap.org/"
 nominatim_details <- "&format=jsonv2&accept-language=en&addressdetails=1&namedetails=1"
 
 # The first match for a name, or NULL if there is none.
-find_place <- function(city, country = NULL) {
-  query <- paste(c(city, country), collapse = ", ")
+find_place <- function(parts) {
+  query <- paste(parts, collapse = ", ")
   url <- paste0(
     nominatim_url, "search?q=", curl::curl_escape(query), "&limit=1", nominatim_details
   )
@@ -17,8 +17,8 @@ find_place <- function(city, country = NULL) {
   read_place(found[[1]])
 }
 
-# The city that some coordinates are in, or NULL if there is none, such as at sea
-find_city_at <- function(lat, lon) {
+# The town or city that some coordinates are in, or NULL if there is none, such as at sea
+find_place_at <- function(lat, lon) {
   # A zoom of 10 asks for the city, and not for the street or the state
   url <- paste0(
     nominatim_url, sprintf("reverse?lat=%.6f&lon=%.6f&zoom=10", lat, lon), nominatim_details
@@ -48,8 +48,16 @@ read_place <- function(x) {
     local_names = local,
     address = x$display_name,
     lat = as.numeric(x$lat),
-    lon = as.numeric(x$lon)
+    lon = as.numeric(x$lon),
+    size_km = box_size(as.numeric(unlist(x$boundingbox)))
   )
+}
+
+# The longer side of a bounding box, given as south, north, west, and east
+box_size <- function(box) {
+  if (length(box) != 4) return(NA_real_)
+  middle <- mean(box[1:2])
+  max(km_between(box[1], box[3], box[2], box[3]), km_between(middle, box[3], middle, box[4]))
 }
 
 # The first argument that is not empty, or NA

@@ -2,22 +2,22 @@
 
 malayalam <- "\u0d15\u0d4a\u0d1a\u0d4d\u0d1a\u0d3f"
 
-named_city <- function() {
-  city <- tiny_city()
-  city$local_names <- c(ml = malayalam, hi = "\u0915\u094b\u091a\u0940")
-  city
+named_place <- function() {
+  place <- tiny_place()
+  place$local_names <- c(ml = malayalam, hi = "\u0915\u094b\u091a\u0940")
+  place
 }
 
 test_that("titles and subtitles use the words asked for", {
   local_any_font()
-  city <- named_city()
-  words <- function(part) (poster(city) + part)[[part$kind]]$words
+  place <- named_place()
+  words <- function(part) (poster(place) + part)[[part$kind]]$words
 
   expect_equal(words(poster_title()), "TINY")
   expect_equal(words(poster_title("local", language = "ml")), malayalam)
   expect_equal(words(poster_title("Home", caps = FALSE)), "Home")
   expect_equal(words(poster_subtitle()), "INDIA")
-  expect_equal(words(poster_subtitle("city")), "TINY")
+  expect_equal(words(poster_subtitle("name")), "TINY")
   expect_equal(words(poster_subtitle(malayalam)), malayalam)
   expect_null(words(poster_subtitle(NULL)))
 })
@@ -31,12 +31,12 @@ test_that("only Latin text is capitalised and spaced out", {
 
 test_that("names that are not known are explained", {
   local_any_font()
-  city <- named_city()
-  nowhere <- city
+  place <- named_place()
+  nowhere <- place
   nowhere$country <- NA_character_
   expect_snapshot(error = TRUE, {
     poster_title("local")
-    poster(city) + poster_title("local", language = "ta")
+    poster(place) + poster_title("local", language = "ta")
     poster(nowhere) + poster_subtitle()
     poster_title(size = "big")
   })
@@ -60,7 +60,7 @@ ink_in <- function(picture, poster, x, y) {
 
 test_that("letters that hang low do not touch the line under the title", {
   local_any_font()
-  p <- poster(tiny_city()) +
+  p <- poster(tiny_place()) +
     poster_title("gypq", caps = FALSE) +
     poster_subtitle("gypq", caps = FALSE)
   picture <- look(p, dpi = 100)
@@ -72,7 +72,7 @@ test_that("letters that hang low do not touch the line under the title", {
 
 test_that("a long title is made smaller to fit the page", {
   local_any_font()
-  p <- poster(tiny_city()) + poster_title("A Very Long Name for Such a Tiny City Indeed")
+  p <- poster(tiny_place()) + poster_title("A Very Long Name for Such a Tiny City Indeed")
   picture <- look(p)
   expect_equal(ink_in(picture, p, x = c(0, 2.2), y = c(4, 6)), 0)
   expect_equal(ink_in(picture, p, x = c(27.8, 30), y = c(4, 6)), 0)
@@ -82,7 +82,7 @@ test_that("a long title is made smaller to fit the page", {
 test_that("text follows the size of the page, unless a size is given", {
   local_any_font()
   height <- function(...) {
-    p <- poster(tiny_city(), ...) + poster_title("H")
+    p <- poster(tiny_place(), ...) + poster_title("H")
     outline <- fitted_outline("H", any_font(), 40 * short_side(p) / 30, p)
     max(outline$y) / short_side(p)
   }
@@ -90,8 +90,8 @@ test_that("text follows the size of the page, unless a size is given", {
 })
 
 test_that("without a fade, text gets a border so the map does not run into it", {
-  city <- tiny_city()
-  roads <- poster(city) + layer_roads()
+  place <- tiny_place()
+  roads <- poster(place) + layer_roads()
   expect_false(is.null(text_halo(roads)))
   expect_null(text_halo(roads + layer_fade()))
   expect_false(is.null(text_halo(roads + layer_fade(bottom = 0))))

@@ -5,7 +5,7 @@
 \title{Start a poster}
 \usage{
 poster(
-  city,
+  place,
   width = NULL,
   height = NULL,
   units = c("cm", "mm", "in"),
@@ -15,7 +15,7 @@ poster(
 )
 }
 \arguments{
-\item{city}{A city from \code{\link[=fetch_city]{fetch_city()}}.}
+\item{place}{A place from \code{\link[=fetch_place]{fetch_place()}}.}
 
 \item{width, height}{The size of the page. 30 by 30 cm if you leave them out.}
 
@@ -25,14 +25,14 @@ poster(
 
 \item{orientation}{\code{"portrait"} or \code{"landscape"}. Only used with \code{paper}.}
 
-\item{download}{\code{TRUE} to download a layer without asking, if you add one that the city does
+\item{download}{\code{TRUE} to download a layer without asking, if you add one that the place does
 not have yet.}
 }
 \value{
 A poster.
 }
 \description{
-\code{poster()} makes a blank poster of a city. Add layers to it with \code{+}, such as \code{\link[=layer_roads]{layer_roads()}}
+\code{poster()} makes a blank poster of a place. Add layers to it with \code{+}, such as \code{\link[=layer_roads]{layer_roads()}}
 and \code{\link[=layer_sea]{layer_sea()}}, a title with \code{\link[=poster_title]{poster_title()}}, and
 other colours with \code{\link[=theme_poster]{theme_poster()}}. Save it with \code{\link[=save_poster]{save_poster()}}. Print it to see a preview.
 }
@@ -40,7 +40,7 @@ other colours with \code{\link[=theme_poster]{theme_poster()}}. Save it with \co
 Layers are always drawn in the same order, whatever order you add them in: parks, inland water,
 sea, roads, the fade, and then the text. Adding a part again replaces the earlier one.
 
-The longer side of the page always shows the full distance the city was fetched with. The
+The longer side of the page always shows the full distance the place was fetched with. The
 shorter side shows less, so nothing is stretched. Lines grow and shrink with the page.
 
 If you do not choose a size, the preview fills its window, as ggplot2's plots do, and shows more
@@ -52,7 +52,7 @@ carries a tiny bhoopatam logo.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-kochi <- fetch_city("Kochi", "India", sea = TRUE, water = TRUE)
+kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)
 poster(kochi) + layer_sea() + layer_water() + layer_roads() + layer_fade() +
   poster_title() + poster_subtitle()
 poster(kochi, paper = "A3", orientation = "landscape") + layer_roads()

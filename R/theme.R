@@ -38,7 +38,7 @@
 #' @examples
 #' list_themes()
 #' @examplesIf interactive()
-#' kochi <- fetch_city("Kochi", "India", sea = TRUE)
+#' kochi <- fetch_place("Kochi", "India", sea = TRUE)
 #' poster(kochi) + layer_sea() + layer_roads() + theme_poster("laterite")
 #' poster(kochi) + layer_sea() + layer_roads() + theme_poster("blueprint", sea = "#081428")
 #' @export

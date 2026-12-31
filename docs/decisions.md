@@ -26,13 +26,16 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 
 ## Fetching
 
-- **`fetch_city()` covers 10 km by default and 20 km at most**, from the centre to the farther
+- **Any place, not only cities.** Its name can have several parts, such as `"Fort Kochi", "Kochi",
+  "India"`. For a place much larger than a map, such as a state, a note says that only its centre is
+  shown.
+- **`fetch_place()` covers 10 km by default and 20 km at most**, from the centre to the farther
   page edges. It fetches a square, so any page shape fits without a new download.
 - **Several places with the same name:** take OpenStreetMap's first match and show its full address.
   Anyone who wants another place can add to the name, or give coordinates.
-- **Coordinates can come first**, as map websites give them: `fetch_city(18.9277, 72.8342, "Mumbai")`.
-  Without a name, the city there is looked up. If the centre is more than 50 km from the named city,
-  a warning says so, which also catches swapped numbers.
+- **Coordinates can come first**, as map websites give them: `fetch_place(18.9277, 72.8342, "Mumbai")`.
+  Without a name, the town or city there is looked up. If the centre is more than 50 km from the
+  named place, a warning says so, which also catches swapped numbers.
 - **Nothing downloads by surprise.** If a layer is missing, `make_poster()` asks in an interactive
   session, and stops with the fix in a script. `download = TRUE` allows it.
 - **Each layer is saved as it arrives.** If one fails, the others are kept, the call stops and
@@ -43,7 +46,7 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   only once more. The servers are free and shared, so patience is polite.
 - **Only finished shapes are kept**, not the raw downloads. Bengaluru's roads shrink from 65 MB to
   about 8 MB.
-- **The cache is limited to 200 MB.** The least recently used cities are removed first.
+- **The cache is limited to 200 MB.** The least recently used places are removed first.
 
 ## The map
 
@@ -51,7 +54,7 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   worldwide dataset is needed.
 - **Inland water is never treated as sea.** Where the two meet, one colour fades into the other,
   over three times the width of the opening and at most 1.5 km.
-- **Sea without inland water:** a note, once per city, says that harbours and backwaters may look
+- **Sea without inland water:** a note, once per place, says that harbours and backwaters may look
   like land. Without the inland water there is no way to tell whether the two meet.
 - **Road lines get thinner as the distance grows**, by its square root, and thicker close up,
   up to double. `width` adjusts them further.
@@ -69,9 +72,9 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
 
 ## Text
 
-- **Title:** the English city name, `"local"` with a language code such as `"ml"`, or any text.
+- **Title:** the English name, `"local"` with a language code such as `"ml"`, or any text.
   The code is needed because OpenStreetMap's main name in India is often the English one.
-- **Subtitle:** the English country name, the English city name, or any text.
+- **Subtitle:** the English name of the country or the place, or any text.
 - **Coordinates are shown by default** and can be turned off.
 - **Only Latin text is capitalised and letter-spaced.** It would break other scripts.
 - **Fonts are named, not supplied as files.** The computer is searched first, then Google Fonts.

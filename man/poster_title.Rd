@@ -6,7 +6,7 @@
 \title{Add a title and a subtitle to a poster}
 \usage{
 poster_title(
-  text = "city",
+  text = "name",
   language = NULL,
   font = "Noto Sans",
   size = NULL,
@@ -22,9 +22,9 @@ poster_subtitle(
 )
 }
 \arguments{
-\item{text}{For the title: \code{"city"} for the city's English name, \code{"local"} for its name in the
+\item{text}{For the title: \code{"name"} for the place's English name, \code{"local"} for its name in the
 language you choose with \code{language}, or any text of your own. For the subtitle: \code{"country"} or
-\code{"city"} for their English names, or any text of your own. \code{NULL} leaves the subtitle out.}
+\code{"name"} for their English names, or any text of your own. \code{NULL} leaves the subtitle out.}
 
 \item{language}{A language code for \code{text = "local"}, such as \code{"ml"} for Malayalam, \code{"hi"} for
 Hindi, or \code{"kn"} for Kannada.}
@@ -35,14 +35,14 @@ Hindi, or \code{"kn"} for Kannada.}
 
 \item{caps}{\code{FALSE} to leave English text as you typed it, without spaced capitals.}
 
-\item{coordinates}{\code{FALSE} to leave out the city's coordinates.}
+\item{coordinates}{\code{FALSE} to leave out the place's coordinates.}
 }
 \value{
 A part to add to a poster with \code{+}.
 }
 \description{
 \code{poster_title()} adds the large name. \code{poster_subtitle()} adds the smaller line under it, and the
-city's coordinates.
+place's coordinates.
 }
 \details{
 English titles are set in spaced capitals. Other scripts are left as they are, because capitals
@@ -60,10 +60,10 @@ Text is drawn as shapes, so SVG and PDF files look right on computers without th
 
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-kochi <- fetch_city("Kochi", "India")
+kochi <- fetch_place("Kochi", "India")
 poster(kochi) + layer_roads() + poster_title() + poster_subtitle()
 poster(kochi) + layer_roads() +
   poster_title("local", language = "ml", font = "Gayathri") +
-  poster_subtitle("city")
+  poster_subtitle("name")
 \dontshow{\}) # examplesIf}
 }

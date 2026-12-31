@@ -5,13 +5,13 @@
 \title{Make a poster in one go}
 \usage{
 make_poster(
-  city,
+  place,
   sea = FALSE,
   water = FALSE,
   parks = FALSE,
   roads = NULL,
   road_width = 1,
-  title = "city",
+  title = "name",
   language = NULL,
   font = "Noto Sans",
   subtitle = "country",
@@ -28,7 +28,7 @@ make_poster(
 )
 }
 \arguments{
-\item{city}{A city from \code{\link[=fetch_city]{fetch_city()}}.}
+\item{place}{A place from \code{\link[=fetch_place]{fetch_place()}}.}
 
 \item{sea, water, parks}{\code{TRUE} to show the sea, inland water, or parks.}
 
@@ -52,7 +52,7 @@ make_poster(
 
 \item{orientation}{\code{"portrait"} or \code{"landscape"}. Only used with \code{paper}.}
 
-\item{download}{\code{TRUE} to download a layer without asking, if you add one that the city does
+\item{download}{\code{TRUE} to download a layer without asking, if you add one that the place does
 not have yet.}
 }
 \value{
@@ -64,7 +64,7 @@ and a subtitle. It returns the same kind of poster, so you can still add to it w
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-kochi <- fetch_city("Kochi", "India", sea = TRUE, water = TRUE)
+kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)
 make_poster(kochi, sea = TRUE, water = TRUE)
 make_poster(kochi,
   sea = TRUE, water = TRUE, title = "local", language = "ml", font = "Gayathri",

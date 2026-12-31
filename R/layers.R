@@ -8,7 +8,7 @@
 #' OpenStreetMap counts harbours and backwaters as inland water, so without `layer_water()` they
 #' look like land.
 #'
-#' If the city does not have a layer yet, you are asked whether to download it. In a script, it
+#' If the place does not have a layer yet, you are asked whether to download it. In a script, it
 #' stops and shows what to change.
 #'
 #' @param roads `"driving"` or `"all"`. If you leave it out, every road that was fetched is drawn.
@@ -20,7 +20,7 @@
 #' @param strength How strong the fade is at the edge of the page, from 0 to 1.
 #' @returns A layer to add to a poster with `+`.
 #' @examplesIf interactive()
-#' kochi <- fetch_city("Kochi", "India", sea = TRUE, water = TRUE)
+#' kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)
 #' poster(kochi) + layer_sea() + layer_water() + layer_roads(width = 1.5)
 #' @name layers
 NULL
@@ -73,50 +73,47 @@ new_layer <- function(kind, ...) {
 #' @export
 print.bhoopatam_part <- function(x, ...) {
   cat("Part of a poster:", x$kind, "\n")
-  cat("Add it with +, as in poster(city) + ...\n")
+  cat("Add it with +, as in poster(place) + ...\n")
   invisible(x)
 }
 
 #' @export
 add_part.bhoopatam_layer <- function(part, poster) {
   if (part$kind != "fade") {
-    poster$city <- with_layer(poster$city, part, poster$download)
+    poster$place <- with_layer(poster$place, part, poster$download)
   }
   poster$layers[[part$kind]] <- part
   poster
 }
 
-# The city with the layer's data in it, downloaded now if that is allowed
-with_layer <- function(city, layer, download) {
-  has_it <- layer$kind %in% names(city$layers)
-  if (layer$kind == "roads" && identical(layer$roads, "all")) has_it <- city$road_type == "all"
-  if (has_it) return(city)
+# The place with the layer's data in it, downloaded now if that is allowed
+with_layer <- function(place, layer, download) {
+  has_it <- layer$kind %in% names(place$layers)
+  if (layer$kind == "roads" && identical(layer$roads, "all")) has_it <- place$road_type == "all"
+  if (has_it) return(place)
 
   needed <- if (layer$kind == "roads") "roads_all" else layer$kind
-  if (!download && !agrees_to_download(needed, city)) abort_missing(needed, city)
-  now <- names(city$layers)
-  now[now == "roads"] <- paste0("roads_", city$road_type)
-  if (needed == "roads_all") now <- setdiff(now, "roads_driving")
-  place <- city[c("name", "country", "local_names", "address", "lat", "lon")]
-  names(place) <- c("name", "country", "local_names", "address", "lat", "lon")
-  fetch_layers(place, city$distance, c(now, needed))
+  if (!download && !agrees_to_download(needed, place)) abort_missing(needed, place)
+  wanted <- union(layer_keys(place), needed)
+  if (needed == "roads_all") wanted <- setdiff(wanted, "roads_driving")
+  fetch_layers(place_details(place), place$distance, wanted)
 }
 
-agrees_to_download <- function(layer, city) {
+agrees_to_download <- function(layer, place) {
   if (!rlang::is_interactive()) return(FALSE)
   question <- cli::format_inline(
-    "The {layer_labels[[layer]]} for {city$name} {?is/are} not downloaded yet. Download now?",
+    "The {layer_labels[[layer]]} for {place$name} {?is/are} not downloaded yet. Download now?",
     .envir = environment()
   )
   isTRUE(utils::askYesNo(question))
 }
 
-abort_missing <- function(layer, city) {
+abort_missing <- function(layer, place) {
   argument <- if (layer == "roads_all") "roads = \"all\"" else paste(layer, "= TRUE")
   cli::cli_abort(
     c(
-      "{city$name}'s map does not have the {layer_labels[[layer]]} yet.",
-      "i" = "Add {.code {argument}} to {.fn fetch_city}, or",
+      "{place$name}'s map does not have the {layer_labels[[layer]]} yet.",
+      "i" = "Add {.code {argument}} to {.fn fetch_place}, or",
       "i" = "use {.code poster(..., download = TRUE)}."
     ),
     class = c("bhoopatam_error_missing_layer", "bhoopatam_error"),

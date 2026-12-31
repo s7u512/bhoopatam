@@ -15,15 +15,15 @@
 #' @param fade `FALSE` to leave out the fade at the top and bottom.
 #' @returns A poster. Save it with [save_poster()].
 #' @examplesIf interactive()
-#' kochi <- fetch_city("Kochi", "India", sea = TRUE, water = TRUE)
+#' kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)
 #' make_poster(kochi, sea = TRUE, water = TRUE)
 #' make_poster(kochi,
 #'   sea = TRUE, water = TRUE, title = "local", language = "ml", font = "Gayathri",
 #'   theme = "laterite", paper = "A3"
 #' )
 #' @export
-make_poster <- function(city, sea = FALSE, water = FALSE, parks = FALSE, roads = NULL,
-                        road_width = 1, title = "city", language = NULL, font = "Noto Sans",
+make_poster <- function(place, sea = FALSE, water = FALSE, parks = FALSE, roads = NULL,
+                        road_width = 1, title = "name", language = NULL, font = "Noto Sans",
                         subtitle = "country", subtitle_font = "Noto Sans", coordinates = TRUE,
                         theme = "bhoopatam_light", fade = TRUE, width = NULL, height = NULL,
                         units = c("cm", "mm", "in"), paper = NULL,
@@ -35,7 +35,7 @@ make_poster <- function(city, sea = FALSE, water = FALSE, parks = FALSE, roads =
   check_flag(parks, "parks")
   check_flag(fade, "fade")
 
-  p <- poster(city, width, height, units, paper, orientation, download) + theme_poster(theme)
+  p <- poster(place, width, height, units, paper, orientation, download) + theme_poster(theme)
   if (parks) p <- p + layer_parks()
   if (water) p <- p + layer_water()
   if (sea) p <- p + layer_sea()

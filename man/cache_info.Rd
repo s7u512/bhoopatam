@@ -7,10 +7,10 @@
 \usage{
 cache_info()
 
-cache_clear(city = NULL)
+cache_clear(place = NULL)
 }
 \arguments{
-\item{city}{The name of a city to remove, as \code{cache_info()} shows it. If you leave it out,
+\item{place}{The name of a place to remove, as \code{cache_info()} shows it. If you leave it out,
 everything is removed, including fonts from Google Fonts.}
 }
 \value{
@@ -18,8 +18,8 @@ everything is removed, including fonts from Google Fonts.}
 \code{cache_clear()} returns the number of maps it removed, invisibly.
 }
 \description{
-\code{\link[=fetch_city]{fetch_city()}} keeps what it downloads, so each city is only downloaded once. The cache holds
-up to 200 MB. When it is full, the cities you have gone longest without using are removed.
+\code{\link[=fetch_place]{fetch_place()}} keeps what it downloads, so each place is only downloaded once. The cache holds
+up to 200 MB. When it is full, the places you have gone longest without using are removed.
 }
 \examples{
 cache_info()

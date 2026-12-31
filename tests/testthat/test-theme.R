@@ -24,7 +24,7 @@ test_that("every theme can be told apart and read: sea from water, water from pa
 })
 
 test_that("a theme sets the colours, and single ones can be changed", {
-  p <- poster(tiny_city()) + layer_sea() + theme_poster("laterite", sea = "#123456")
+  p <- poster(tiny_place()) + layer_sea() + theme_poster("laterite", sea = "#123456")
   picture <- look(p)
   expect_equal(colour_at(picture, p, -900, 500), "#123456")
   expect_equal(colour_at(picture, p, 0, 500), read_theme("laterite")$bg)

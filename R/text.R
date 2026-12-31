@@ -5,7 +5,7 @@
 #' Add a title and a subtitle to a poster
 #'
 #' `poster_title()` adds the large name. `poster_subtitle()` adds the smaller line under it, and the
-#' city's coordinates.
+#' place's coordinates.
 #'
 #' English titles are set in spaced capitals. Other scripts are left as they are, because capitals
 #' and spaces would break them. Text that is too long for the page is made smaller.
@@ -18,24 +18,24 @@
 #'
 #' Text is drawn as shapes, so SVG and PDF files look right on computers without the font.
 #'
-#' @param text For the title: `"city"` for the city's English name, `"local"` for its name in the
+#' @param text For the title: `"name"` for the place's English name, `"local"` for its name in the
 #'   language you choose with `language`, or any text of your own. For the subtitle: `"country"` or
-#'   `"city"` for their English names, or any text of your own. `NULL` leaves the subtitle out.
+#'   `"name"` for their English names, or any text of your own. `NULL` leaves the subtitle out.
 #' @param language A language code for `text = "local"`, such as `"ml"` for Malayalam, `"hi"` for
 #'   Hindi, or `"kn"` for Kannada.
 #' @param font The name of a font.
 #' @param size The size of the text in points. If you leave it out, it follows the size of the page.
 #' @param caps `FALSE` to leave English text as you typed it, without spaced capitals.
-#' @param coordinates `FALSE` to leave out the city's coordinates.
+#' @param coordinates `FALSE` to leave out the place's coordinates.
 #' @returns A part to add to a poster with `+`.
 #' @examplesIf interactive()
-#' kochi <- fetch_city("Kochi", "India")
+#' kochi <- fetch_place("Kochi", "India")
 #' poster(kochi) + layer_roads() + poster_title() + poster_subtitle()
 #' poster(kochi) + layer_roads() +
 #'   poster_title("local", language = "ml", font = "Gayathri") +
-#'   poster_subtitle("city")
+#'   poster_subtitle("name")
 #' @export
-poster_title <- function(text = "city", language = NULL, font = "Noto Sans", size = NULL,
+poster_title <- function(text = "name", language = NULL, font = "Noto Sans", size = NULL,
                          caps = TRUE) {
   check_text(text, "text")
   check_text(language, "language", optional = TRUE)
@@ -80,7 +80,7 @@ new_text <- function(kind, ...) {
 # The words and the font are settled as soon as the text is added, so mistakes show up right away
 #' @export
 add_part.bhoopatam_text <- function(part, poster) {
-  words <- if (!is.null(part$text)) text_words(part, poster$city)
+  words <- if (!is.null(part$text)) text_words(part, poster$place)
   if (!is.null(words)) {
     part$latin <- is_latin(words)
     part$words <- if (part$latin && part$caps) toupper(words) else words
@@ -90,21 +90,21 @@ add_part.bhoopatam_text <- function(part, poster) {
   poster
 }
 
-text_words <- function(part, city) {
+text_words <- function(part, place) {
   switch(part$text,
-    city = city$name,
-    local = if (part$kind == "title") local_name(city, part$language) else part$text,
-    country = if (part$kind == "subtitle") country_name(city) else part$text,
+    name = place$name,
+    local = if (part$kind == "title") local_name(place, part$language) else part$text,
+    country = if (part$kind == "subtitle") country_name(place) else part$text,
     part$text
   )
 }
 
-local_name <- function(city, language) {
-  if (language %in% names(city$local_names)) return(city$local_names[[language]])
-  known <- names(city$local_names)
+local_name <- function(place, language) {
+  if (language %in% names(place$local_names)) return(place$local_names[[language]])
+  known <- names(place$local_names)
   cli::cli_abort(
     c(
-      "OpenStreetMap has no name for {city$name} in the language {.val {language}}.",
+      "OpenStreetMap has no name for {place$name} in the language {.val {language}}.",
       "i" = if (length(known) > 0) "It has names in: {known}.",
       "i" = "You can also type the name yourself: {.code poster_title(\"...\")}."
     ),
@@ -113,11 +113,11 @@ local_name <- function(city, language) {
   )
 }
 
-country_name <- function(city) {
-  if (!is.na(city$country)) return(city$country)
+country_name <- function(place) {
+  if (!is.na(place$country)) return(place$country)
   cli::cli_abort(
     c(
-      "The country of {city$name} is not known.",
+      "The country of {place$name} is not known.",
       "i" = "Type it yourself: {.code poster_subtitle(\"...\")}, or use {.code NULL} for none."
     ),
     call = NULL
@@ -248,7 +248,7 @@ draw_texts <- function(poster) {
     if (!is.null(outline)) below(outline)
   }
   if (isTRUE(subtitle$coordinates)) {
-    where <- sub(", ", " / ", format_position(poster$city$lat, poster$city$lon))
+    where <- sub(", ", " / ", format_position(poster$place$lat, poster$place$lon))
     below(text_outline(where, small_text_font(), layout$coordinates * scale), alpha = 0.7)
   }
 }

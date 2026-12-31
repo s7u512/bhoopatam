@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only WITH Universal-FOSS-exception-1.0
 
-square <- city_square(0, 0, 1000)
+square <- place_square(0, 0, 1000)
 
 test_that("Kochi's islands are dry, and its harbour is inland water, not sea", {
   local_test_cache()

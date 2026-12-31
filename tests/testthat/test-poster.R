@@ -3,17 +3,17 @@
 theme <- read_theme("bhoopatam_light")
 
 test_that("roads run over water and sea, whatever order the layers are added in", {
-  city <- tiny_city()
-  one <- poster(city) + layer_roads(width = 5) + layer_water() + layer_sea()
-  other <- poster(city) + layer_sea() + layer_water() + layer_roads(width = 5)
+  place <- tiny_place()
+  one <- poster(place) + layer_roads(width = 5) + layer_water() + layer_sea()
+  other <- poster(place) + layer_sea() + layer_water() + layer_roads(width = 5)
   picture <- look(one)
   expect_equal(colour_at(picture, one, 500, 0), theme$road_motorway)
   expect_identical(picture, look(other))
 })
 
 test_that("the sea fades into inland water, and only near where they meet", {
-  city <- tiny_city()
-  blended <- poster(city) + layer_sea() + layer_water()
+  place <- tiny_place()
+  blended <- poster(place) + layer_sea() + layer_water()
   picture <- look(blended)
   expect_equal(colour_at(picture, blended, -950, 900), theme$sea)
   expect_equal(colour_at(picture, blended, 900, 0), theme$water)
@@ -22,7 +22,7 @@ test_that("the sea fades into inland water, and only near where they meet", {
   # Land beside the river mouth stays land
   expect_equal(colour_at(picture, blended, -450, 200), theme$bg)
 
-  plain <- poster(city) + layer_sea(blend = FALSE) + layer_water()
+  plain <- poster(place) + layer_sea(blend = FALSE) + layer_water()
   picture <- look(plain)
   expect_equal(colour_at(picture, plain, -480, 0), theme$water)
   expect_equal(colour_at(picture, plain, -520, 0), theme$sea)
@@ -58,9 +58,9 @@ test_that("lines get thinner with distance and thicker close up, within a limit"
 })
 
 test_that("the longer side shows the full distance, and nothing is stretched", {
-  city <- tiny_city()
+  place <- tiny_place()
   for (side in c("portrait", "landscape")) {
-    page <- poster(city, paper = "A5", orientation = side)
+    page <- poster(place, paper = "A5", orientation = side)
     view <- map_viewport(page)
     metres <- c(diff(view$xscale), diff(view$yscale))
     expect_equal(max(metres), 2000)
@@ -69,8 +69,8 @@ test_that("the longer side shows the full distance, and nothing is stretched", {
 })
 
 test_that("the credit and the stamp are on every poster, over whatever is there", {
-  city <- tiny_city()
-  for (p in list(poster(city), poster(city) + layer_sea() + layer_fade(strength = 1))) {
+  place <- tiny_place()
+  for (p in list(poster(place), poster(place) + layer_sea() + layer_fade(strength = 1))) {
     picture <- look(p, dpi = 100)
     size <- nrow(picture)
     colours <- function(rows, columns) {
@@ -81,7 +81,7 @@ test_that("the credit and the stamp are on every poster, over whatever is there"
   }
 })
 
-test_that("a layer the city does not have stops with the fix, or is downloaded if allowed", {
+test_that("a layer the place does not have stops with the fix, or is downloaded if allowed", {
   local_test_cache()
   servers <- fake_servers()
   kochi <- fetch_kochi()
@@ -94,42 +94,42 @@ test_that("a layer the city does not have stops with the fix, or is downloaded i
   servers$asked <- character()
   p <- suppressMessages(poster(kochi, download = TRUE) + layer_sea())
   expect_equal(servers$asked, "sea")
-  expect_false(is.null(p$city$layers$sea))
+  expect_false(is.null(p$place$layers$sea))
 })
 
-test_that("a city without a sea can still be drawn with one asked for", {
-  city <- tiny_city()
-  city$layers["sea"] <- list(NULL)
-  p <- poster(city) + layer_sea() + layer_water()
+test_that("a place without a sea can still be drawn with one asked for", {
+  place <- tiny_place()
+  place$layers["sea"] <- list(NULL)
+  p <- poster(place) + layer_sea() + layer_water()
   expect_equal(colour_at(look(p), p, -900, 500), theme$bg)
 })
 
 test_that("leaving out inland water beside the sea is mentioned", {
-  city <- tiny_city()
-  city$name <- "Mentioned"
-  p <- poster(city) + layer_sea()
+  place <- tiny_place()
+  place$name <- "Mentioned"
+  p <- poster(place) + layer_sea()
   expect_message(draw_on_nothing(p), "Harbours and backwaters")
-  expect_no_message(draw_on_nothing(poster(city) + layer_sea() + layer_water()))
+  expect_no_message(draw_on_nothing(poster(place) + layer_sea() + layer_water()))
 })
 
 test_that("mistakes in pages and layers are explained", {
-  city <- tiny_city()
+  place <- tiny_place()
   expect_snapshot(error = TRUE, {
     poster("Kochi")
-    poster(city, paper = "A9")
-    poster(city, paper = "A4", width = 20)
-    poster(city, width = 1)
-    poster(city) + 1
+    poster(place, paper = "A9")
+    poster(place, paper = "A4", width = 20)
+    poster(place, width = 1)
+    poster(place) + 1
     layer_roads(width = 0)
     layer_fade(top = 12)
   })
 })
 
 test_that("page sizes can be given in other units", {
-  city <- tiny_city()
-  in_mm <- poster(city, width = 200, height = 300, units = "mm")
+  place <- tiny_place()
+  in_mm <- poster(place, width = 200, height = 300, units = "mm")
   expect_equal(c(in_mm$width, in_mm$height), c(20, 30))
-  expect_equal(poster(city, width = 10, units = "in")$height, 30)
+  expect_equal(poster(place, width = 10, units = "in")$height, 30)
 })
 
 # Prints a poster in a window, and returns the colours in it. If the window is `resized`, the plot is
@@ -154,7 +154,7 @@ preview <- function(poster, size, resized = NULL) {
 painted <- function(colours) grDevices::col2rgb(colours, alpha = TRUE)["alpha", ] > 0
 
 test_that("the preview fills its window, also after the window is resized", {
-  p <- poster(tiny_city()) + layer_sea()
+  p <- poster(tiny_place()) + layer_sea()
   for (shape in list(preview(p, c(600, 300)), preview(p, c(600, 300), resized = c(300, 500)))) {
     expect_true(all(painted(shape[c(1, nrow(shape)), ])))
     expect_true(all(painted(shape[, c(1, ncol(shape))])))
@@ -166,7 +166,7 @@ test_that("the preview fills its window, also after the window is resized", {
 })
 
 test_that("a page whose size was chosen keeps its shape, with nothing painted around it", {
-  p <- poster(tiny_city(), width = 20, height = 20) + layer_sea()
+  p <- poster(tiny_place(), width = 20, height = 20) + layer_sea()
   window <- preview(p, c(600, 300))
   expect_equal(range(which(painted(window[150, ]))), c(151, 450), tolerance = 0.01)
 })

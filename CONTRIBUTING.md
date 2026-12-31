@@ -23,7 +23,7 @@ with `git commit -s`. A GitHub no-reply address is fine.
 
 - **One change per pull request**, touching nothing it doesn't need.
 - **Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/)**, such
-  as `fix(cache): keep the city in use`.
+  as `fix(cache): keep the place in use`.
 - **A bug fix comes with a test** that fails without it.
 - Run the checks in `AGENTS.md`, and say in the pull request which ones ran.
 - For a change you can see, add a picture from before and one from after.

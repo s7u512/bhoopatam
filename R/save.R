@@ -18,7 +18,7 @@
 #' @inheritParams poster
 #' @returns `path`, invisibly.
 #' @examplesIf interactive()
-#' kochi <- fetch_city("Kochi", "India", sea = TRUE)
+#' kochi <- fetch_place("Kochi", "India", sea = TRUE)
 #' p <- poster(kochi) + layer_sea() + layer_roads() + poster_title()
 #' save_poster(p, "kochi.png")
 #' save_poster(p, c("kochi.pdf", "kochi.svg"), paper = "A3")
@@ -96,7 +96,7 @@ save_as <- function(poster, path, format, dpi) {
   switch(format,
     png = ragg::agg_png(draft, width, height, units = "in", res = dpi),
     svg = svglite::svglite(draft, width, height),
-    pdf = grDevices::pdf(draft, width, height, version = "1.7", title = poster$city$name)
+    pdf = grDevices::pdf(draft, width, height, version = "1.7", title = poster$place$name)
   )
   device <- grDevices::dev.cur()
   tryCatch(draw_poster(poster), finally = {

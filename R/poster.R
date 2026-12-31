@@ -2,14 +2,14 @@
 
 #' Start a poster
 #'
-#' `poster()` makes a blank poster of a city. Add layers to it with `+`, such as [layer_roads()]
+#' `poster()` makes a blank poster of a place. Add layers to it with `+`, such as [layer_roads()]
 #' and [layer_sea()], a title with [poster_title()], and
 #' other colours with [theme_poster()]. Save it with [save_poster()]. Print it to see a preview.
 #'
 #' Layers are always drawn in the same order, whatever order you add them in: parks, inland water,
 #' sea, roads, the fade, and then the text. Adding a part again replaces the earlier one.
 #'
-#' The longer side of the page always shows the full distance the city was fetched with. The
+#' The longer side of the page always shows the full distance the place was fetched with. The
 #' shorter side shows less, so nothing is stretched. Lines grow and shrink with the page.
 #'
 #' If you do not choose a size, the preview fills its window, as ggplot2's plots do, and shows more
@@ -19,25 +19,28 @@
 #' Every poster credits the OpenStreetMap contributors, as the map data's licence requires, and
 #' carries a tiny bhoopatam logo.
 #'
-#' @param city A city from [fetch_city()].
+#' @param place A place from [fetch_place()].
 #' @param width,height The size of the page. 30 by 30 cm if you leave them out.
 #' @param units The units of `width` and `height`: `"cm"`, `"mm"`, or `"in"`.
 #' @param paper A paper size instead of `width` and `height`, from `"A0"` to `"A6"`.
 #' @param orientation `"portrait"` or `"landscape"`. Only used with `paper`.
-#' @param download `TRUE` to download a layer without asking, if you add one that the city does
+#' @param download `TRUE` to download a layer without asking, if you add one that the place does
 #'   not have yet.
 #' @returns A poster.
 #' @examplesIf interactive()
-#' kochi <- fetch_city("Kochi", "India", sea = TRUE, water = TRUE)
+#' kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)
 #' poster(kochi) + layer_sea() + layer_water() + layer_roads() + layer_fade() +
 #'   poster_title() + poster_subtitle()
 #' poster(kochi, paper = "A3", orientation = "landscape") + layer_roads()
 #' @export
-poster <- function(city, width = NULL, height = NULL, units = c("cm", "mm", "in"),
+poster <- function(place, width = NULL, height = NULL, units = c("cm", "mm", "in"),
                    paper = NULL, orientation = c("portrait", "landscape"), download = FALSE) {
-  if (!inherits(city, "bhoopatam_city")) {
+  if (!inherits(place, "bhoopatam_place")) {
     cli::cli_abort(
-      c("{.arg city} must be a city.", "i" = "Get one with {.fn fetch_city}."),
+      c(
+        "{.arg place} must be a downloaded place, and not its name.",
+        "i" = "Get one with {.fn fetch_place}."
+      ),
       call = NULL
     )
   }
@@ -47,7 +50,7 @@ poster <- function(city, width = NULL, height = NULL, units = c("cm", "mm", "in"
   size <- page_size(width, height, units, paper, orientation)
   structure(
     list(
-      city = city, width = size[[1]], height = size[[2]],
+      place = place, width = size[[1]], height = size[[2]],
       size_chosen = !is.null(paper) || !is.null(width) || !is.null(height),
       layers = list(), theme = read_theme("bhoopatam_light"), download = download
     ),

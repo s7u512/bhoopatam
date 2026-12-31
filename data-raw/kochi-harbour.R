@@ -10,8 +10,8 @@ pkgload::load_all(quiet = TRUE)
 
 lat <- 9.9679032
 lon <- 76.2444378
-near <- city_square(lat, lon, 4000)
-box <- sf::st_bbox(sf::st_transform(city_square(lat, lon, 2500, grow = 1.05), 4326))
+near <- place_square(lat, lon, 4000)
+box <- sf::st_bbox(sf::st_transform(place_square(lat, lon, 2500, grow = 1.05), 4326))
 
 simplify_nodes <- function(nodes, drop_far = FALSE) {
   m <- node_matrix(nodes)
