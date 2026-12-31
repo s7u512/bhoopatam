@@ -17,7 +17,7 @@ layer_water()
 
 layer_parks()
 
-layer_fade(top = 0.12, bottom = 0.22, strength = 0.9)
+layer_fade(reach = 0.25, strength = 0.7)
 }
 \arguments{
 \item{roads}{\code{"driving"} or \code{"all"}. If you leave it out, every road that was fetched is drawn.}
@@ -27,10 +27,10 @@ already get thinner on maps that cover a larger area, and thicker on close-up on
 
 \item{blend}{\code{FALSE} for a hard edge where the sea meets inland water.}
 
-\item{top, bottom}{How far the fade reaches, as a share of the page's shorter side. \code{0} turns that
-end off.}
+\item{reach}{How far the fade comes in from every edge, as a share of the page's shorter side.}
 
-\item{strength}{How strong the fade is at the edge of the page, from 0 to 1.}
+\item{strength}{How strong the fade is at the edges, from 0 to 1. The corners are a little
+stronger.}
 }
 \value{
 A layer to add to a poster with \code{+}.

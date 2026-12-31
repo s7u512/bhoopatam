@@ -15,9 +15,9 @@
 #' @param width How thick the roads are. `2` is twice as thick as usual, and `0.5` is half. Lines
 #'   already get thinner on maps that cover a larger area, and thicker on close-up ones.
 #' @param blend `FALSE` for a hard edge where the sea meets inland water.
-#' @param top,bottom How far the fade reaches, as a share of the page's shorter side. `0` turns that
-#'   end off.
-#' @param strength How strong the fade is at the edge of the page, from 0 to 1.
+#' @param reach How far the fade comes in from every edge, as a share of the page's shorter side.
+#' @param strength How strong the fade is at the edges, from 0 to 1. The corners are a little
+#'   stronger.
 #' @returns A layer to add to a poster with `+`.
 #' @examplesIf interactive()
 #' kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)
@@ -55,15 +55,15 @@ layer_parks <- function() new_layer("parks")
 
 #' @rdname layers
 #' @export
-layer_fade <- function(top = 0.12, bottom = 0.22, strength = 0.9) {
-  is_share <- function(x) is_number(x) && x >= 0 && x <= 1
-  if (!is_share(top) || !is_share(bottom) || !is_share(strength)) {
+layer_fade <- function(reach = 0.25, strength = 0.7) {
+  is_share <- function(x, most) is_number(x) && x >= 0 && x <= most
+  if (!is_share(reach, 0.5) || !is_share(strength, 1)) {
     cli::cli_abort(
-      "{.arg top}, {.arg bottom}, and {.arg strength} must be between 0 and 1.",
+      "{.arg reach} must be between 0 and 0.5, and {.arg strength} between 0 and 1.",
       call = NULL
     )
   }
-  new_layer("fade", top = top, bottom = bottom, strength = strength)
+  new_layer("fade", reach = reach, strength = strength)
 }
 
 new_layer <- function(kind, ...) {

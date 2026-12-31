@@ -131,38 +131,50 @@ draw_lines <- function(lines, colour, mm, half) {
 
 # The fade, the credit, and the stamp ----------------------------------------------------------
 
+# The map fades by the same distance from all four edges, whatever the shape of the page. In the
+# corners two of them add up, which makes them rounder and stronger.
 draw_fade <- function(layer, poster) {
-  for (edge in c("top", "bottom")) {
-    height <- layer[[edge]] * short_side(poster) / poster$height
-    if (height == 0) next
-    # Eased at both ends, so it has no visible start
-    t <- seq(0, 1, length.out = 33)
-    alpha <- layer$strength * (1 - t * t * (3 - 2 * t))
-    colours <- vapply(alpha, function(a) grDevices::adjustcolor(poster$theme$fade, a), "")
-    from <- if (edge == "top") 1 else 0
+  reach <- layer$reach * short_side(poster)
+  if (reach == 0 || layer$strength == 0) return(invisible())
+  # Eased at both ends, so it has no visible start
+  t <- seq(0, 1, length.out = 33)
+  alpha <- layer$strength * (1 - t * t * (3 - 2 * t))
+  colours <- vapply(alpha, function(a) grDevices::adjustcolor(poster$theme$fade, a), "")
+  # From the edge, inwards
+  fade_from <- function(x, y, width, height, x1 = 0.5, x2 = 0.5, y1 = 0.5, y2 = 0.5) {
     grid::grid.rect(
-      y = if (edge == "top") 1 - height / 2 else height / 2, height = height,
+      x, y, width, height,
+      default.units = "cm", just = c("left", "bottom"),
       gp = grid::gpar(col = NA, fill = grid::linearGradient(
-        colours, stops = t, x1 = 0.5, x2 = 0.5, y1 = from, y2 = 1 - from
+        colours, stops = t, x1 = x1, x2 = x2, y1 = y1, y2 = y2
       ))
     )
   }
+  fade_from(0, 0, reach, poster$height, x1 = 0, x2 = 1)
+  fade_from(poster$width - reach, 0, reach, poster$height, x1 = 1, x2 = 0)
+  fade_from(0, 0, poster$width, reach, y1 = 0, y2 = 1)
+  fade_from(0, poster$height - reach, poster$width, reach, y1 = 1, y2 = 0)
 }
 
-# Both keep the same distance from the corner
-corner_gap <- 0.02 # of the shorter side
+# The stamp sits in the bottom right corner, with the credit to its left. As shares of the shorter
+# side:
+corner_gap <- 0.02
+stamp_size <- 0.024
+stamp_gap <- 0.008 # between the two
 
 draw_credit <- function(poster) {
-  gap <- corner_gap * short_side(poster)
-  size <- 8 * short_side(poster) / 30
-  credit <- text_outline("\u00a9 OpenMapTiles \u00a9 OpenStreetMap contributors", small_text_font(), size)
+  side <- short_side(poster)
+  words <- "\u00a9 OpenMapTiles \u00a9 OpenStreetMap contributors"
+  credit <- text_outline(words, small_text_font(), 8 * side / 30)
+  middle <- (corner_gap + stamp_size / 2) * side
   draw_outline(
-    credit, poster$width - gap, gap, readable_ink(poster$theme),
-    alpha = 0.6, at = 1, halo = text_halo(poster)
+    credit,
+    x = poster$width - (corner_gap + stamp_size + stamp_gap) * side,
+    y = middle - max(credit$y) * cm_per_point / 2,
+    readable_ink(poster$theme),
+    alpha = small_text_strength, at = 1, halo = text_halo(poster)
   )
 }
-
-stamp_size <- 0.024 # of the shorter side
 
 # The logo in one colour: a solid square, with a pin cut out of it, and a solid sickle in the pin
 draw_stamp <- function(poster) {
@@ -170,8 +182,8 @@ draw_stamp <- function(poster) {
   gap <- corner_gap * short_side(poster)
   outline <- stamp_outline()
   grid::grid.path(
-    x = grid::unit(gap + outline$x * size, "cm"),
-    y = grid::unit(1, "npc") - grid::unit(gap + outline$y * size, "cm"),
+    x = grid::unit(poster$width - gap - size + outline$x * size, "cm"),
+    y = grid::unit(gap + size - outline$y * size, "cm"),
     id = outline$id, rule = "evenodd",
     gp = grid::gpar(fill = readable_ink(poster$theme), col = NA, alpha = 0.6)
   )

@@ -51,8 +51,8 @@
       Error:
       ! `width` must be a number above 0. 1 is the usual width.
     Code
-      layer_fade(top = 12)
+      layer_fade(reach = 12)
     Condition
       Error:
-      ! `top`, `bottom`, and `strength` must be between 0 and 1.
+      ! `reach` must be between 0 and 0.5, and `strength` between 0 and 1.
 

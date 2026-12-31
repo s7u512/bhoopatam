@@ -42,7 +42,7 @@ make_poster(
 
 \item{theme}{A theme's name or the path of a JSON file, as in \code{\link[=theme_poster]{theme_poster()}}.}
 
-\item{fade}{\code{FALSE} to leave out the fade at the top and bottom.}
+\item{fade}{\code{FALSE} to leave out the fade around the edges.}
 
 \item{width, height}{The size of the page. 30 by 30 cm if you leave them out.}
 

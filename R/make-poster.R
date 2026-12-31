@@ -12,7 +12,7 @@
 #' @param title,language,font The title, as in [poster_title()]. `NULL` leaves it out.
 #' @param subtitle,subtitle_font,coordinates The lines under it, as in [poster_subtitle()].
 #' @param theme A theme's name or the path of a JSON file, as in [theme_poster()].
-#' @param fade `FALSE` to leave out the fade at the top and bottom.
+#' @param fade `FALSE` to leave out the fade around the edges.
 #' @returns A poster. Save it with [save_poster()].
 #' @examplesIf interactive()
 #' kochi <- fetch_place("Kochi", "India", sea = TRUE, water = TRUE)

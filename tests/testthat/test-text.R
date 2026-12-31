@@ -55,7 +55,9 @@ ink_in <- function(picture, poster, x, y) {
   columns <- ceiling(x / poster$width * ncol(picture))
   rows <- ceiling((1 - rev(y) / poster$height) * nrow(picture))
   strip <- picture[seq(rows[1], rows[2]), seq(max(1, columns[1]), columns[2])]
-  mean(strip != picture[nrow(picture) / 2, 1])
+  paper <- grDevices::col2rgb(picture[nrow(picture) / 2, 1])[, 1]
+  # The glow around letters has the colour of the paper, but rounding can shift it by a step or two
+  mean(apply(abs(grDevices::col2rgb(strip) - paper), 2, max) > 4)
 }
 
 test_that("letters that hang low do not touch the line under the title", {
@@ -89,12 +91,18 @@ test_that("text follows the size of the page, unless a size is given", {
   expect_equal(height(paper = "A5"), height(paper = "A1"), tolerance = 0.02)
 })
 
-test_that("without a fade, text gets a border so the map does not run into it", {
+test_that("text has a glow in the colour of the paper, so the map does not run into it", {
+  local_any_font()
   place <- tiny_place()
-  roads <- poster(place) + layer_roads()
-  expect_false(is.null(text_halo(roads)))
-  expect_null(text_halo(roads + layer_fade()))
-  expect_false(is.null(text_halo(roads + layer_fade(bottom = 0))))
+  place$layers$sea <- place_square(0, 0, 1000)
+  p <- poster(place) + layer_sea()
+  p$theme$bg <- "#FF00FF"
+  brightest <- function(p) {
+    picture <- look(p, dpi = 60)
+    rows <- ceiling(seq(0.80, 0.95, 0.002) * nrow(picture))
+    max(grDevices::col2rgb(picture[rows, ])["red", ])
+  }
+  expect_gt(brightest(p + poster_title("Kochi")), brightest(p) + 60)
 })
 
 test_that("the credit is readable even if the theme's text is not", {

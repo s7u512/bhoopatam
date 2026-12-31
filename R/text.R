@@ -178,13 +178,18 @@ draw_outline <- function(outline, x, y, colour, alpha = 1, at = 0.5, halo = NULL
       rule = "winding", gp = gp
     )
   }
-  # A wide border in the colour of the paper, so roads do not run into the letters
+  # A faint glow in the colour of the paper, so the map does not run into the letters
   if (!is.null(halo)) {
-    # Thinner around small text, so it does not swallow the gaps between letters
-    mm <- 0.5 * halo$scale + 0.06 * max(outline$y) * cm_per_point * 10
-    draw(grid::gpar(
-      fill = halo$colour, col = halo$colour, lwd = mm / 25.4 * 96, linejoin = "round"
-    ))
+    # Its width follows the height of the letters, so it looks the same around small and large text
+    mm <- glow_width * max(outline$y) * cm_per_point * 10
+    glow <- function(times, alpha) {
+      draw(grid::gpar(
+        fill = halo$colour, col = halo$colour, lwd = times * mm / 25.4 * 96, linejoin = "round",
+        alpha = alpha
+      ))
+    }
+    for (times in seq(3.5, 1.5, by = -0.5)) glow(times, 0.06)
+    glow(1, 0.35)
   }
   draw(grid::gpar(fill = colour, col = NA, alpha = alpha))
 }
@@ -196,6 +201,8 @@ text_layout <- list(
 )
 
 fit_width <- 0.84 # of the page's width
+glow_width <- 0.08 # of the letters' height
+small_text_strength <- 0.85 # for the coordinates and the credit
 
 # The outline of some text, made smaller if it is wider than the page allows
 fitted_outline <- function(text, font, size, poster, tracking = 0) {
@@ -249,15 +256,13 @@ draw_texts <- function(poster) {
   }
   if (isTRUE(subtitle$coordinates)) {
     where <- sub(", ", " / ", format_position(poster$place$lat, poster$place$lon))
-    below(text_outline(where, small_text_font(), layout$coordinates * scale), alpha = 0.7)
+    below(text_outline(where, small_text_font(), layout$coordinates * scale), alpha = small_text_strength)
   }
 }
 
-# Without a fade behind it, text needs a border to stand out from the map
+# The map runs behind the text, so it needs a glow to stand out
 text_halo <- function(poster) {
-  fade <- poster$layers$fade
-  if (!is.null(fade) && fade$bottom > 0 && fade$strength >= 0.5) return(NULL)
-  list(colour = poster$theme$bg, scale = short_side(poster) / 30)
+  list(colour = poster$theme$bg)
 }
 
 # The credit and the coordinates must never stop a poster, so they make do with what is there

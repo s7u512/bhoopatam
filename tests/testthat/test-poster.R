@@ -76,8 +76,8 @@ test_that("the credit and the stamp are on every poster, over whatever is there"
     colours <- function(rows, columns) {
       length(unique(c(picture[ceiling(rows * size), ceiling(columns * size)])))
     }
-    expect_gt(colours(seq(0.02, 0.044, 0.002), seq(0.02, 0.044, 0.002)), 1)
-    expect_gt(colours(seq(0.965, 0.98, 0.001), seq(0.8, 0.98, 0.001)), 1)
+    expect_gt(colours(seq(0.956, 0.98, 0.002), seq(0.956, 0.98, 0.002)), 1)
+    expect_gt(colours(seq(0.956, 0.98, 0.001), seq(0.7, 0.94, 0.001)), 1)
   }
 })
 
@@ -126,7 +126,7 @@ test_that("mistakes in pages and layers are explained", {
     poster(place, width = 1)
     poster(place) + 1
     layer_roads(width = 0)
-    layer_fade(top = 12)
+    layer_fade(reach = 12)
   })
 })
 
@@ -185,4 +185,23 @@ test_that("footpaths can be left out of a map that has them", {
     colour_at(look(p), p, 500, 500)
   }
   expect_false(middle("all") == middle("driving"))
+})
+
+test_that("the fade comes in equally from every edge, whatever the shape of the page", {
+  place <- tiny_place()
+  place$layers$sea <- place_square(0, 0, 1000)
+  for (side in c("portrait", "landscape")) {
+    p <- poster(place, paper = "A5", orientation = side) + layer_sea() + layer_fade()
+    picture <- look(p, dpi = 100)
+    half <- half_page(p)
+    per_cm <- 2 * half[1] / p$width
+    at <- function(x, y) grDevices::col2rgb(colour_at(picture, p, x, y))[, 1]
+    expect_equal(at(0, 0), grDevices::col2rgb(p$theme$sea)[, 1], ignore_attr = TRUE)
+    for (cm in c(0.5, 2)) {
+      inside <- half - cm * per_cm
+      edges <- cbind(at(-inside[1], 0), at(inside[1], 0), at(0, -inside[2]), at(0, inside[2]))
+      expect_lt(max(abs(edges - edges[, 1])), 6)
+      expect_gt(max(abs(edges[, 1] - at(0, 0))), 10)
+    }
+  }
 })

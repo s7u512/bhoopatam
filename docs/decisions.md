@@ -87,8 +87,9 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   like land. Without the inland water there is no way to tell whether the two meet.
 - **Road lines get thinner as the distance grows**, by its square root, and thicker close up,
   up to double. `width` adjusts them further.
-- **The fade covers the top 12% and bottom 22%**, reaching 90% strength at the edge. It is
-  measured against the page's shorter side, so tall pages do not get a taller fade.
+- **The fade is a soft vignette.** It comes in by the same distance from every edge, a quarter of
+  the page's shorter side, so it looks alike on every page shape. It is 70% strong at the edges, and a
+  little more in the corners.
 
 ## The page
 
@@ -112,8 +113,8 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   user is told. A font is never swapped silently.
 - **Lines of text are placed by the real height and depth of their letters**, so hanging and tall
   letters never touch, whatever the script.
-- **Without a fade behind it, text gets a border** in the colour of the paper, so roads do not run
-  into it. The credit always gets a readable colour, even if the theme's is not.
+- **Text has a faint glow** in the colour of the paper, so the map does not run into it. Its width is
+  8% of the letters' height, so small text does not get too much. The credit always gets a readable colour, even if the theme's is not.
 
 ## Look
 
