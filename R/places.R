@@ -2,17 +2,36 @@
 
 # Finding a place by name, with OpenStreetMap's Nominatim service.
 
-nominatim_url <- "https://nominatim.openstreetmap.org/"
+# Its usage policy (https://operations.osmfoundation.org/policies/nominatim/) asks that answers are
+# kept, that nobody sends more than one request a second, and that an app can move to another service
+# without an update.
+
+nominatim_url <- function() {
+  url <- chosen_server("bhoopatam.nominatim_url", "BHOOPATAM_NOMINATIM_URL") %||%
+    "https://nominatim.openstreetmap.org/"
+  sub("/*$", "/", url)
+}
+
 nominatim_details <- "&format=jsonv2&accept-language=en&addressdetails=1&namedetails=1"
+
+lookups <- new.env(parent = emptyenv()) # when the last one was
+
+pause <- function(seconds) Sys.sleep(seconds)
+
+ask_nominatim <- function(question, what) {
+  since <- if (is.null(lookups$last)) Inf else as.numeric(Sys.time() - lookups$last, units = "secs")
+  # A clock that was set back must not cause a long wait
+  if (since < 1) pause(min(1, 1 - since))
+  on.exit(lookups$last <- Sys.time())
+  text <- request_politely(paste0(nominatim_url(), question, nominatim_details), what = what)
+  jsonlite::fromJSON(text, simplifyVector = FALSE)
+}
 
 # The first match for a name, or NULL if there is none.
 find_place <- function(parts) {
   query <- paste(parts, collapse = ", ")
-  url <- paste0(
-    nominatim_url, "search?q=", curl::curl_escape(query), "&limit=1", nominatim_details
-  )
-  text <- request_politely(url, what = "place's position")
-  found <- jsonlite::fromJSON(text, simplifyVector = FALSE)
+  question <- paste0("search?q=", curl::curl_escape(query), "&limit=1")
+  found <- ask_nominatim(question, what = "place's position")
   if (length(found) == 0) return(NULL)
   read_place(found[[1]])
 }
@@ -20,11 +39,8 @@ find_place <- function(parts) {
 # The town or city that some coordinates are in, or NULL if there is none, such as at sea
 find_place_at <- function(lat, lon) {
   # A zoom of 10 asks for the city, and not for the street or the state
-  url <- paste0(
-    nominatim_url, sprintf("reverse?lat=%.6f&lon=%.6f&zoom=10", lat, lon), nominatim_details
-  )
-  text <- request_politely(url, what = "name of the place")
-  found <- jsonlite::fromJSON(text, simplifyVector = FALSE)
+  question <- sprintf("reverse?lat=%.6f&lon=%.6f&zoom=10", lat, lon)
+  found <- ask_nominatim(question, what = "name of the place")
   if (is.null(found$lat)) return(NULL)
   place <- read_place(found)
   if (!is.na(place$name)) place

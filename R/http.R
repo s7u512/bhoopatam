@@ -8,6 +8,25 @@ user_agent <- function() {
   sprintf("bhoopatam/%s (https://github.com/s7u512/bhoopatam)", version)
 }
 
+# The address of the server that the user chose, as an option or in the environment, or NULL. It can
+# hold the user's key, so messages only ever show the server's name (see host_of()).
+chosen_server <- function(option, variable) {
+  url <- getOption(option, Sys.getenv(variable))
+  if (identical(url, "")) return(NULL)
+  if (!rlang::is_string(url) || !grepl("^https?://[^/]+/", url)) {
+    cli::cli_abort(
+      c(
+        "The map server's address is not a full web address.",
+        "i" = "It should look like {.val https://example.org/path/}.",
+        "i" = "It is set in {.code options({option} = )} or {.envvar {variable}}."
+      ),
+      class = c("bhoopatam_error_no_server", "bhoopatam_error"),
+      call = NULL
+    )
+  }
+  url
+}
+
 # One request. Returns list(status, text), or stops if the server cannot be reached. A server that
 # was found but refused to talk, or stayed silent, gets the status "refused" or "silent".
 http_request <- function(url, body = NULL, timeout = 130) {

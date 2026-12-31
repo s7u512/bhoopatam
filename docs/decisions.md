@@ -46,6 +46,11 @@ propose it in an issue before building it. Ideas for later are in [`ROADMAP.md`]
   names it, and the next call fetches only what is missing.
 - **Requests say who sent them:** the package's name, version, and GitHub address, as the servers'
   rules ask. Nothing about the user is sent, apart from the place they asked for.
+- **Places are found with Nominatim, by its rules.** Its
+  [usage policy](https://operations.osmfoundation.org/policies/nominatim/) asks for at most one
+  request a second, answers that are kept, and a way to change to another service without an update.
+  bhoopatam waits between lookups, keeps every answer, and reads the address from
+  `options(bhoopatam.nominatim_url = )` or `BHOOPATAM_NOMINATIM_URL`.
 - **bhoopatam does not use overpass-api.de**, the best-known server for this data, and does not
   suggest it. Volunteers run it for people who edit OpenStreetMap. The
   [OpenStreetMap wiki](https://wiki.openstreetmap.org/wiki/Overpass_API) strongly discourages apps

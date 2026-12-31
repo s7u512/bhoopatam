@@ -39,10 +39,13 @@ fake_servers <- function(answers = list(), env = parent.frame()) {
   )
   record <- new.env()
   record$asked <- character()
+  record$pauses <- numeric()
   testthat::local_mocked_bindings(
+    pause = function(seconds) record$pauses <- c(record$pauses, seconds),
     http_request = function(url, body = NULL, timeout = 130) {
       what <- requested(url, body)
       record$asked <- c(record$asked, what)
+      record$urls <- c(record$urls, url)
       answer <- answers[[what]]
       if (is.function(answer)) answer() else list(status = 200, text = answer)
     },
@@ -60,7 +63,10 @@ local_test_cache <- function(env = parent.frame()) {
     bhoopatam.overpass_url = "https://maps.example/SECRET-KEY/interpreter",
     .local_envir = env
   )
-  forget <- function() rm(list = ls(refusals_seen), envir = refusals_seen)
+  forget <- function() {
+    rm(list = ls(refusals_seen), envir = refusals_seen)
+    lookups$last <- NULL
+  }
   forget()
   withr::defer(forget(), envir = env)
   dir

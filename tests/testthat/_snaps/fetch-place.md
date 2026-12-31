@@ -74,7 +74,7 @@
     Condition
       Error:
       ! The map server's address is not a full web address.
-      i It should look like "https://example.org/api/interpreter".
+      i It should look like "https://example.org/path/".
       i It is set in `options(bhoopatam.overpass_url = )` or `BHOOPATAM_OVERPASS_URL`.
 
 # a downloaded place works offline, and a new one says why it cannot

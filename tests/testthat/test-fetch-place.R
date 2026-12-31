@@ -91,7 +91,7 @@ test_that("a server that refuses the connection is asked once more, and then lef
   expect_named(fetch_kochi()$layers, "roads")
 
   # Other servers are not affected, and the rest comes to an end
-  expect_false(recently_refused(nominatim_url))
+  expect_false(recently_refused(nominatim_url()))
   assign(host_of(overpass_url()), Sys.time() - refusal_rest - 1, envir = refusals_seen)
   expect_named(fetch_kochi(sea = TRUE)$layers, c("roads", "sea"))
 })
@@ -185,6 +185,21 @@ test_that("coordinates can come first, with a name or without", {
   expect_equal(servers$asked, "reverse")
   expect_equal(alone$name, "Kochi")
   expect_equal(c(alone$lat, alone$lon), c(9.95, 76.25))
+})
+
+test_that("places are looked up at most once a second, and another server can be used", {
+  local_test_cache()
+  servers <- fake_servers()
+  find_place("Kochi")
+  expect_length(servers$pauses, 0)
+  find_place("Aluva")
+  expect_length(servers$pauses, 1)
+  expect_true(servers$pauses > 0.5 && servers$pauses <= 1)
+  expect_equal(host_of(servers$urls[2]), "nominatim.openstreetmap.org")
+
+  withr::local_options(bhoopatam.nominatim_url = "https://names.example/nominatim")
+  find_place_at(9.95, 76.25)
+  expect_match(servers$urls[3], "https://names.example/nominatim/reverse?", fixed = TRUE)
 })
 
 test_that("a name can have several parts", {

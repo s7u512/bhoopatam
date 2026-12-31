@@ -2,23 +2,9 @@
 
 # Asking OpenStreetMap's Overpass service for map data.
 
-# The server the user chose, as an option or in the environment. There is no default yet. The address
-# can hold the user's key, so messages only ever show the server's name (see host_of()).
+# There is no default server yet
 overpass_url <- function() {
-  url <- getOption("bhoopatam.overpass_url", Sys.getenv("BHOOPATAM_OVERPASS_URL"))
-  if (identical(url, "")) abort_no_server()
-  if (!rlang::is_string(url) || !grepl("^https?://[^/]+/", url)) {
-    cli::cli_abort(
-      c(
-        "The map server's address is not a full web address.",
-        "i" = "It should look like {.val https://example.org/api/interpreter}.",
-        "i" = "It is set in {.code options(bhoopatam.overpass_url = )} or {.envvar BHOOPATAM_OVERPASS_URL}."
-      ),
-      class = c("bhoopatam_error_no_server", "bhoopatam_error"),
-      call = NULL
-    )
-  }
-  url
+  chosen_server("bhoopatam.overpass_url", "BHOOPATAM_OVERPASS_URL") %||% abort_no_server()
 }
 
 abort_no_server <- function() {

@@ -25,6 +25,11 @@
 #' If a server refuses the connection, it may have blocked you for a while after many downloads. It is
 #' then left alone for 15 minutes, or until you restart R, but it is best to wait a few hours.
 #'
+#' Places are found by OpenStreetMap's Nominatim service, at most one a second. Please follow its
+#' [usage policy](https://operations.osmfoundation.org/policies/nominatim/): it is not for looking up
+#' long lists of places. To use another Nominatim server, set its address with
+#' `options(bhoopatam.nominatim_url = )`, or as `BHOOPATAM_NOMINATIM_URL` in your `.Renviron` file.
+#'
 #' @param ... The place: its name in one or more parts, such as `"Munnar", "India"`; or a latitude
 #'   and a longitude in degrees, optionally followed by its name.
 #' @param distance How far the map reaches, in metres, from the centre to the farther edges of the
