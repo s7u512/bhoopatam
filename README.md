@@ -110,7 +110,7 @@ the [OpenMapTiles](https://openmaptiles.org) schema. Place names are looked up w
 
 ## Tested platforms
 
-Bhoopatam has been tested on GNU/Linux. Windows and macOS have not been tested yet.
+Bhoopatam is tested on GNU/Linux, Windows, and macOS.
 
 ## Getting help
 
